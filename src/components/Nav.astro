@@ -1,0 +1,28 @@
+---
+import Logo from "./Logo.astro";
+
+interface Props { theme?: "light" | "dark" | "blue" }
+const { theme = "light" } = Astro.props;
+const links = [
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/archive", label: "Archive" },
+];
+---
+<nav class:list={["nav pad", theme]}>
+  <a href="/" class="logo" aria-label="Home"><Logo /></a>
+  <ul>
+    {links.map((l) => <li><a href={l.href} class="t-meta">{l.label}</a></li>)}
+  </ul>
+</nav>
+
+<style>
+  .nav { display: flex; justify-content: space-between; align-items: center; padding-block: 20px; }
+  .light { color: #000; } .dark, .blue { color: #fff; }
+  ul { list-style: none; display: flex; gap: 32px; }
+  /* Framer renders the nav links in its default link blue */
+  ul a { color: rgb(0 153 255); transition: opacity .2s; }
+  ul a:hover { opacity: .6; }
+  @media (max-width: 809.98px) { ul { gap: 16px; } }
+</style>

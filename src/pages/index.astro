@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import ScrollMorphEntrance from "../components/ScrollMorphEntrance.tsx";
+import Projects from "../components/Projects.astro";
+import Archive from "../components/Archive.astro";
+import About from "../components/About.astro";
+import Statement from "../components/Statement.astro";
+import Contact from "../components/Contact.astro";
+---
+<Base>
+  <main>
+    <ScrollMorphEntrance client:load />
+    <Projects />
+    <Archive />
+    <About />
+    <Statement />
+    <Contact />
+  </main>
+</Base>

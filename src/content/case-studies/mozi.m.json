@@ -1,0 +1,303 @@
+{
+  "title": "Elina Faur",
+  "description": "Made with Framer",
+  "hero": {
+    "image": "/framer/images/LfzIlXTiPpLaKb4sHA5opEK8lpc.jpg",
+    "alt": "",
+    "labels": {
+      "left": [
+        "MOZI.M / MOME ID",
+        "A mobile cinema companion that brings independent screenings, tickets and film communities into one place.",
+        "PRODUCT DESIGN  /  UX & UI  /  EDITORIAL DESIGN"
+      ],
+      "right": [
+        "PRODUCT DESIGN / 2026",
+        "SCROLL TO ENTER"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "heading",
+          "text": "mozi.m"
+        },
+        {
+          "type": "label",
+          "text": "PRODUCT DESIGN"
+        },
+        {
+          "type": "label",
+          "text": "UX RESEARCH"
+        },
+        {
+          "type": "label",
+          "text": "UI DESIGN"
+        },
+        {
+          "type": "label",
+          "text": "USABILITY TESTING"
+        }
+      ],
+      "right": [
+        {
+          "type": "label",
+          "text": "PROJECT OVERVIEW"
+        },
+        {
+          "type": "lead",
+          "text": "mozi.m began with a question: how can independent cinemas stay relevant when streaming has become the easiest default?"
+        },
+        {
+          "type": "body",
+          "text": "Our research showed that people still value cinema for its atmosphere, ritual and sense of community. The problem \nwas often everything surrounding the film itself: screenings were scattered across different websites, information was fragmented, tickets lived in emails, \nand finding someone with the same film interests \ncould be difficult."
+        },
+        {
+          "type": "body",
+          "text": "We designed mozi.m as a mobile companion that brings these parts of the cinema journey together — from discovering \na film to finding a screening, managing a ticket and sharing the experience with others."
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/RZpTaWoZh82Qw3rYanJptPKniAQ.jpg",
+          "alt": "",
+          "width": 1200,
+          "height": 721
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/XdN8owyMvKMiDeAYkD9LfnT1biA.jpg",
+          "alt": "",
+          "width": 1065,
+          "height": 561
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "label",
+          "text": "01 / SOLUTION"
+        },
+        {
+          "type": "heading",
+          "text": "The cinema,"
+        },
+        {
+          "type": "heading",
+          "text": "in your pocket."
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "A mobile-first experience for discovering screenings, keeping tickets close and coordinating cinema visits wherever you are."
+        },
+        {
+          "type": "body",
+          "text": "This comes directly from the project decision to make the service mobile because the aim was to make cinema-going easier and keep the cinema “in the users’ pockets.”"
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "image",
+          "src": "/framer/images/EsTtZiBI8F6WlqxA8wAfiUwKfxk.jpg",
+          "alt": "",
+          "width": 238,
+          "height": 518
+        }
+      ],
+      "right": [
+        {
+          "type": "image",
+          "src": "/framer/images/LUMQqfZuU0lP2vddUjzm2urcYk.jpg",
+          "alt": "",
+          "width": 238,
+          "height": 518
+        },
+        {
+          "type": "image",
+          "src": "/framer/images/TjlasA7yZuPebSyr2m6DixYK2k.jpg",
+          "alt": "",
+          "width": 238,
+          "height": 518
+        },
+        {
+          "type": "image",
+          "src": "/framer/images/CU5u8oDfkHasvR8XI1uiq7hWdk.jpg",
+          "alt": "",
+          "width": 238,
+          "height": 518
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/XrV9AgKjwT4x8msyDKC4i28Cd4.jpg",
+          "alt": "",
+          "width": 1200,
+          "height": 692
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "label",
+          "text": "02 / CONCLUSION"
+        },
+        {
+          "type": "heading",
+          "text": "An experience"
+        },
+        {
+          "type": "heading",
+          "text": "worth leaving"
+        },
+        {
+          "type": "heading",
+          "text": "home for."
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "Our interviews revealed something important: people had not stopped valuing cinema."
+        },
+        {
+          "type": "body",
+          "text": "What they valued was precisely what streaming could not recreate — the atmosphere, the shared experience and the \nsense of occasion."
+        },
+        {
+          "type": "body",
+          "text": "The friction happened around that experience."
+        },
+        {
+          "type": "body",
+          "text": "Users had to search multiple cinema websites, research films separately, keep track of premieres themselves and often struggled to find people with the same interests."
+        },
+        {
+          "type": "body",
+          "text": "mozi.m was designed to remove those barriers without \nremoving what makes cinema special."
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "image",
+          "src": "/framer/images/NFIO5NuVhlhpkIg8NjAFR9W2qXI.jpg",
+          "alt": "",
+          "width": 238,
+          "height": 518
+        }
+      ],
+      "right": [
+        {
+          "type": "image",
+          "src": "/framer/images/budz1wNieFrWA8fXmRLsHSlsono.jpg",
+          "alt": "",
+          "width": 238,
+          "height": 518
+        },
+        {
+          "type": "image",
+          "src": "/framer/images/Q3Esgj3GSQqPpFuQG0wjYzpgk.jpg",
+          "alt": "",
+          "width": 238,
+          "height": 518
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "heading",
+          "text": "Key Takeaways"
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "01 / Research changed the problem."
+        },
+        {
+          "type": "body",
+          "text": "We began by asking how we could persuade people to choose cinema over streaming. The interviews showed that many people already wanted the cinema experience — the larger opportunity was making the journey around it easier."
+        },
+        {
+          "type": "body",
+          "text": "02 / Convenience does not require sameness."
+        },
+        {
+          "type": "body",
+          "text": "A cinema product can be intuitive without looking or behaving like another streaming service."
+        },
+        {
+          "type": "body",
+          "text": "03 / Testing interpretation matters."
+        },
+        {
+          "type": "body",
+          "text": "Usability testing revealed problems not only in individual features, but in how users understood labels and navigation — particularly Groups, ticket selection and the Tickets tab."
+        },
+        {
+          "type": "body",
+          "text": "04 / Product and atmosphere can work together."
+        },
+        {
+          "type": "body",
+          "text": "The final interface combines practical functionality with \na visual system designed to preserve some of cinema’s cultural and emotional character."
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "heading",
+          "text": "Credits"
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "DESIGN\nELINA FAUR AND JADE REIDL KOVACS"
+        },
+        {
+          "type": "body",
+          "text": "CONSULTANT\nBalázs Kétyi"
+        },
+        {
+          "type": "body",
+          "text": "YEAR\n2026 / MOME ID"
+        },
+        {
+          "type": "body",
+          "text": "DISCIPLINES\nUX Research / Product Design / UI Design"
+        }
+      ]
+    }
+  ]
+}

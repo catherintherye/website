@@ -1,0 +1,56 @@
+/* Design tokens and type styles, taken from the Framer project's color styles and text presets. */
+
+@font-face { font-family: "PP Neue World"; src: url("/framer/fonts/EFAZPNL9PToaLdhj9V5Lrjbl10.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "PP Neue World"; src: url("/framer/fonts/0HW04dwqWjvSVyGx8DSjZzuOHdQ.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "PP Neue World Condensed"; src: url("/framer/fonts/YptKzOubJHEPMYU9BWXlffypQ.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "PP Playground"; src: url("/framer/fonts/mjNm4AzakDYwKwdau7n02KRnVXQ.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "PP Playground"; src: url("/framer/fonts/mkDVa3eJGxaP4Z409jujNfofA.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Mancini"; src: url("/framer/fonts/a8T524chx45S3xV00XDP4dsbc.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  /* Framer color styles */
+  --ink: rgb(11 11 11);
+  --paper: rgb(247 246 242);
+  --cobalt: rgb(24 0 243);
+  --graphite: rgb(79 79 79);
+  --blush: rgb(243 230 231);
+  --sun: rgb(242 182 48);
+  --green: rgb(52 199 89);
+  --blue: rgb(0 0 255);
+
+  --font-display: "PP Neue World", "Times New Roman", serif;
+  --font-script: "PP Playground", "Times New Roman", serif;
+  --font-mono: "Roboto Mono", "Courier New", monospace;
+
+  --gutter: 60px;
+  --max: 1200px;
+}
+@media (max-width: 809.98px) { :root { --gutter: 20px; } }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body { background: var(--paper); color: #000; font-family: var(--font-mono); }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* Framer text presets */
+.t-section { font-family: var(--font-display); font-weight: 300; font-size: 96px; line-height: 0.8; letter-spacing: 0.02em; }
+.t-section-lg { font-family: var(--font-display); font-weight: 300; font-size: 112px; line-height: 0.8; letter-spacing: 0.02em; }
+.t-intro { font-family: var(--font-display); font-weight: 300; font-size: 163px; line-height: 0.8; letter-spacing: 0.02em; }
+.t-accent { font-family: var(--font-script); font-weight: 300; font-size: 190px; line-height: 0.8; letter-spacing: 0.02em; }
+.t-meta { font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase; }
+.t-label { font-size: 11px; font-weight: 500; letter-spacing: 0.05em; }
+.t-body { font-size: 13px; line-height: 1.45; }
+
+@media (max-width: 1199.98px) {
+  .t-section { font-size: 72px; } .t-section-lg { font-size: 74px; }
+  .t-intro, .t-accent { font-size: 148px; }
+}
+@media (max-width: 809.98px) {
+  .t-section, .t-section-lg { font-size: 64px; }
+  .t-intro, .t-accent { font-size: 80px; }
+}
+
+/* A centered 1200px column, like Framer's Desktop breakpoint */
+.frame { width: 100%; max-width: var(--max); margin: 0 auto; position: relative; overflow: clip; }
+.pad { padding-inline: var(--gutter); }

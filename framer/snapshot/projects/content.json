@@ -1,0 +1,605 @@
+{
+  "title": "Elina Faur",
+  "description": "Made with Framer",
+  "texts": [
+    {
+      "tag": "p",
+      "text": "PROJECTS",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 0, 0)",
+      "y": 26,
+      "x": 1004
+    },
+    {
+      "tag": "a",
+      "text": "PROJECTS",
+      "href": "./projects",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 153, 255)",
+      "y": 25,
+      "x": 1004
+    },
+    {
+      "tag": "p",
+      "text": "ABOUT",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 0, 0)",
+      "y": 26,
+      "x": 1082
+    },
+    {
+      "tag": "a",
+      "text": "ABOUT",
+      "href": "./about",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 153, 255)",
+      "y": 25,
+      "x": 1082
+    },
+    {
+      "tag": "p",
+      "text": "CONTACT",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 0, 0)",
+      "y": 26,
+      "x": 1141
+    },
+    {
+      "tag": "a",
+      "text": "CONTACT",
+      "href": "./contact",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 153, 255)",
+      "y": 25,
+      "x": 1141
+    },
+    {
+      "tag": "p",
+      "text": "ARCHIVE",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 0, 0)",
+      "y": 26,
+      "x": 1212
+    },
+    {
+      "tag": "a",
+      "text": "ARCHIVE",
+      "href": "./archive",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 153, 255)",
+      "y": 25,
+      "x": 1212
+    },
+    {
+      "tag": "p",
+      "text": "MANCINI/FONT DESIGN",
+      "font": "Inter, \"Inter Placeholder\", sans-serif",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 0, 0)",
+      "y": 363,
+      "x": 60
+    },
+    {
+      "tag": "p",
+      "text": "HANA/LANGUAGE LEARNING APP AND BOOK",
+      "font": "Inter, \"Inter Placeholder\", sans-serif",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 0, 0)",
+      "y": 363,
+      "x": 617
+    },
+    {
+      "tag": "p",
+      "text": "MOZI.M/CINEMA APP",
+      "font": "Inter, \"Inter Placeholder\", sans-serif",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 0, 0)",
+      "y": 929,
+      "x": 60
+    },
+    {
+      "tag": "p",
+      "text": "BOOK DESIGN/SÁNDOR MÁRAI/HERBARIUM",
+      "font": "Inter, \"Inter Placeholder\", sans-serif",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 0, 0)",
+      "y": 929,
+      "x": 617
+    },
+    {
+      "tag": "p",
+      "text": "PROJECTS",
+      "font": "\"PP Neue World Semi Condensed Light\", \"PP Neue World Semi Condensed Light Placeholder\", sans-serif",
+      "size": "96px",
+      "weight": "300",
+      "color": "rgb(0, 0, 0)",
+      "y": 212,
+      "x": 60
+    },
+    {
+      "tag": "h2",
+      "text": "Let's \nTalk",
+      "font": "\"PP Playground Light\", \"PP Playground Light Placeholder\", sans-serif",
+      "size": "396.366px",
+      "weight": "300",
+      "color": "rgb(247, 246, 242)",
+      "y": 1756,
+      "x": 40
+    },
+    {
+      "tag": "p",
+      "text": "elinafaurgraphic@gmail.com",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "14px",
+      "weight": "500",
+      "color": "rgb(247, 246, 242)",
+      "y": 2656,
+      "x": 40
+    },
+    {
+      "tag": "a",
+      "text": "elinafaurgraphic@gmail.com",
+      "href": "mailto:elinafaurgraphic@gmail.com",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "14px",
+      "weight": "500",
+      "color": "rgb(247, 246, 242)",
+      "y": 2654,
+      "x": 40
+    },
+    {
+      "tag": "p",
+      "text": "START A PROJECT",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "12px",
+      "weight": "500",
+      "color": "rgb(0, 0, 0)",
+      "y": 1935,
+      "x": 902
+    },
+    {
+      "tag": "p",
+      "text": "A few details are enough to begin.",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "13px",
+      "weight": "400",
+      "color": "rgb(0, 0, 0)",
+      "y": 1969,
+      "x": 902
+    },
+    {
+      "tag": "p",
+      "text": "NAME",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "500",
+      "color": "rgb(0, 0, 0)",
+      "y": 2028,
+      "x": 902
+    },
+    {
+      "tag": "p",
+      "text": "EMAIL",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "500",
+      "color": "rgb(0, 0, 0)",
+      "y": 2028,
+      "x": 1146
+    },
+    {
+      "tag": "p",
+      "text": "PROJECT / INQUIRY",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "500",
+      "color": "rgb(0, 0, 0)",
+      "y": 2125,
+      "x": 902
+    },
+    {
+      "tag": "p",
+      "text": "BUDGET RANGE",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "500",
+      "color": "rgb(0, 0, 0)",
+      "y": 2277,
+      "x": 902
+    },
+    {
+      "tag": "p",
+      "text": "TIMELINE",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "500",
+      "color": "rgb(0, 0, 0)",
+      "y": 2374,
+      "x": 902
+    },
+    {
+      "tag": "p",
+      "text": "Send inquiry",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "12px",
+      "weight": "500",
+      "color": "rgb(247, 246, 242)",
+      "y": 2465,
+      "x": 1266
+    }
+  ],
+  "images": [
+    {
+      "src": "https://framerusercontent.com/images/d7IeofyqQsLaSK2ZNPSo362Kg3g.jpg?scale-down-to=1024&width=1920&height=1080",
+      "alt": "",
+      "w": 524,
+      "h": 500,
+      "y": 389,
+      "x": 60
+    },
+    {
+      "src": "https://framerusercontent.com/images/p0dnfL291XaWOaP68dMwR4FuU.jpg?scale-down-to=1024&width=6624&height=6320",
+      "alt": "",
+      "w": 524,
+      "h": 500,
+      "y": 389,
+      "x": 617
+    },
+    {
+      "src": "https://framerusercontent.com/images/hbjUcRNyBdRn7EpyowDC2NzT9A8.jpg?scale-down-to=1024&width=6624&height=6320",
+      "alt": "",
+      "w": 524,
+      "h": 500,
+      "y": 955,
+      "x": 60
+    },
+    {
+      "src": "https://framerusercontent.com/images/Mu92A9vzXqvFCANPIvKKUmK8s0A.png?scale-down-to=1024&width=4096&height=4096",
+      "alt": "",
+      "w": 566,
+      "h": 566,
+      "y": 922,
+      "x": 575
+    },
+    {
+      "src": "data:image/svg+xml,<svg display=\"block\" id=\"1330871631\" role=\"presentation\" viewBox=\"0 0 67 74\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"transparent\" height=\"74.02662389911714px\" id=\"Zx_WPvDUz\" transform=\"translate(-0.013 -0.027)\" width=\"67.01324960030617px\"><path d=\"M 67 0 L 67 74 L 0 74 L 0 0 Z\" fill=\"transparent\" height=\"74px\" id=\"YL1RzEfLf\" transform=\"translate(0.013 0.027)\" width=\"67px\"/><path d=\"M 67.013 37.353 L 67.013 43.636 L 63.885 43.636 C 48.918 43.636 36.735 55.869 36.735 70.898 L 36.735 74.027 L 30.477 74.027 L 30.477 70.885 C 30.477 55.856 18.215 43.623 3.129 43.623 L 0 43.623 L 0 37.339 L 3.129 37.339 C 14.384 37.339 24.379 42.904 30.477 51.41 L 30.477 0 L 36.735 0 L 36.735 51.37 C 42.806 42.89 52.709 37.353 63.885 37.353 Z\" fill=\"rgb(0, 0, 0)\" height=\"74.02662389999999px\" id=\"juuA8SyoI\" transform=\"translate(0 0)\" width=\"67.0132496px\"/></g></svg>",
+      "alt": "",
+      "w": 67,
+      "h": 74,
+      "y": 233,
+      "x": 1074
+    }
+  ],
+  "links": [
+    "./projects",
+    "./about",
+    "./contact",
+    "./archive",
+    "mailto:elinafaurgraphic@gmail.com",
+    "https://www.instagram.com/elina.faur/",
+    "https://www.framer.com"
+  ],
+  "phone": {
+    "title": "Elina Faur",
+    "description": "Made with Framer",
+    "texts": [
+      {
+        "tag": "p",
+        "text": "PROJECTS",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 0, 0)",
+        "y": 26,
+        "x": 164
+      },
+      {
+        "tag": "a",
+        "text": "PROJECTS",
+        "href": "./projects",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 153, 255)",
+        "y": 25,
+        "x": 164
+      },
+      {
+        "tag": "p",
+        "text": "ABOUT",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 0, 0)",
+        "y": 26,
+        "x": 229
+      },
+      {
+        "tag": "a",
+        "text": "ABOUT",
+        "href": "./about",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 153, 255)",
+        "y": 25,
+        "x": 229
+      },
+      {
+        "tag": "p",
+        "text": "CONTACT",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 0, 0)",
+        "y": 26,
+        "x": 273
+      },
+      {
+        "tag": "a",
+        "text": "CONTACT",
+        "href": "./contact",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 153, 255)",
+        "y": 25,
+        "x": 273
+      },
+      {
+        "tag": "p",
+        "text": "ARCHIVE",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 0, 0)",
+        "y": 26,
+        "x": 330
+      },
+      {
+        "tag": "a",
+        "text": "ARCHIVE",
+        "href": "./archive",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 153, 255)",
+        "y": 25,
+        "x": 330
+      },
+      {
+        "tag": "p",
+        "text": "MANCINI/FONT DESIGN",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 0, 0)",
+        "y": 210,
+        "x": 20
+      },
+      {
+        "tag": "p",
+        "text": "HANA/LANGUAGE LEARNING APP AND BOOK",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 0, 0)",
+        "y": 597,
+        "x": 20
+      },
+      {
+        "tag": "p",
+        "text": "MOZI.M/CINEMA APP",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 0, 0)",
+        "y": 984,
+        "x": 20
+      },
+      {
+        "tag": "p",
+        "text": "BOOK DESIGN/SÁNDOR MÁRAI/HERBARIUM",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 0, 0)",
+        "y": 1372,
+        "x": 20
+      },
+      {
+        "tag": "p",
+        "text": "PROJECTS",
+        "font": "\"PP Neue World Semi Condensed Light\", \"PP Neue World Semi Condensed Light Placeholder\", sans-serif",
+        "size": "64px",
+        "weight": "300",
+        "color": "rgb(0, 0, 0)",
+        "y": 104,
+        "x": 20
+      },
+      {
+        "tag": "h2",
+        "text": "Let's \nTalk",
+        "font": "\"PP Playground Light\", \"PP Playground Light Placeholder\", sans-serif",
+        "size": "408.377px",
+        "weight": "300",
+        "color": "rgb(247, 246, 242)",
+        "y": 1905,
+        "x": 20
+      },
+      {
+        "tag": "p",
+        "text": "elinafaurgraphic@gmail.com",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "14px",
+        "weight": "500",
+        "color": "rgb(247, 246, 242)",
+        "y": 2315,
+        "x": 20
+      },
+      {
+        "tag": "a",
+        "text": "elinafaurgraphic@gmail.com",
+        "href": "mailto:elinafaurgraphic@gmail.com",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "14px",
+        "weight": "500",
+        "color": "rgb(247, 246, 242)",
+        "y": 2313,
+        "x": 20
+      },
+      {
+        "tag": "p",
+        "text": "START A PROJECT",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "12px",
+        "weight": "500",
+        "color": "rgb(0, 0, 0)",
+        "y": 2390,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "A few details are enough to begin.",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(0, 0, 0)",
+        "y": 2424,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "NAME",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "500",
+        "color": "rgb(0, 0, 0)",
+        "y": 2483,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "EMAIL",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "500",
+        "color": "rgb(0, 0, 0)",
+        "y": 2560,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "PROJECT / INQUIRY",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "500",
+        "color": "rgb(0, 0, 0)",
+        "y": 2657,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "BUDGET RANGE",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "500",
+        "color": "rgb(0, 0, 0)",
+        "y": 2809,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "TIMELINE",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "500",
+        "color": "rgb(0, 0, 0)",
+        "y": 2906,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "Send inquiry",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "12px",
+        "weight": "500",
+        "color": "rgb(247, 246, 242)",
+        "y": 2997,
+        "x": 236
+      }
+    ],
+    "images": [
+      {
+        "src": "https://framerusercontent.com/images/d7IeofyqQsLaSK2ZNPSo362Kg3g.jpg?scale-down-to=512&width=1920&height=1080",
+        "alt": "",
+        "w": 350,
+        "h": 334,
+        "y": 235,
+        "x": 20
+      },
+      {
+        "src": "https://framerusercontent.com/images/p0dnfL291XaWOaP68dMwR4FuU.jpg?scale-down-to=512&width=6624&height=6320",
+        "alt": "",
+        "w": 350,
+        "h": 334,
+        "y": 622,
+        "x": 20
+      },
+      {
+        "src": "https://framerusercontent.com/images/hbjUcRNyBdRn7EpyowDC2NzT9A8.jpg?scale-down-to=512&width=6624&height=6320",
+        "alt": "",
+        "w": 350,
+        "h": 334,
+        "y": 1010,
+        "x": 20
+      },
+      {
+        "src": "https://framerusercontent.com/images/Mu92A9vzXqvFCANPIvKKUmK8s0A.png?scale-down-to=512&width=4096&height=4096",
+        "alt": "",
+        "w": 380,
+        "h": 380,
+        "y": 1375,
+        "x": -8
+      },
+      {
+        "src": "data:image/svg+xml,<svg display=\"block\" id=\"1330871631\" role=\"presentation\" viewBox=\"0 0 67 74\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"transparent\" height=\"74.02662389911714px\" id=\"Zx_WPvDUz\" transform=\"translate(-0.013 -0.027)\" width=\"67.01324960030617px\"><path d=\"M 67 0 L 67 74 L 0 74 L 0 0 Z\" fill=\"transparent\" height=\"74px\" id=\"YL1RzEfLf\" transform=\"translate(0.013 0.027)\" width=\"67px\"/><path d=\"M 67.013 37.353 L 67.013 43.636 L 63.885 43.636 C 48.918 43.636 36.735 55.869 36.735 70.898 L 36.735 74.027 L 30.477 74.027 L 30.477 70.885 C 30.477 55.856 18.215 43.623 3.129 43.623 L 0 43.623 L 0 37.339 L 3.129 37.339 C 14.384 37.339 24.379 42.904 30.477 51.41 L 30.477 0 L 36.735 0 L 36.735 51.37 C 42.806 42.89 52.709 37.353 63.885 37.353 Z\" fill=\"rgb(0, 0, 0)\" height=\"74.02662389999999px\" id=\"juuA8SyoI\" transform=\"translate(0 0)\" width=\"67.0132496px\"/></g></svg>",
+        "alt": "",
+        "w": 43,
+        "h": 52,
+        "y": 110,
+        "x": 327
+      }
+    ],
+    "links": [
+      "./projects",
+      "./about",
+      "./contact",
+      "./archive",
+      "./",
+      "mailto:elinafaurgraphic@gmail.com",
+      "https://www.instagram.com/elina.faur/",
+      "https://www.framer.com"
+    ]
+  }
+}

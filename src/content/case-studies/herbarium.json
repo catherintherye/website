@@ -1,0 +1,441 @@
+{
+  "title": "Mancini — Type Design Case Study",
+  "description": "A cinematic editorial case study documenting the development of Mancini, a custom display typeface by Elina Faur.",
+  "hero": {
+    "image": "/framer/images/NnRDeF83l06QwFd6TWrPpZB8us.jpg",
+    "alt": "",
+    "labels": {
+      "left": [
+        "BOOK DESIGN",
+        "2023"
+      ],
+      "right": [
+        "THE HERBARIUM",
+        "DIPLOMA PROJECT"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "title",
+          "text": "The Herbarium"
+        },
+        {
+          "type": "label",
+          "text": "DIPLOMA PROJECT"
+        },
+        {
+          "type": "label",
+          "text": "BUDAPEST METROPOLITAN UNIVERSITY"
+        },
+        {
+          "type": "label",
+          "text": "2023"
+        }
+      ],
+      "right": [
+        {
+          "type": "label",
+          "text": "01 / PROJECT OVERVIEW"
+        },
+        {
+          "type": "lead",
+          "text": "A book about life — interpreted through gesture, rhythm and the physical act of reading."
+        },
+        {
+          "type": "body",
+          "text": "Füves Könyv is my diploma book project based on Sándor Márai’s collection of 202 reflections on life and the people living it."
+        },
+        {
+          "type": "body",
+          "text": "While reading the book repeatedly, I became interested in how much imagery was already contained within the language itself. Rather than   Márai’s words literally, I wanted the visual system to emerge from the emotions and sensations I experienced while reading them."
+        },
+        {
+          "type": "body",
+          "text": "This led me to calligraphy and suminagashi: two processes in which movement, gesture and unpredictability become visible. Through them, the book developed \na second language alongside the written text — one that \nis experienced through form, ink and material."
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/T71bo3QDA6Rd3EfRZTD5zzrKsg.jpg",
+          "alt": "",
+          "width": 1200,
+          "height": 722
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "label",
+          "text": "02 / THE TECHNIQUE"
+        },
+        {
+          "type": "heading",
+          "text": "Ink, gesture and the flow \nof life"
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "Calligraphy became my starting point because of its direct relationship with gesture. A handwritten stroke records movement, pressure and hesitation, allowing the act of drawing to carry some of the emotion I experienced while reading Márai."
+        },
+        {
+          "type": "body",
+          "text": "I began by experimenting with Fraktur, first drawing complete characters and later reducing them into fragments, strokes and isolated lines. As legibility disappeared, the forms began to exist somewhere between language and image."
+        },
+        {
+          "type": "body",
+          "text": "I then combined these calligraphic studies with suminagashi. The floating ink introduced an element I could guide but never completely control. \nIts movement became a metaphor for the continuous \nflow of life running through Márai’s writing."
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "image",
+          "src": "/framer/images/RBsuzeXn5ubnJfOo2R2Ol8i4s.jpg",
+          "alt": "",
+          "width": 515,
+          "height": 483
+        },
+        {
+          "type": "image",
+          "src": "/framer/images/UnQ9KjUHpGQ6HrNHiQyNrPxE.jpg",
+          "alt": "",
+          "width": 512,
+          "height": 483
+        }
+      ],
+      "right": [
+        {
+          "type": "image",
+          "src": "/framer/images/HHtsIcgEx5N7kLhs0WSVpphTuao.jpg",
+          "alt": "",
+          "width": 512,
+          "height": 483
+        },
+        {
+          "type": "image",
+          "src": "/framer/images/sT4YGeqOxnhembNVDEtcV4vQs8.jpg",
+          "alt": "",
+          "width": 515,
+          "height": 483
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/D8PZRKPs6tuubpZwOwzPArNSw0.jpeg",
+          "alt": "",
+          "width": 1200,
+          "height": 634
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "label",
+          "text": "03 / PROCESS"
+        },
+        {
+          "type": "heading",
+          "text": "About the book"
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "The edition I worked from did not contain a table of contents. Whenever I wanted to return to a particular passage, finding it again was difficult."
+        },
+        {
+          "type": "body",
+          "text": "That became an editorial problem as well as a visual one."
+        },
+        {
+          "type": "body",
+          "text": "I reorganised Márai’s 202 writings into seven thematic groups, creating landmarks within a book that can otherwise be entered from almost anywhere."
+        },
+        {
+          "type": "lead",
+          "text": "The 7 Themes of the Book"
+        },
+        {
+          "type": "body",
+          "text": "01 — Humans, Life, Death and War\n02 — God and Work\n03 — Nature\n04 — Travel\n05 — Your Country\n06 — Reading and Writing\n07 — The Writer, Creation and Masterpieces"
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "image",
+          "src": "/framer/images/I3ilBC6ISHJyIlAvuMNyHqeavU.png",
+          "alt": "",
+          "width": 512,
+          "height": 483
+        },
+        {
+          "type": "image",
+          "src": "/framer/images/bY2th1aopKZ7XeStn3vEu3ZkH8.png",
+          "alt": "",
+          "width": 512,
+          "height": 483
+        }
+      ],
+      "right": [
+        {
+          "type": "image",
+          "src": "/framer/images/L8fYOS1QAoEr9MBNcqnvkd1Ns8.jpg",
+          "alt": "",
+          "width": 515,
+          "height": 483
+        },
+        {
+          "type": "image",
+          "src": "/framer/images/0xDYK16Fl4RPzWzhyBFRCWAVzHQ.png",
+          "alt": "",
+          "width": 515,
+          "height": 483
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "image",
+          "src": "/framer/images/WkWf1dZxGxBEH9Ju9DaQ0WSY988.png",
+          "alt": "Detail of Mancini circular glyph forms",
+          "width": 504,
+          "height": 500
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "One of the calligraphic illustrations was vectorised and transformed into a laser-cut pattern for the slipcase."
+        },
+        {
+          "type": "body",
+          "text": "The opening deliberately reveals parts of the book cover underneath. Instead of simply containing the object, the slipcase becomes another layer through which the reader encounters it."
+        },
+        {
+          "type": "heading",
+          "text": "An image within an image."
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/5YkRYbchBKwBhQYHyVJxNjuukE.png",
+          "alt": "Experimental Mancini specimen with enlarged blue glyphs and yellow interventions",
+          "width": 1120,
+          "height": 731
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "label",
+          "text": "04 / ADDITIONAL"
+        },
+        {
+          "type": "heading",
+          "text": "A series of books"
+        },
+        {
+          "type": "lead",
+          "text": "One visual language."
+        },
+        {
+          "type": "lead",
+          "text": "Three different ways of thinking about life."
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "I wanted the diploma project to exist as the beginning of a broader philosophical book series rather than as a single isolated object."
+        },
+        {
+          "type": "body",
+          "text": "I therefore created two additional editions:"
+        },
+        {
+          "type": "body",
+          "text": "Tao Te Ching and Meditations"
+        },
+        {
+          "type": "body",
+          "text": "Both covers were created using Japanese sumi ink, but each responds to its text differently."
+        },
+        {
+          "type": "body",
+          "text": "For Tao Te Ching, the composition refers to the wheel of life, using a cylindrical movement to suggest continuity and repetition."
+        },
+        {
+          "type": "body",
+          "text": "For Meditations, the ink becomes \na representation of human thought and reflection \n— fluid, layered and constantly shifting."
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/hFqfon8AEYNpyk7sWDV4sCDs7g.png",
+          "alt": "Hand-drawn Mancini letterform studies with annotations",
+          "width": 1080,
+          "height": 820
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "image",
+          "src": "/framer/images/0nGa1HZz4QgwOXwQOeREZ9few8.png",
+          "alt": "Pencil sketch of Mancini alphabet development",
+          "width": 520,
+          "height": 600
+        },
+        {
+          "type": "image",
+          "src": "/framer/images/Ei2DjTzVrtVRfFsGrRSWm09qik.png",
+          "alt": "Pencil sketch of Mancini alphabet development",
+          "width": 520,
+          "height": 600
+        }
+      ],
+      "right": [
+        {
+          "type": "image",
+          "src": "/framer/images/hPVkdvO4Me0ZWH72aAK32aF9l5Q.png",
+          "alt": "Pencil sketch of Mancini alphabet development",
+          "width": 520,
+          "height": 600
+        },
+        {
+          "type": "image",
+          "src": "/framer/images/8bWMFTAMSEynrpesG1z1xSBIIU.jpg",
+          "alt": "Pencil sketch of Mancini alphabet development",
+          "width": 520,
+          "height": 600
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "label",
+          "text": "05 / THE FINAL PRODUCT"
+        },
+        {
+          "type": "heading",
+          "text": "A book is more than the words inside it."
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "Füves Könyv became an exploration of how a physical book can communicate through more than text."
+        },
+        {
+          "type": "body",
+          "text": "Calligraphy translates reading into gesture."
+        },
+        {
+          "type": "body",
+          "text": "Suminagashi introduces movement and unpredictability."
+        },
+        {
+          "type": "body",
+          "text": "Typography establishes rhythm."
+        },
+        {
+          "type": "body",
+          "text": "Tracing paper controls what is revealed and what remains hidden."
+        },
+        {
+          "type": "body",
+          "text": "Binding makes the construction of the object visible."
+        },
+        {
+          "type": "lead",
+          "text": "The final book does not attempt to illustrate Márai literally. Instead, it creates a parallel visual language shaped by the same things I found throughout the text:"
+        },
+        {
+          "type": "lead",
+          "text": "life, movement, memoryand human experience."
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/0WJtn9VotGFgwGRcASePEkqwbOs.png",
+          "alt": "Un Limoncello per Favore poster application for the Mancini typeface",
+          "width": 1188,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "heading",
+          "text": "Credits"
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "DESIGN\nElina Faur"
+        },
+        {
+          "type": "body",
+          "text": "SUPERVISOR\nZoltán Csordás"
+        },
+        {
+          "type": "body",
+          "text": "CONSULTANT\nAnna Oroszy"
+        },
+        {
+          "type": "body",
+          "text": "YEAR\n2023 / Diploma project / Metropolitan University of Budapest"
+        },
+        {
+          "type": "body",
+          "text": "DISCIPLINES\nBook Design / Editorial Design / Calligraphy / Illustration / Bookbinding"
+        }
+      ]
+    }
+  ]
+}

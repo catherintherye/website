@@ -1,0 +1,7 @@
+---
+interface Props { color?: string; size?: number }
+const { color = "currentColor", size = 28 } = Astro.props;
+---
+<svg width={size} height={size * 26 / 28} viewBox="0 0 28 26" fill="none" aria-hidden="true">
+  <path fill-rule="evenodd" clip-rule="evenodd" fill={color} d="M25.1738 19.6709H0.0264739V16.8447H28V25.3031H5.5635V22.4769H25.1738V19.6709ZM12.5539 8.71222C12.5539 8.71222 9.27787 14.0204 0.0264739 14.0204V11.2339C0.0264739 11.2339 12.5539 11.9233 12.5539 0H15.3801C15.3801 11.9233 27.9074 11.2339 27.9074 11.2339V14.0204C18.656 14.0204 15.3801 8.71222 15.3801 8.71222V14.0185H12.5539V8.71222ZM2.82619 22.4769V25.3031H0V22.4769H2.82619Z" />
+</svg>

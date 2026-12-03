@@ -1,0 +1,347 @@
+{
+  "title": "Mancini — Type Design Case Study",
+  "description": "A cinematic editorial case study documenting the development of Mancini, a custom display typeface by Elina Faur.",
+  "hero": {
+    "image": "/framer/images/f4PRBSWHvTheKzsVxSbg0Nzk.jpg",
+    "alt": "",
+    "labels": {
+      "left": [
+        "TYPE DESIGN",
+        "2025"
+      ],
+      "right": [
+        "MANCINI",
+        "DISPLAY TYPEFACE"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "title",
+          "text": "MANCINI"
+        },
+        {
+          "type": "label",
+          "text": "TYPE DESIGN"
+        },
+        {
+          "type": "label",
+          "text": "TYPEFACE DEVELOPMENT"
+        },
+        {
+          "type": "label",
+          "text": "EDITORIAL / POSTER DESIGN"
+        },
+        {
+          "type": "label",
+          "text": "2025"
+        }
+      ],
+      "right": [
+        {
+          "type": "label",
+          "text": "PROJECT OVERVIEW"
+        },
+        {
+          "type": "lead",
+          "text": "Mancini is a custom display typeface inspired by composer Henry Mancini, created as a typographic interpretation of the elegance, rhythm and cinematic character of his work."
+        },
+        {
+          "type": "body",
+          "text": "Rather than translating his music literally, I explored how its sense of refinement, movement and unexpected personality could exist within letterforms. Classical serif structures are interrupted by exaggerated circular gestures, open counters and unconventional details, creating a typeface that shifts between restraint and playfulness."
+        },
+        {
+          "type": "body",
+          "text": "The project began through hand-drawn studies before developing into a complete display system and finally being tested through editorial and poster applications."
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "image",
+          "src": "/framer/images/kGwISB27l9OLjcHfSgNXMnoVFvA.jpg",
+          "alt": "Black-and-white archival portrait of Henry Mancini",
+          "width": 504,
+          "height": 620
+        },
+        {
+          "type": "label",
+          "text": "01 / INSPIRATION"
+        },
+        {
+          "type": "caption",
+          "text": "Henry Mancini as the conceptual source for the typeface."
+        }
+      ],
+      "right": [
+        {
+          "type": "label",
+          "text": "01 / INSPIRATION"
+        },
+        {
+          "type": "heading",
+          "text": "From music to letterform"
+        },
+        {
+          "type": "body",
+          "text": "The project began with Henry Mancini’s musical identity rather than with a particular historical typeface. I was interested in the tension within his work: elegance without stiffness, memorable structure combined with wit, and sophistication that could still feel immediate and accessible."
+        },
+        {
+          "type": "body",
+          "text": "Mancini became the starting point for translating these contrasts from sound into shape."
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "label",
+          "text": "02 / THE TYPEFACE"
+        },
+        {
+          "type": "heading",
+          "text": "Rhythm through contrast."
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "Mancini is a high-contrast display serif built around a dialogue between discipline and interruption. Its underlying structure is classical: tall proportions, controlled vertical strokes, pronounced contrast and sharp serif details create an elegant and composed foundation."
+        },
+        {
+          "type": "body",
+          "text": "Against this structure sit deliberately exaggerated geometric gestures. Circular characters become particularly expressive. Forms such as C, O, G and Q expand into large, almost graphic loops, interrupting the rhythm created by the narrower serif characters around them."
+        },
+        {
+          "type": "body",
+          "text": "Instead of treating every glyph with identical logic, individual characters are allowed to develop their own personality. The result is a deliberately uneven rhythm: narrow → wide → structured → circular → structured again."
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/tw7P2VD1eIWFcdNbEUIvcQSBg.jpg",
+          "alt": "Mancini alphabet and numeral specimen in cobalt blue",
+          "width": 1120,
+          "height": 780
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "image",
+          "src": "/framer/images/1i4UvYtgm7GAdd2wlsDy5dg.jpg",
+          "alt": "Detail of Mancini circular glyph forms",
+          "width": 504,
+          "height": 500
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "The design interprets Mancini’s creative character through contrast. The traditional serif skeleton represents the precision and sophistication associated with orchestral composition, while the oversized circles, disrupted proportions and unexpected details introduce a more spontaneous rhythm."
+        },
+        {
+          "type": "body",
+          "text": "Instead of breaking the system completely, these unusual forms repeatedly return throughout the alphabet. They work almost like a recurring musical motif: a circle appears, disappears, then returns inside another character."
+        },
+        {
+          "type": "lead",
+          "text": "For me, this became the typographic equivalent of Mancini’s balance between polish and playfulness: \na controlled system that still leaves space for character."
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/1i4UvYtgm7GAdd2wlsDy5dg.jpg",
+          "alt": "Experimental Mancini specimen with enlarged blue glyphs and yellow interventions",
+          "width": 1120,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "label",
+          "text": "03 / FORM STUDIES"
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "caption",
+          "text": "The circular construction became one of the defining elements of Mancini. Isolating and repeating these curves created continuity across otherwise highly individual forms."
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "label",
+          "text": "04 / PROCESS"
+        },
+        {
+          "type": "heading",
+          "text": "Drawing before digitising."
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "The typeface began on paper. Before refining the forms digitally, I repeatedly redrew individual characters to understand their proportions, weight and internal relationships."
+        },
+        {
+          "type": "body",
+          "text": "The sketches show the process of negotiating between consistency and individuality: widening one character, narrowing another, adjusting bowls and serifs, and testing how far a form could be distorted before it stopped belonging to the same family."
+        },
+        {
+          "type": "body",
+          "text": "Rather than removing these imperfections immediately, drawing by hand allowed unexpected solutions to emerge. The final digital forms preserve some of this tension between constructed geometry and human decision-making."
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/ZZGaj0DP4md0GmNFJnW63sC6bOI.jpg",
+          "alt": "Hand-drawn Mancini letterform studies with annotations",
+          "width": 1080,
+          "height": 820
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "label",
+          "text": "04 / PROCESS"
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "caption",
+          "text": "Construction lines, corrections and alternative proportions from the first hand-drawn studies."
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "image",
+          "src": "/framer/images/P4h1O6NHDlht7j2gqXEcGee5I.jpg",
+          "alt": "Pencil sketch of Mancini alphabet development",
+          "width": 504,
+          "height": 600
+        },
+        {
+          "type": "label",
+          "text": "HAND-DRAWN INVESTIGATION"
+        },
+        {
+          "type": "caption",
+          "text": "Large structural decisions were resolved before the forms moved on screen."
+        }
+      ],
+      "right": [
+        {
+          "type": "image",
+          "src": "/framer/images/ZZGaj0DP4md0GmNFJnW63sC6bOI.jpg",
+          "alt": "Close detail of hand-drawn Mancini letterforms",
+          "width": 504,
+          "height": 563
+        },
+        {
+          "type": "label",
+          "text": "WIDTH STUDY"
+        },
+        {
+          "type": "label",
+          "text": "BOWL / STEM RELATIONSHIP"
+        },
+        {
+          "type": "label",
+          "text": "ALTERNATIVE PROPORTION"
+        },
+        {
+          "type": "label",
+          "text": "SERIF DEVELOPMENT"
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "label",
+          "text": "05 / APPLICATION"
+        },
+        {
+          "type": "heading",
+          "text": "From alphabet to image."
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "A typeface only fully reveals its personality once it begins to carry content. To test Mancini outside the specimen sheet, I created a fictional film-poster application titled Un Limoncello per Favore."
+        },
+        {
+          "type": "body",
+          "text": "The composition places the typeface in a cinematic context, pairing its high-contrast letterforms with a saturated blue field and photographic lemon branches. The poster allowed the typeface’s exaggerated circular characters to become part of the image rather than functioning only as text."
+        },
+        {
+          "type": "lead",
+          "text": "Typography, photography and colour begin to operate as one composition."
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "label",
+          "text": "UN LIMONCELLO PER FAVORE"
+        },
+        {
+          "type": "caption",
+          "text": "Poster application / typography, photography and colour in one composition."
+        }
+      ],
+      "right": [
+        {
+          "type": "image",
+          "src": "/framer/images/g5MOvqANTwdyiXGVL4abHE32M.jpg",
+          "alt": "Un Limoncello per Favore poster application for the Mancini typeface",
+          "width": 614,
+          "height": 871
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+---
+import Nav from "./Nav.astro";
+import Arrow from "./Arrow.astro";
+import { projects } from "../data/site";
+---
+<section class="frame projects" id="projects">
+  <Nav theme="light" />
+  <div class="pad">
+    <header>
+      <h2 class="t-section">PROJECTS</h2>
+      <Arrow direction="down" color="#000" />
+    </header>
+    <div class="grid">
+      {projects.map((p) => (
+        <a href={p.href} class="card">
+          <p class="t-meta">{p.label}</p>
+          <div class="media"><img src={p.image} alt={p.alt} loading="lazy" /></div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects { background: #fff; padding-bottom: 120px; }
+  header { display: flex; justify-content: space-between; align-items: center; margin: 80px 0 64px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 33px; padding-inline: 60px; }
+  .card { display: flex; flex-direction: column; gap: 12px; }
+  .media { aspect-ratio: 524 / 500; overflow: hidden; }
+  .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s cubic-bezier(.44,0,.56,1); }
+  .card:hover img { transform: scale(1.04); }
+  @media (max-width: 809.98px) {
+    header { margin: 40px 0; }
+    header :global(svg) { width: 48px; height: auto; }
+    .grid { grid-template-columns: 1fr; padding-inline: 0; }
+  }
+</style>

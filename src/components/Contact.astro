@@ -1,0 +1,58 @@
+---
+import { email, instagram } from "../data/site";
+---
+<section class="contact" id="contact">
+  <div class="layout">
+    <h2 class="title">Let's<br />Talk</h2>
+
+    <!-- Framer handled form submissions itself. Here the form opens the visitor's mail app with the
+         details filled in. Swap in a form service (Formspree, Netlify Forms, etc.) to receive them directly. -->
+    <form class="card" data-email={email}>
+      <p class="t-label head">START A PROJECT</p>
+      <p class="t-body">A few details are enough to begin.</p>
+      <div class="row">
+        <label><span class="t-label">NAME</span><input name="name" placeholder="Your name" required /></label>
+        <label><span class="t-label">EMAIL</span><input name="email" type="email" placeholder="you@studio.com" required /></label>
+      </div>
+      <label><span class="t-label">PROJECT / INQUIRY</span><textarea name="project" rows="3" placeholder="What are you hoping to make?"></textarea></label>
+      <label><span class="t-label">BUDGET RANGE</span><input name="budget" placeholder="Your available range" /></label>
+      <label><span class="t-label">TIMELINE</span><input name="timeline" placeholder="When would you like to begin?" /></label>
+      <button type="submit">Send inquiry</button>
+    </form>
+  </div>
+
+  <footer>
+    <a href={`mailto:${email}`}>{email}</a>
+    <a href={instagram} target="_blank" rel="noopener" aria-label="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+    </a>
+  </footer>
+</section>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>("form[data-email]")) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const body = [...d.entries()].map(([k, v]) => `${k}: ${v}`).join("\n");
+      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(`Project inquiry from ${d.get("name")}`)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+</script>
+
+<style>
+  .contact { background: var(--blue); color: var(--paper); padding: 100px 40px 60px; }
+  .layout { display: grid; grid-template-columns: 1fr 556px; align-items: end; gap: 40px; max-width: 1440px; margin: 0 auto; }
+  .title { font-family: var(--font-script); font-weight: 300; font-size: 396px; line-height: 1.2; letter-spacing: 0.02em; font-style: normal; }
+  .card { background: var(--paper); color: #000; border: 1px solid #000; padding: 24px; display: flex; flex-direction: column; gap: 32px; margin-bottom: 60px; }
+  .head { font-size: 12px; margin-bottom: -16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { display: flex; flex-direction: column; gap: 12px; }
+  input, textarea { font: inherit; font-size: 13px; background: none; border: 0; border-bottom: 1px solid #000; padding: 4px 0 8px; outline: none; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: var(--graphite); }
+  button { align-self: flex-end; background: #000; color: var(--paper); font: 500 12px var(--font-mono); padding: 15px 22px; border: 0; cursor: pointer; }
+  button:hover { opacity: .85; }
+  footer { display: flex; gap: 320px; align-items: center; font-size: 14px; font-weight: 500; max-width: 1440px; margin: 40px auto 0; }
+  @media (max-width: 1199.98px) { .layout { grid-template-columns: 1fr; } .title { font-size: 220px; } footer { gap: 40px; } }
+  @media (max-width: 809.98px) { .contact { padding: 60px 20px 40px; } .title { font-size: 120px; } .row { grid-template-columns: 1fr; } footer { justify-content: space-between; } }
+</style>

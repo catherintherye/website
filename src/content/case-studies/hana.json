@@ -1,0 +1,304 @@
+{
+  "title": "Hana — Korean Learning System",
+  "description": "A Korean learning system connecting research, product design, spaced repetition, and editorial learning materials.",
+  "hero": {
+    "image": "/framer/images/bqC2vMMUiucpxKs9KvaQCNBBZvY.jpg",
+    "alt": "",
+    "labels": {
+      "left": [
+        "HANA / LEARNING SYSTEM",
+        "A Korean learning system built around custom flashcards, spaced repetition, and a companion textbook.",
+        "PRODUCT DESIGN  /  UX & UI  /  EDITORIAL DESIGN"
+      ],
+      "right": [
+        "PRODUCT DESIGN / 2025",
+        "SCROLL TO ENTER"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "heading",
+          "text": "Hana"
+        },
+        {
+          "type": "label",
+          "text": "UX RESEARCH\nPRODUCT DESIGN\nAPP DESIGN\nEDITORIAL DESIGN\nLANGUAGE LEARNING SYSTEM\n2025"
+        }
+      ],
+      "right": [
+        {
+          "type": "label",
+          "text": "PROJECT OVERVIEW"
+        },
+        {
+          "type": "lead",
+          "text": "Hana is a concept for a Korean language-learning app designed to help users create and review custom flashcard decks through spaced repetition, while supporting long-term retention with reminders, simple progress tracking and a companion grammar-focused textbook."
+        },
+        {
+          "type": "body",
+          "text": "The project was developed in response to a clear gap \nin existing study tools. Many language-learning apps are either too generic, too gamified, too rigid, or place essential learning features behind paywalls. Hana proposes a more focused alternative: a learning experience tailored specifically to Korean learners, combining structured repetition with accessible, user-led study."
+        },
+        {
+          "type": "body",
+          "text": "Alongside the app, I designed a visual textbook system that supports grammar, vocabulary and writing, allowing Hana to function as a broader educational ecosystem rather than \na standalone product."
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/jzdI5X5f6M0r0D9ylKC9iQTGQ.png",
+          "alt": "",
+          "width": 1201,
+          "height": 644
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/mlgaA82Lx5POTomHbn8wifnJnB8.png",
+          "alt": "",
+          "width": 1200,
+          "height": 983
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "image",
+          "src": "/framer/images/9fxVN9HOk12K9Y6z48JyKbBY6g.jpg",
+          "alt": "",
+          "width": 520,
+          "height": 424
+        },
+        {
+          "type": "image",
+          "src": "/framer/images/nyvkilRtpRJSNyNya3nXtWtzTn0.jpg",
+          "alt": "",
+          "width": 520,
+          "height": 424
+        }
+      ],
+      "right": [
+        {
+          "type": "image",
+          "src": "/framer/images/vJjMNy2bo5hoCmPEOkehjXllM.jpg",
+          "alt": "",
+          "width": 520,
+          "height": 424
+        },
+        {
+          "type": "image",
+          "src": "/framer/images/QveVGayiad4tndz7xqWXv3EUnVw.jpg",
+          "alt": "",
+          "width": 520,
+          "height": 424
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "label",
+          "text": "10 / SOLUTION"
+        },
+        {
+          "type": "heading",
+          "text": "A calmer, more focused way to study Korean."
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "Hana brings together the project’s main ideas into one learning product: custom flashcard deck creation, folder organisation, spaced repetition review, reminder-based study prompts, grammar modules and progress support. Rather than competing through gamification alone, Hana focuses on continuity, clarity and retention."
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "image",
+          "src": "/framer/images/kVW6rNTdjAXF0iYOhfokPq49vDg.png",
+          "alt": "",
+          "width": 238,
+          "height": 518
+        }
+      ],
+      "right": [
+        {
+          "type": "image",
+          "src": "/framer/images/YWiweHnZKNWLhuyeu5SPaQMitw.png",
+          "alt": "",
+          "width": 238,
+          "height": 518
+        },
+        {
+          "type": "image",
+          "src": "/framer/images/WqVKQmi0bNyxEMg5FPjcarRbIM.png",
+          "alt": "",
+          "width": 238,
+          "height": 518
+        },
+        {
+          "type": "image",
+          "src": "/framer/images/FZuCjJOIC8jZQo41zn67YqW4ffY.png",
+          "alt": "",
+          "width": 238,
+          "height": 518
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "label",
+          "text": "11 / COMPANION TEXTBOOK"
+        },
+        {
+          "type": "heading",
+          "text": "From interface to learning ecosystem."
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "Hana was never intended to function as an isolated app. The project expanded into a companion beginner Korean textbook designed to support grammar, writing and vocabulary through a more structured editorial format."
+        },
+        {
+          "type": "body",
+          "text": "This extension turned the project into a broader learning system. The app helps users build habits and review material over time, while the book provides a stable, visually guided environment for deeper understanding and reference."
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/9VCrQL72k5MXKeB66w7OBIF1oKA.jpg",
+          "alt": "",
+          "width": 1200,
+          "height": 760
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "label",
+          "text": "HANA / BEGINNER KOREAN TEXTBOOK"
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "body",
+          "text": "A visual companion for Korean grammar, vocabulary and writing."
+        }
+      ],
+      "right": []
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "label",
+          "text": "13 / VISUAL LANGUAGE"
+        },
+        {
+          "type": "heading",
+          "text": "Approachable, modern and memorable."
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "Across both the digital and print parts of the project, \nthe visual language balances playfulness with clarity. \nBright geometric forms, structured compositions and calm negative space create a distinct identity without making \nthe learning experience feel childish. This consistency ties research, interface, study tools and printed learning content into one coherent product world."
+        }
+      ]
+    },
+    {
+      "layout": "full",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "/framer/images/76wl5HTGKwEVmZldAZFpqx6ysgU.jpg",
+          "alt": "",
+          "width": 1198,
+          "height": 1398
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "heading",
+          "text": "Key Takeaways"
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "01 / Language learning design needs to account for memory, motivation and routine."
+        },
+        {
+          "type": "body",
+          "text": "02 / A useful educational product often works as part of \na broader system, not just a standalone interface."
+        },
+        {
+          "type": "body",
+          "text": "03 / Research, product structure and visual clarity are deeply connected."
+        },
+        {
+          "type": "body",
+          "text": "04 / Hana connects UX thinking with editorial design as one learning practice."
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "left": [
+        {
+          "type": "heading",
+          "text": "Credits"
+        }
+      ],
+      "right": [
+        {
+          "type": "body",
+          "text": "DESIGN\nELINA FAUR"
+        },
+        {
+          "type": "body",
+          "text": "CONSULTANT\nBalázs Kétyi"
+        },
+        {
+          "type": "body",
+          "text": "YEAR\n2025 / Diploma project / Metropolitan University of Budapest"
+        },
+        {
+          "type": "body",
+          "text": "DISCIPLINES\nUX Research / Product Design / UI Design / Editorial Design"
+        }
+      ]
+    }
+  ]
+}

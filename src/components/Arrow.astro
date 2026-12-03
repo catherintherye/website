@@ -1,0 +1,9 @@
+---
+// The site's flourished arrow. Drawn pointing right; `direction` rotates it.
+interface Props { direction?: "right" | "down" | "left" | "up"; color?: string; width?: number; class?: string }
+const { direction = "right", color = "currentColor", width = 74, class: className } = Astro.props;
+const rotate = { right: 0, down: 90, left: 180, up: 270 }[direction];
+---
+<svg class={className} width={width} height={width * 67 / 74} viewBox="0 0 74 67" fill="none" aria-hidden="true" style={`transform: rotate(${rotate}deg)`}>
+  <path fill={color} d="M37.3261 0L43.6093 0L43.6093 3.12861C43.6093 18.0956 55.8428 30.2786 70.8717 30.2786L74 30.2786L74 36.5358L70.8584 36.5358C55.8295 36.5358 43.596 48.7984 43.596 63.8846L43.596 67.0133L37.3128 67.0133L37.3128 63.8846C37.3128 52.6296 42.8771 42.6339 51.3833 36.5358L0 36.5358L0 30.2786L51.3434 30.2786C42.8638 24.207 37.3261 14.3041 37.3261 3.12861L37.3261 0Z" />
+</svg>

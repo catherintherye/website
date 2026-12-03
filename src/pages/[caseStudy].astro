@@ -1,0 +1,102 @@
+---
+// Case-study pages (/mancini, /hana, /herbarium, /mozi.m), rendered from src/content/case-studies/*.json.
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Contact from "../components/Contact.astro";
+
+type Block =
+  | { type: "image"; src: string; alt?: string; width: number; height: number }
+  | { type: "title" | "heading" | "lead" | "body" | "label" | "caption"; text: string };
+type Row = { layout: "full"; blocks: Block[] } | { layout: "split"; left: Block[]; right: Block[] };
+interface CaseStudy {
+  title: string; description?: string;
+  hero?: { image: string; alt?: string; labels: { left: string[]; right: string[] } };
+  rows: Row[];
+}
+
+export function getStaticPaths() {
+  const files = import.meta.glob<CaseStudy>("../content/case-studies/*.json", { eager: true, import: "default" });
+  return Object.entries(files).map(([file, data]) => ({
+    params: { caseStudy: file.split("/").pop()!.replace(/\.json$/, "") },
+    props: { data },
+  }));
+}
+
+const { data } = Astro.props as { data: CaseStudy };
+const tag = (t: Block["type"]) => ({ title: "h1", heading: "h2" } as Record<string, string>)[t] ?? "p";
+---
+<Base title={data.title} description={data.description}>
+  <main>
+    {data.hero && (
+      <section class="hero">
+        <div class="frame"><Nav theme="dark" /></div>
+        <div class="hero-media">
+          <img src={data.hero.image} alt={data.hero.alt ?? ""} />
+          <div class="hero-labels t-meta">
+            <div>{data.hero.labels.left.map((l) => <p>{l}</p>)}</div>
+            <div class="r">{data.hero.labels.right.map((l) => <p>{l}</p>)}</div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <article class="frame">
+      {!data.hero && <Nav theme="light" />}
+      {data.rows.map((row) => (
+        <section class:list={["row", row.layout]}>
+          {(row.layout === "full" ? [row.blocks] : [row.left, row.right]).map((col) => (
+            <div class="col">
+              {col.map((b) =>
+                b.type === "image" ? (
+                  <img src={b.src} alt={b.alt ?? ""} width={b.width} height={b.height} loading="lazy" />
+                ) : (
+                  <Fragment set:html={`<${tag(b.type)} class="b-${b.type}">${b.text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br/>")}</${tag(b.type)}>`} />
+                ),
+              )}
+            </div>
+          ))}
+        </section>
+      ))}
+    </article>
+    <Contact />
+  </main>
+</Base>
+
+<style>
+  .hero { background: #000; color: #fff; }
+  .hero-media { position: relative; padding: 0 40px 40px; }
+  .hero-media img { width: 100%; max-height: 770px; object-fit: cover; }
+  .hero-labels { position: absolute; left: 40px; right: 40px; bottom: 40px; display: flex; justify-content: space-between; padding: 0 0 0; transform: translateY(calc(100% + 16px)); }
+  .hero { padding-bottom: 40px; }
+  .r { text-align: right; }
+
+  article { background: #fff; padding: 120px 0 160px; }
+  .row { padding: 0 180px; margin-bottom: 120px; }
+  .row.split { display: grid; grid-template-columns: 504px 1fr; gap: 72px; align-items: start; }
+  .row.full { padding: 0 160px; }
+  .row.full + .row.full { margin-top: -96px; }
+  .col { display: flex; flex-direction: column; gap: 20px; }
+  .col img { width: 100%; height: auto; }
+
+  :global(.b-title) { font-family: "Mancini", var(--font-display); font-weight: 400; font-size: 112px; line-height: 0.9; }
+  :global(.b-heading) { font-family: "PP Neue World Condensed", var(--font-display); font-weight: 400; font-size: 72px; line-height: 0.95; }
+  :global(.b-lead) { font-family: "PP Neue World Condensed", var(--font-display); font-size: 30px; line-height: 1.1; }
+  :global(.b-body) { font-size: 14px; line-height: 1.5; }
+  :global(.b-label) { font-size: 11px; letter-spacing: 0.02em; }
+  :global(.b-caption) { font-size: 12px; line-height: 1.4; }
+
+  @media (max-width: 1199.98px) {
+    .row, .row.full { padding: 0 60px; }
+    .row.split { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 809.98px) {
+    article { padding: 60px 0 80px; }
+    .row, .row.full { padding: 0 20px; margin-bottom: 64px; }
+    .row.split { grid-template-columns: 1fr; }
+    .hero-media { padding: 0 20px 20px; }
+    .hero-labels { left: 20px; right: 20px; }
+    :global(.b-title) { font-size: 64px; }
+    :global(.b-heading) { font-size: 44px; }
+    :global(.b-lead) { font-size: 22px; }
+  }
+</style>

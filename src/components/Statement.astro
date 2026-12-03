@@ -1,0 +1,27 @@
+---
+import Nav from "./Nav.astro";
+import Arrow from "./Arrow.astro";
+---
+<section class="statement">
+  <div class="frame">
+    <Nav theme="dark" />
+    <h2 class="lines">
+      <span class="t-intro">I design</span>
+      <span class="t-accent">identities,</span>
+      <span class="t-intro">interfaces</span>
+      <span class="t-accent small">and things</span>
+      <Arrow direction="down" color="var(--paper)" width={52} class="arrow" />
+      <span class="t-intro">in between.</span>
+    </h2>
+  </div>
+</section>
+
+<style>
+  .statement { background: #000; color: var(--paper); }
+  .lines { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 60px 20px 100px; font-weight: 300; }
+  .lines span { display: block; }
+  .small { font-size: 163px; }
+  .lines :global(.arrow) { margin: 24px 0 36px; }
+  @media (max-width: 1199.98px) { .small { font-size: 120px; } }
+  @media (max-width: 809.98px) { .small { font-size: 64px; } .lines :global(.arrow) { width: 32px; height: auto; } }
+</style>

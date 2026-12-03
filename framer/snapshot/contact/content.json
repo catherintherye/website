@@ -1,0 +1,376 @@
+{
+  "title": "Elina Faur",
+  "description": "Made with Framer",
+  "texts": [
+    {
+      "tag": "p",
+      "text": "PROJECTS",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "y": 26,
+      "x": 1124
+    },
+    {
+      "tag": "a",
+      "text": "PROJECTS",
+      "href": "./projects",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 153, 255)",
+      "y": 25,
+      "x": 1124
+    },
+    {
+      "tag": "p",
+      "text": "ABOUT",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "y": 26,
+      "x": 1202
+    },
+    {
+      "tag": "a",
+      "text": "ABOUT",
+      "href": "./about",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 153, 255)",
+      "y": 25,
+      "x": 1202
+    },
+    {
+      "tag": "p",
+      "text": "CONTACT",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "y": 26,
+      "x": 1261
+    },
+    {
+      "tag": "a",
+      "text": "CONTACT",
+      "href": "./contact",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 153, 255)",
+      "y": 25,
+      "x": 1261
+    },
+    {
+      "tag": "p",
+      "text": "ARCHIVE",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "y": 26,
+      "x": 1332
+    },
+    {
+      "tag": "a",
+      "text": "ARCHIVE",
+      "href": "./archive",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "400",
+      "color": "rgb(0, 153, 255)",
+      "y": 25,
+      "x": 1332
+    },
+    {
+      "tag": "h2",
+      "text": "Let's \nTalk",
+      "font": "\"PP Playground Light\", \"PP Playground Light Placeholder\", sans-serif",
+      "size": "408.377px",
+      "weight": "300",
+      "color": "rgb(247, 246, 242)",
+      "y": 176,
+      "x": 32
+    },
+    {
+      "tag": "p",
+      "text": "elinafaurgraphic@gmail.com",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "14px",
+      "weight": "500",
+      "color": "rgb(247, 246, 242)",
+      "y": 1094,
+      "x": 32
+    },
+    {
+      "tag": "a",
+      "text": "elinafaurgraphic@gmail.com",
+      "href": "mailto:elinafaurgraphic@gmail.com",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "14px",
+      "weight": "500",
+      "color": "rgb(247, 246, 242)",
+      "y": 1092,
+      "x": 32
+    },
+    {
+      "tag": "p",
+      "text": "START A PROJECT",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "12px",
+      "weight": "500",
+      "color": "rgb(0, 0, 0)",
+      "y": 530,
+      "x": 910
+    },
+    {
+      "tag": "p",
+      "text": "A few details are enough to begin.",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "13px",
+      "weight": "400",
+      "color": "rgb(0, 0, 0)",
+      "y": 564,
+      "x": 910
+    },
+    {
+      "tag": "p",
+      "text": "NAME",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "500",
+      "color": "rgb(0, 0, 0)",
+      "y": 623,
+      "x": 910
+    },
+    {
+      "tag": "p",
+      "text": "EMAIL",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "500",
+      "color": "rgb(0, 0, 0)",
+      "y": 623,
+      "x": 1154
+    },
+    {
+      "tag": "p",
+      "text": "PROJECT / INQUIRY",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "500",
+      "color": "rgb(0, 0, 0)",
+      "y": 720,
+      "x": 910
+    },
+    {
+      "tag": "p",
+      "text": "BUDGET RANGE",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "500",
+      "color": "rgb(0, 0, 0)",
+      "y": 872,
+      "x": 910
+    },
+    {
+      "tag": "p",
+      "text": "TIMELINE",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "11px",
+      "weight": "500",
+      "color": "rgb(0, 0, 0)",
+      "y": 969,
+      "x": 910
+    },
+    {
+      "tag": "p",
+      "text": "Send inquiry",
+      "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+      "size": "12px",
+      "weight": "500",
+      "color": "rgb(247, 246, 242)",
+      "y": 1060,
+      "x": 1274
+    }
+  ],
+  "images": [],
+  "links": [
+    "./",
+    "./projects",
+    "./about",
+    "./contact",
+    "./archive",
+    "mailto:elinafaurgraphic@gmail.com",
+    "https://www.instagram.com/elina.faur/",
+    "https://www.framer.com"
+  ],
+  "phone": {
+    "title": "Elina Faur",
+    "description": "Made with Framer",
+    "texts": [
+      {
+        "tag": "h2",
+        "text": "Let's \nTalk",
+        "font": "\"PP Playground Light\", \"PP Playground Light Placeholder\", sans-serif",
+        "size": "408.377px",
+        "weight": "300",
+        "color": "rgb(247, 246, 242)",
+        "y": 131,
+        "x": 20
+      },
+      {
+        "tag": "p",
+        "text": "elinafaurgraphic@gmail.com",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "14px",
+        "weight": "500",
+        "color": "rgb(247, 246, 242)",
+        "y": 541,
+        "x": 20
+      },
+      {
+        "tag": "a",
+        "text": "elinafaurgraphic@gmail.com",
+        "href": "mailto:elinafaurgraphic@gmail.com",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "14px",
+        "weight": "500",
+        "color": "rgb(247, 246, 242)",
+        "y": 539,
+        "x": 20
+      },
+      {
+        "tag": "p",
+        "text": "START A PROJECT",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "12px",
+        "weight": "500",
+        "color": "rgb(0, 0, 0)",
+        "y": 616,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "A few details are enough to begin.",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "13px",
+        "weight": "400",
+        "color": "rgb(0, 0, 0)",
+        "y": 650,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "NAME",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "500",
+        "color": "rgb(0, 0, 0)",
+        "y": 709,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "EMAIL",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "500",
+        "color": "rgb(0, 0, 0)",
+        "y": 786,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "PROJECT / INQUIRY",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "500",
+        "color": "rgb(0, 0, 0)",
+        "y": 883,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "BUDGET RANGE",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "500",
+        "color": "rgb(0, 0, 0)",
+        "y": 1035,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "TIMELINE",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "500",
+        "color": "rgb(0, 0, 0)",
+        "y": 1132,
+        "x": 42
+      },
+      {
+        "tag": "p",
+        "text": "Send inquiry",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "12px",
+        "weight": "500",
+        "color": "rgb(247, 246, 242)",
+        "y": 1223,
+        "x": 236
+      },
+      {
+        "tag": "p",
+        "text": "PROJECTS",
+        "font": "Inter, \"Inter Placeholder\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 0, 0)",
+        "y": 26,
+        "x": 164
+      },
+      {
+        "tag": "p",
+        "text": "ABOUT",
+        "font": "Inter, \"Inter Placeholder\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 0, 0)",
+        "y": 26,
+        "x": 229
+      },
+      {
+        "tag": "p",
+        "text": "CONTACT",
+        "font": "Inter, \"Inter Placeholder\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(0, 0, 0)",
+        "y": 26,
+        "x": 273
+      },
+      {
+        "tag": "p",
+        "text": "ARCHIVE",
+        "font": "\"Roboto Mono\", \"Roboto Mono Placeholder\", monospace",
+        "size": "11px",
+        "weight": "400",
+        "color": "rgb(255, 255, 255)",
+        "y": 26,
+        "x": 330
+      }
+    ],
+    "images": [],
+    "links": [
+      "mailto:elinafaurgraphic@gmail.com",
+      "https://www.instagram.com/elina.faur/",
+      "./",
+      "https://www.framer.com"
+    ]
+  }
+}
