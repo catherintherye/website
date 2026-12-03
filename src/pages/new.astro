@@ -1,0 +1,144 @@
+---
+// New landing page: an editorial, motion-led take on the portfolio (preview at /new).
+// Behaviour lives in src/scripts/landing.ts; styles in src/styles/landing.css.
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+import Arrow from "../components/Arrow.astro";
+import { projects, archive, about, email, instagram } from "../data/site";
+import "../styles/landing.css";
+
+type Word = { t: string; script?: boolean; note?: string; img?: string; href?: string; pill?: boolean };
+const [mancini, hana, herbarium, mozi] = projects;
+const lines: Word[][] = [
+  [{ t: "Independent" }, { t: "designer", note: "01", img: about.portrait, href: "/about" }],
+  [{ t: "&" }, { t: "visual" }, { t: "researcher" }, { t: "", pill: true }],
+  [{ t: "I" }, { t: "design" }, { t: "identities,", script: true, note: "02", img: mancini.image, href: mancini.href }],
+  [{ t: "interfaces", note: "03", img: hana.image, href: hana.href }, { t: "and" }, { t: "things" }],
+  [{ t: "in between.", script: true, note: "04", img: herbarium.image, href: herbarium.href }, { t: "For" }, { t: "stories" }],
+  [{ t: "worth" }, { t: "remembering.", note: "05", img: archive[2].image, href: "/archive" }],
+];
+let wi = 0; // running word index for the stagger
+
+const years: Record<string, string> = { "/mancini": "2025", "/hana": "2025", "/herbarium": "2023", "/mozi.m": "2026" };
+const work = [
+  ...projects.map((p) => {
+    const [title, ...rest] = p.label.split("/");
+    const name = p.href === "/herbarium" ? "Herbarium" : title;
+    const kind = p.href === "/herbarium" ? "Book design" : rest.join(" / ");
+    return { href: p.href, title: name, meta: `${kind} / ${years[p.href]}`, image: p.image };
+  }),
+  ...archive.map((a) => ({ href: "/archive", title: a.title, meta: a.type.replaceAll("/", " / "), image: a.image })),
+];
+const pad = (n: number) => String(n).padStart(2, "0");
+const ig = instagram.replace(/\/$/, "").split("/").pop();
+---
+<Base title="Elina Faur — Designer & Visual Researcher">
+  <div class="landing">
+    <!-- Preloader -->
+    <div class="loader" data-loader aria-hidden="true">
+      <p class="loader-mark">
+        {"Elina Faur — Design & visual research".split("").map((c, i) => (
+          <span style={`--i:${i}`}>{c === " " ? " " : c}</span>
+        ))}
+      </p>
+      <p class="loader-count"><span data-count>0</span>%</p>
+    </div>
+
+    <!-- Header + menu -->
+    <header class="top">
+      <a href="/new" class="brand" aria-label="Elina Faur, home"><Logo color="currentColor" size={22} /><span>Elina Faur</span></a>
+      <button class="menu-btn" data-menu-open aria-expanded="false" aria-controls="menu">Menu</button>
+    </header>
+    <nav class="menu" id="menu" data-menu aria-hidden="true">
+      <button class="menu-close" data-menu-close>Close</button>
+      <ul>
+        {[["Work", "#work"], ["Archive", "/archive"], ["About", "/about"], ["Contact", "#contact"]].map(([l, h], i) => (
+          <li style={`--i:${i}`}><a href={h} data-menu-link><sup>[{pad(i + 1)}]</sup>{l}</a></li>
+        ))}
+      </ul>
+      <div class="menu-foot">
+        <a href={`mailto:${email}`}>{email}</a>
+        <a href={instagram} target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Statement -->
+      <section class="hero">
+        <h1 class="statement" data-speed="0.85">
+          {lines.map((line) => (
+            <span class="line">
+              {line.map((w) => {
+                const i = wi++;
+                if (w.pill) return (
+                  <span class="pill-wrap word" style={`--i:${i}`}>
+                    <span class="dash" />
+                    <a class="pill" href="/about" aria-label="About Elina">
+                      <svg class="pill-ring" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="100" cy="50" rx="98" ry="48" pathLength="1" /></svg>
+                      <Logo color="currentColor" size={40} />
+                    </a>
+                  </span>
+                );
+                const Tag = w.href ? "a" : "span";
+                return (
+                  <Tag class:list={["word", { script: w.script, hot: w.img }]} style={`--i:${i}`} href={w.href} data-preview={w.img}>
+                    {w.t}{w.note && <sup class="note">[{w.note}]</sup>}
+                  </Tag>
+                );
+              })}
+            </span>
+          ))}
+        </h1>
+
+        <div class="intro">
+          <p data-reveal>{about.paragraphs[0]} {about.paragraphs[1].split("\n")[0]}</p>
+          <a href="#work" class="scroll" data-reveal>Scroll <Arrow direction="down" color="currentColor" width={18} /></a>
+        </div>
+      </section>
+
+      <!-- Work list -->
+      <section class="work" id="work">
+        <p class="label" data-reveal>Selected work &amp; archive</p>
+        <ul class="rows">
+          {work.map((w, i) => (
+            <li data-reveal style={`--i:${i % 4}`} class:list={{ "archive-start": i === projects.length }}>
+              <a class="row" href={w.href} data-preview={w.image}>
+                <span class="num">{pad(i + 1)}</span>
+                <span class="title">{w.title}</span>
+                <span class="meta">{w.meta}</span>
+                <img class="thumb" src={w.image} alt="" loading="lazy" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Contact -->
+      <section class="outro" id="contact">
+        <p class="label" data-reveal>Have a vision worth remembering?</p>
+        <a class="talk" href={`mailto:${email}`} data-reveal>Let’s talk</a>
+        <a class="mail" href={`mailto:${email}`} data-reveal>{email}</a>
+        <div class="outro-foot">
+          <a href={instagram} target="_blank" rel="noopener">Instagram @{ig}</a>
+          <span>© 2026 Elina Faur</span>
+          <button data-top>Back to top ↑</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed small print, like a colophon -->
+    <footer class="infobar" aria-label="Contact details">
+      <span>You can also find me @ <a href={instagram} target="_blank" rel="noopener">Instagram</a></span>
+      <span>Contact: <a href={`mailto:${email}`}>{email}</a></span>
+      <span>Identities / Interfaces / Type / Books</span>
+    </footer>
+
+    <!-- Cursor + hover preview -->
+    <div class="preview" data-preview-box aria-hidden="true"><img alt="" /></div>
+    <div class="cursor" data-cursor aria-hidden="true"><span></span></div>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/landing.ts";
+</script>
