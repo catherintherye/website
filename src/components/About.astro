@@ -1,43 +1,36 @@
 ---
-import Nav from "./Nav.astro";
-import Arrow from "./Arrow.astro";
-import { about } from "../data/site";
+// About (Figma "Website Draft" › Landing Page › "intro hover", 22 Dec 2026): the statement set in LegoBit, and Elina's
+// intro. Behaviour in scripts/about.ts, following her notes: hovering "experiment with type," shows her white hand lettering (24 Dec 2026; before: "identities," and Konoha),
+// "interfaces" the Hana project and "in between." the "corbusier building_01" model, as a picture that flows up.
+// Copy is Elina's, from the frame.
+const peeks = [
+  { key: "lettering", src: "/assets/work/lettering.jpg", w: 1400, h: 750 },
+  { key: "hana", src: "/assets/work/hana.jpg", w: 1600, h: 1059 },
+  { key: "corbusier", src: "/assets/work/corbusier.png", w: 900, h: 788 },
+];
 ---
-<section class="about" id="about">
-  <div class="frame inner">
-    <img class="portrait" src={about.portrait} alt="Elina holding a film camera" width="1422" height="2048" />
-    <Nav theme="blue" />
-    <div class="pad body">
-      <header>
-        <h2 class="t-section-lg">ABOUT</h2>
-        <Arrow direction="left" color="#fff" />
-      </header>
-      <div class="text">
-        {about.paragraphs.map((p) => <p>{p}</p>)}
-      </div>
+<section class="about" id="about" aria-labelledby="about-title">
+  <h2 class="statement" id="about-title">
+    <span class="line" data-line>Product Designer</span>
+    <span class="line" data-line>&amp; analog enthusiast</span>
+    <span class="line line-gap" data-line>I <span class="peek-word" data-peek="lettering">experiment with type,</span><span class="note" aria-hidden="true">[01]</span></span>
+    <span class="line" data-line>design <span class="peek-word" data-peek="hana">interfaces</span><span class="note" aria-hidden="true">[02]</span></span>
+    <span class="line" data-line>and things <span class="peek-word" data-peek="corbusier">in between.</span><span class="note" aria-hidden="true">[03]</span></span>
+  </h2>
+
+  <div class="about-intro" data-line>
+    <p>I'm Elina, a designer based in Budapest.</p>
+    <p>I design products and brands, and I take photos, mostly on film. I like that you can't undo a shot. Taking a photo is my way of keeping a moment from slipping away, and I think my design work comes from the same place. I'm drawn to old things, forgotten stories, and anything worth holding on to.</p>
+    <p>When I'm not working, I'm usually reading. Right now it's The Lord of the Rings (again) and every volume of Jujutsu Kaisen.</p>
+  </div>
+
+  <!-- The picture that flows up under the pointer while one of the three words is hovered (decorative: the words
+       carry the meaning). -->
+  <div class="peek" data-peek-box aria-hidden="true">
+    <div class="peek-frame" data-peek-frame>
+      {peeks.map((p) => (
+        <img class={`peek-img peek-${p.key}`} data-peek-img={p.key} src={p.src} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" draggable="false" />
+      ))}
     </div>
   </div>
 </section>
-
-<style>
-  .about { background: var(--blue); color: #fff; }
-  .inner { min-height: 980px; }
-  .body { position: relative; min-height: 900px; }
-  header { display: flex; justify-content: space-between; align-items: center; margin-top: 80px; position: relative; z-index: 1; }
-  /* Same placement as in Framer: a large cutout that bleeds off the top and bottom of the section */
-  .portrait { position: absolute; left: -97px; top: -362px; width: 1096px; max-width: none; height: auto; }
-  .inner > :global(nav) { position: relative; z-index: 1; }
-  .text { position: relative; z-index: 1; margin: 160px 0 0 auto; width: 545px; font-size: 16px; line-height: 1.3; letter-spacing: 0.02em; white-space: pre-line; }
-  .text p + p { margin-top: 1.3em; }
-  @media (max-width: 1199.98px) { .portrait { width: 900px; left: -160px; top: -300px; } .text { width: 380px; } }
-  @media (max-width: 809.98px) {
-    .inner { min-height: 0; }
-    .body { min-height: 0; padding-bottom: 0; display: flex; flex-direction: column; }
-    header { margin-top: 40px; }
-    header :global(svg) { width: 48px; height: auto; }
-    .text { width: auto; margin: 40px 0; font-size: 13px; }
-    .inner { display: flex; flex-direction: column; }
-    .inner > :global(nav) { order: -2; }
-    .portrait { position: static; width: 950px; margin: -457px 0 0 -207px; order: 3; }
-  }
-</style>

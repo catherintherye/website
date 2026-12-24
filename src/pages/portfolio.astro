@@ -1,0 +1,58 @@
+---
+// Portfolio (first drawn in Figma "Website Draft" › "Portfolio"). Elina's note on the frame: "Here the images should
+// float around that I'm attaching, like in this page and they should be draggable" (palmer-dinnerware.com as the
+// reference for the behaviour only). Every picture sits where it sits in the frame, drifts slowly on its own, and
+// can be picked up and thrown; a click opens its project (scripts/portfolio.ts). Images are the frame's own, exported from Figma.
+import Site from "../layouts/Site.astro";
+import { bySlug } from "../data/work";
+
+// x, y, w, h: "Website — Built Site" › "Desktop / Portfolio" (px of 1440), Elina's edit of 24 Dec 2026: larger pictures and
+// four more projects. mx, my, mw: the phone layout (% of the width), drafted in the same order and rhythm.
+const works = [
+  { src: "/assets/work/lettering.jpg", slug: "type-experiments", iw: 1400, ih: 750, x: 91, y: 134, w: 621, h: 334, mx: 6, my: 22, mw: 62, alt: "White hand lettering on black paper" },
+  { src: "/assets/work/yeol.jpg", slug: "yeol", iw: 1119, ih: 1600, x: 924, y: 149, w: 269, h: 385, mx: 52, my: 66, mw: 42, alt: "Exhibition poster with Korean and Latin lettering, 2024" },
+  { src: "/assets/work/limoncello.jpg", slug: "mancini", iw: 1123, ih: 1600, x: 215, y: 534, w: 329, h: 469, mx: 6, my: 136, mw: 42, alt: "Poster for Un limoncello per favore: lemons on a branch against cobalt blue" },
+  { src: "/assets/work/corbusier.png", slug: "concrete", iw: 900, ih: 788, x: 565, y: 535, w: 445, h: 390, mx: 8, my: 82, mw: 38, alt: "Cardboard architecture model (Corbusier building)" },
+  { src: "/assets/work/artwork19.jpg", slug: "sketchbook", iw: 1138, ih: 1600, x: 833, y: 923, w: 353, h: 497, mx: 56, my: 140, mw: 36, alt: "Lettering artwork: a white block of interlocking letters" },
+  { src: "/assets/work/moon.webp", slug: "36-days-of-type", iw: 966, ih: 1014, x: 160, y: 1028, w: 483, h: 507, mx: 48, my: 206, mw: 46, alt: "A curved, grainy shape and a small sphere in white on black" },
+  { src: "/assets/work/m03.png", slug: "herbarium", iw: 1006, ih: 1100, x: 380, y: 1598, w: 453, h: 495, mx: 46, my: 268, mw: 46, alt: "Book design for Füves könyv by Márai Sándor: the sewn spine and the marbled cover" },
+  { src: "/assets/work/typezone.webp", slug: "posters", iw: 802, ih: 1144, x: 903, y: 1723, w: 401, h: 572, mx: 6, my: 212, mw: 36, alt: "Typezone: strips of paper with Fraktur letters on black" },
+  { src: "/assets/work/mozim-phone.webp", slug: "mozi-m", iw: 700, ih: 1286, x: 177, y: 2093, w: 350, h: 643, mx: 6, my: 282, mw: 34, alt: "The mozi.m app on a phone, over a dark film poster" },
+  { src: "/assets/work/semmi-record.webp", slug: "semmi", iw: 1172, ih: 812, x: 694, y: 2474, w: 586, h: 406, mx: 41, my: 334, mw: 53, alt: "Semmi cover: a black record and a small blue label on white paper" },
+  { src: "/assets/work/photo-letter.webp", slug: "36-days-photobook", iw: 1094, ih: 1528, x: 125, y: 2804, w: 547, h: 764, mx: 6, my: 386, mw: 50, alt: "A black-and-white photograph of trees with a letter cut out of it" },
+];
+---
+<Site title="Portfolio — Elina Faur" description="Elina Faur — a field of work to pick up and move around." current="/portfolio">
+  <main class="folio-page" id="main">
+    <h1 class="sr-only">Portfolio</h1>
+    <p class="sr-only" id="drag-hint">The pictures can be dragged around. With the keyboard, focus one and use the arrow keys. A click, or Enter, opens the project.</p>
+    <div class="folio" data-canvas>
+      {works.map((w, i) => (
+        <a
+          class="float"
+          data-float
+          data-drag
+          href={`/work/${w.slug}`}
+          data-loader={bySlug(w.slug).dark ? "dark" : "light"}
+          draggable="false"
+          aria-describedby="drag-hint"
+          style={`--x:${w.x};--y:${w.y};--w:${w.w};--ar:${w.w}/${w.h};--mx:${w.mx};--my:${w.my};--mw:${w.mw}`}
+        >
+          <div class="float-drift">
+            <div class="float-in" data-wait>
+              <img src={w.src} width={w.iw} height={w.ih} alt={w.alt} loading={i < 4 ? "eager" : "lazy"} decoding="async" draggable="false" />
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+</Site>
+
+<style is:global>
+  @import "../styles/portfolio.css";
+</style>
+
+<script>
+  import "../scripts/portfolio.ts";
+</script>

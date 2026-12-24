@@ -1,0 +1,187 @@
+/* About page (src/pages/about.astro), second brief: black page, white type, nothing else. No cards, borders,
+   shadows or filled pills; chapters are split by full-width 1px white rules and space. LegoBit for the giant
+   lines (whole-pixel sizes, no smoothing), IBM Plex Mono for everything else. The scale is extreme on purpose:
+   huge pixel type against tiny mono. Stepped timings keep the motion feeling digital. Nothing here is taken from
+   loonatiks.gr (Elina's note). The Info Bar closes the page. */
+@import "@fontsource/ibm-plex-mono/400-italic.css";
+
+.about-page {
+  --ab-bg: #000;
+  --ab-fg: #fff;
+  --ab-rule: 1px solid var(--ab-fg);
+  --ab-max: 1360px;
+  /* where the content column starts, for blocks that run full width (the email) */
+  --ab-edge: max(var(--gutter), (100% - var(--ab-max)) / 2);
+  background: var(--ab-bg); color: var(--ab-fg);
+}
+.about-page .grain { display: none; }           /* the site's grain adds greys; this page is pure black and white */
+.about-page ::selection { background: var(--ab-fg); color: var(--ab-bg); }
+.about-page :focus-visible { outline: 2px solid var(--ab-fg); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { html:has(.about-page) { scroll-behavior: smooth; } }
+/* links to a column label land clear of the fixed menu */
+.record { scroll-margin-top: calc(var(--nav-h) + 48px); }
+
+.ab { overflow-x: clip; font-size: 14px; line-height: 1.6; }
+.ab-wrap { max-width: calc(var(--ab-max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Pixel type: whole-pixel sizes where the browser can round, no smoothing so the pixels stay crisp. */
+.statement, .dl, .mail, .caret { font-family: var(--font-pixel); font-weight: 400; -webkit-font-smoothing: none; -moz-osx-font-smoothing: auto; }
+
+/* The pixel cursor "_" (components/PixelCaret.astro): blinks once a second in two hard steps. */
+.caret { display: inline-block; color: var(--ab-fg); -webkit-text-stroke: 0; animation: ab-blink 1s infinite; }
+@keyframes ab-blink { 0% { opacity: 1; animation-timing-function: steps(1, end); } 50% { opacity: 0; animation-timing-function: steps(1, end); } 100% { opacity: 0; } }
+.is-typing .caret, .caret.is-typing { animation: none; }
+
+/* Links: underlined; hover and focus invert to black on white. */
+.about-page .link {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  padding-inline: 0.15em; margin-inline: -0.15em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.about-page .link:hover, .about-page .link:focus-visible { background: var(--ab-fg); color: var(--ab-bg); text-decoration: none; }
+
+/* ---------- Hero: the statement ---------- */
+.hero { position: relative; padding-top: calc(var(--nav-h) + clamp(24px, 4vh, 56px)); padding-bottom: clamp(72px, 9vw, 128px); container-type: inline-size; }
+/* Desktop: the brief's size (8.5vw, at most 140px), shrunk if needed so every line stays on one line (--fit
+   keeps the 66px of the Figma frame at 1440). LegoBit is about twice as wide as the
+   NeueBit it replaced, so the width is what sets the size on most screens. */
+.statement {
+  --fit: 20.35;
+  --st: min(140px, 8.5vw, 100cqw / var(--fit));
+  font-size: var(--st);
+  /* Elina, 11 Dec 2026: lines 80px apart at 1440 (66px type); the same ratio at every width */
+  line-height: 1.212; letter-spacing: 0;
+}
+@supports (width: round(1.5px, 1px)) { .statement { --st: round(down, min(140px, 8.5vw, 100cqw / var(--fit)), 1px); } }
+.ln { display: block; }
+.ln-text { white-space: pre-wrap; }
+.ln:last-child .ln-text { padding-right: 0.6em; }            /* room for the cursor that ends the statement */
+
+/* Hover a word: it turns into PP Playground Light. Elina's pairing was 150px script on 128px NeueBit; LegoBit's
+   letters are 1.456 times as tall as NeueBit's at the same size, so the same pairing here is 1.706em. The script is
+   often narrower than the pixel word: scripts/about-page.ts holds the word's width (--w) while it is swapped, so the
+   pointer never slips off. line-height 0 keeps the 80px rows. */
+.wd.is-script {
+  display: inline-block; min-width: var(--w);
+  font-family: var(--font-script); font-weight: 300; font-size: 1.706em; line-height: 0; letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+.wd.is-script .caret { font-size: calc(1em / 1.706); }
+@media (hover: hover) and (min-width: 720px) { .ln-text { white-space: pre; } }
+
+/* Greeting: the ghost reserves the final size, so "Szia" typing and deleting never moves the page. */
+.ln-hello .ln-text { display: inline-grid; }
+.ghost, .live { grid-area: 1 / 1; white-space: nowrap; }
+.ghost { visibility: hidden; }
+.caret-float { display: inline-block; width: 0; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .live [data-type]:not([data-typing]) { visibility: hidden; }
+  .js .ch:not(.on) { visibility: hidden; }
+}
+/* While the rest of the statement types, the greeting's own cursor steps aside for the travelling one. */
+.statement[data-run] .ln-hello:not(.is-current) .caret { visibility: hidden; }
+
+.hero-foot { max-width: 60ch; margin-top: clamp(40px, 6vh, 72px); }
+.intro { font-size: 14px; line-height: 1.6; }
+
+/* ---------- Chapters ---------- */
+.chapter { padding-block: clamp(96px, 10vw, 152px); }
+/* Between chapters: Elina's loading animation (.divider and .mark in base.css). */
+.about-page .divider { padding-block: clamp(56px, 7vw, 104px); }
+.about-page .records .divider, .about-page .divider.is-phone { display: none; }
+.chap-label, .sub { margin-bottom: 48px; font-size: 12px; font-weight: 400; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; }
+.label-idx { margin-right: 0.5ch; }
+.sub { margin-bottom: 24px; }
+
+/* 01 What I do: one giant run of words; the three core disciplines solid, the rest outlined. */
+.dl { list-style: none; font-size: clamp(22px, 7vw, 112px); font-size: round(down, clamp(22px, 7vw, 112px), 1px); line-height: 0.95; }
+.dl li { display: inline; white-space: nowrap; }
+.dl .is-outline { color: var(--ab-bg); -webkit-text-stroke: 1px var(--ab-fg); }
+.js .dl .w { opacity: 0; }
+.js .dl.is-in .w { opacity: 1; transition: opacity 120ms steps(2) calc(var(--w) * 40ms); }
+
+/* 02 Exhibitions | 03 Appearances: two columns, a thin vertical line between them */
+.records { display: grid; grid-template-columns: 1fr 1fr; }
+.record { min-width: 0; padding-right: clamp(24px, 4vw, 64px); }
+.record ~ .record { padding-right: 0; padding-left: clamp(24px, 4vw, 64px); border-left: var(--ab-rule); }
+
+/* Entries: TITLE || detail, then place and date. 24px apart, no rules. */
+.entries { list-style: none; display: grid; gap: 24px; }
+.entry-head { font-size: 14px; line-height: 1.5; }
+.entry-title { font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; }
+.sep { margin-inline: 0.6ch; }
+.entry-detail { font-style: italic; }
+.meta { margin-top: 2px; font-size: 12px; line-height: 1.5; }
+
+/* Fade in with a 6px rise as they enter, once, 60ms apart within a batch */
+[data-rise-in] { transition: opacity 320ms steps(4) var(--d, 0ms), translate 320ms steps(4) var(--d, 0ms); }
+.js [data-rise-in]:not(.is-in) { opacity: 0; translate: 0 6px; }
+
+/* 04 Background | Off the clock */
+.bg .entries, .off-text { max-width: 504px; }
+.off-text { font-size: 16px; line-height: 1.6; }
+.off-text cite { font-style: italic; }
+
+/* ---------- Contact: the email in LegoBit, as big as the viewport allows ---------- */
+.contact { padding-bottom: clamp(80px, 9vw, 128px); }
+.ask { font-size: 13px; font-weight: 400; line-height: 1.4; }
+.mail { margin-top: 12px; padding-inline: var(--ab-edge); overflow: hidden; container-type: inline-size; }
+.mail-link { display: block; width: max-content; max-width: 100%; line-height: 0.9; }
+.mail-copy { display: block; white-space: nowrap; }
+.mail-link:hover .mail-copy, .mail-link:focus-visible .mail-copy { background: var(--ab-fg); color: var(--ab-bg); }
+.mail-link:hover .caret, .mail-link:focus-visible .caret { color: var(--ab-bg); }
+/* Static (phones, reduced motion): one copy, scaled to the column. The factors are the email's measured width in em
+   (LegoBit): the whole line, and the longer half when it breaks before the "@". */
+.mail-dupe { display: none; }
+.mail-link { font-size: min(160px, 100cqw / var(--fit-one)); --fit-one: 15.5; }
+@media (max-width: 719px) {
+  .mail-link { font-size: calc(100cqw / var(--fit-half)); --fit-half: 8.95; }
+  .mail-copy { white-space: normal; }
+}
+/* Desktop: runs past the right edge and drifts left, one loop in 36s; stops under the pointer or keyboard focus. */
+@media (min-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .mail { padding-right: 0; }
+  .mail-link { max-width: none; font-size: clamp(40px, 9vw, 160px); font-size: round(clamp(40px, 9vw, 160px), 1px); }
+  .mail-dupe { display: block; }
+  .mail-track { display: flex; width: max-content; }
+  .mail-copy { padding-right: 0.5em; }
+  .mail-track { animation: ab-marquee 36s linear infinite; }
+  .mail:hover .mail-track, .mail:focus-within .mail-track { animation-play-state: paused; }
+}
+@keyframes ab-marquee { to { transform: translateX(-50%); } }
+
+/* Spacing of the Figma frame of 24 Dec 2026 (1440) */
+@media (min-width: 720px) {
+  #what-i-do { padding-top: clamp(64px, 5.56vw, 88px); }
+  .chapter:has(> .records) { padding-block: clamp(80px, 8.33vw, 128px); }
+}
+
+/* ---------- The Info Bar (Site.astro) closes the page, under a rule like every chapter ---------- */
+.about-page .infobar { border-top: var(--ab-rule); }
+/* Elina, 11 Dec 2026: the Info Bar stays at the bottom of the screen under every section. Sticky (not fixed), so at
+   the end of the page it settles into its own place below the email instead of covering it. On phones the bar is
+   three stacked lines with large tap targets, too tall to pin, so it stays where it is. */
+@media (min-width: 768px) { .about-page .infobar { position: sticky; bottom: 0; z-index: 40; } }
+
+/* Phone: one column; the statement wraps at a fixed giant size */
+@media (max-width: 719px) {
+  .statement { line-height: 1; }
+  .statement, .statement:is(*) { --st: clamp(30px, 10.6vw, 64px); }
+  @supports (width: round(1.5px, 1px)) { .statement:is(*) { --st: round(clamp(30px, 10.6vw, 64px), 1px); } }
+  /* large enough, with a finer line, for the outlined words to stay open; two-word names may break */
+  .dl { font-size: 12vw; line-height: 0.92; }
+  .dl li { white-space: normal; }
+  .dl .is-outline { -webkit-text-stroke-width: 0.5px; }
+  .records { grid-template-columns: 1fr; }
+  .record { padding-right: 0; }
+  .record ~ .record { padding-left: 0; border-left: 0; }
+  .about-page .records .divider { display: flex; padding-block: 72px; }
+  .about-page .divider.is-phone { display: flex; }
+  .off { margin-top: 72px; }
+  .chap-label { margin-bottom: 36px; }
+}
+/* Reduced motion: final states, nothing blinks or moves. */
+@media (prefers-reduced-motion: reduce) {
+  .caret { animation: none; }
+  .js .dl .w, .js [data-rise-in]:not(.is-in) { opacity: 1; translate: none; }
+  [data-rise-in], .js .dl.is-in .w { transition: none; }
+}

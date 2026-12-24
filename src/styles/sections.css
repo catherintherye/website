@@ -1,0 +1,45 @@
+/* Landing page, below the shelf (Figma "Website Draft" › Landing Page, 1400 wide): the About statement.
+   Sizes follow the frame and scale with the width (100px LegoBit = 7.143vw at 1400). */
+
+/* the loading animation between the shelf and About */
+.divider { padding-block: clamp(56px, 7.57vw, 112px); }
+
+/* ---------- About ---------- */
+.about {
+  position: relative; padding: 80px var(--gutter) clamp(80px, 10.143vw, 142px); scroll-margin-top: 0px;
+  --px: clamp(34px, 7.143vw, 131px);
+}
+/* The statement sits above the hover picture and inverts over it, so the hovered word stays legible. */
+.statement { position: relative; z-index: 3; mix-blend-mode: difference; font: 400 var(--px)/0.9 var(--font-pixel); letter-spacing: 0.005em; color: var(--paper); }
+.statement .line { display: block; white-space: nowrap; }
+/* the second sentence starts 36px lower (at 100px type) */
+.statement .line-gap { margin-top: 0.36em; }
+
+/* The three hover words and their [01]–[03] notes: 11px mono hung from the top of the line, right after the word. */
+.peek-word { position: relative; }
+.note {
+  display: inline-block; vertical-align: top; margin: 0.38em 0 0 0.02em;
+  font: 400 11px/1.35 var(--font-mono); letter-spacing: 0.02em; color: var(--paper); white-space: nowrap;
+}
+
+.about-intro { position: relative; z-index: 3; max-width: 560px; margin-top: clamp(48px, 5.714vw, 80px); font-size: var(--label); line-height: 1.35; letter-spacing: 0.02em; }
+.about-intro p + p { margin-top: 1.35em; }
+
+/* The picture that flows up under the pointer (scripts/about.ts). */
+.peek { position: fixed; left: 0; top: 0; z-index: 2; pointer-events: none; visibility: hidden; width: min(30vw, 440px); }
+.peek.is-on { visibility: visible; }
+.peek[data-key="corbusier"] { width: min(26vw, 380px); }
+/* white lettering on black: behind the white statement the two would tangle, so this one comes up in front of it */
+.peek[data-key="lettering"] { z-index: 4; width: min(38vw, 560px); }
+.peek-frame { position: relative; overflow: hidden; clip-path: inset(100% 0 0 0); }
+.peek-img { display: none; width: 100%; height: auto; will-change: transform; }
+.peek-img.is-on { display: block; }
+@media (max-width: 767px) {
+  .peek, .peek[data-key="corbusier"] { width: 62vw; }
+  .peek[data-key="lettering"] { width: 80vw; }
+  /* phones: the lines wrap, so the pixels stay large */
+  .about { --px: 10vw; }
+  .statement .line { white-space: normal; }
+  .peek-word { white-space: nowrap; }
+  .peek-word[data-peek="lettering"] { white-space: normal; } /* three words: too long for one line */
+}

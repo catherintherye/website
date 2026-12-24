@@ -1,11 +1,36 @@
 ---
-import Base from "../layouts/Base.astro";
-import Archive from "../components/Archive.astro";
-import Contact from "../components/Contact.astro";
+// Archive: every project in one list, grouped by the book it is in. With a mouse its picture follows the pointer
+// (scripts/archive.ts); on touch screens each line carries a small one.
+import Site from "../layouts/Site.astro";
+import Words from "../components/Words.astro";
+import Picture from "../components/Picture.astro";
+import { books } from "../data/books";
+import { inBook, coverOf, workHref } from "../data/work";
 ---
-<Base title="Archive — Elina Faur">
-  <main>
-    <Archive />
-    <Contact />
+<Site title="Archive — Elina Faur" description="Every project by Elina Faur in one list: books, posters, typefaces, products, branding and photographs." current="/archive">
+  <main class="archive" id="main">
+    <h1 data-words><Words text="Archive" /></h1>
+    {books.map((b) => (
+      <section class="archive-group">
+        <h2><a class="ul-link" href={`/book/${b.id}`}>{b.title}</a></h2>
+        <ul>
+          {inBook(b.id).map((p) => (
+            <li data-line>
+              <a class="archive-row" href={workHref(p)} data-peek={coverOf(p).src.replace(".jpg", "-s.jpg")} data-loader={p.dark ? "dark" : "light"}>
+                <span class="archive-thumb"><Picture pic={coverOf(p)} alt="" sizes="72px" /></span>
+                <strong>{p.title}</strong><span>{p.kind}</span>{p.year ? <time>{p.year}</time> : <span></span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <div class="archive-peek" data-peek-box aria-hidden="true"></div>
   </main>
-</Base>
+</Site>
+<style is:global>
+  @import "../styles/work.css";
+</style>
+<script>
+  import "../scripts/archive.ts";
+</script>

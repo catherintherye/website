@@ -1,11 +1,220 @@
 ---
-import Base from "../layouts/Base.astro";
-import About from "../components/About.astro";
-import Contact from "../components/Contact.astro";
+// About page, second brief (Desktop/about-page-brief.md, 11 Dec 2026): black page, white type, no cards or boxes.
+// Sections are split by 1px white rules and space only. LegoBit for the giant lines, IBM Plex Mono for the rest.
+// Elina, 11 Dec 2026: "don't copy the loonatiks design". So no superscript index numbers, no line-and-pill, no
+// "Scroll" cue and no thin fixed footer. The hero is her own LegoBit statement (as on the landing page); the page ends with her Info Bar.
+// Kept from the first version at Elina's request: the typography, the "Hi, I'm Elina" typewriter, "Off the clock"
+// (its icons later removed), and the drifting email. Motion: scripts/about-page.ts.
+import Site from "../layouts/Site.astro";
+import PixelCaret from "../components/PixelCaret.astro";
+import LoadingMark from "../components/LoadingMark.astro";
+import "../styles/about-page.css";
+
+const EMAIL = "elinafaurgraphic@gmail.com"; // the same address as the site's info bar (Elina, 11 Dec 2026)
+
+// Between the chapters: Elina's loading animation, white on black (it replaced her arrow on 22 Dec 2026).
+
+// Hero statement: one idea per line.
+// Line breaks as in Elina's Figma of 24 Dec 2026.
+const lines = ["Budapest-based", "product & brand designer.", "I shoot film to freeze moments.", "Designing things", "worth remembering."];
+
+// "What I do": the three core disciplines solid, the rest outlined.
+const disciplines: [string, boolean][] = [
+  ["Product Design", true], ["Brand Design", true], ["UI/UX", false], ["Identity", false], ["Typography", false],
+  ["Type Design", false], ["Book Covers", false], ["Analog Photography", true],
+];
+let w = 0; // running word index for the 40ms reveal stagger
+
+type D = { iso: string; text: string };
+type Entry = { title: string; detail: string; meta?: string; dates?: (D | string)[]; href?: string };
+
+const exhibitions: Entry[] = [
+  { title: "Graduation Projects 2025", detail: "Laureate, top 30 of 381 diploma works", meta: "Kraków, Apteka Designu",
+    dates: [{ iso: "2026-09-25", text: "2026.09.25" }, " – ", { iso: "2026-10-25", text: "10.25" }] },
+  { title: "Graduation Projects 2025", detail: "Bratislava Architecture & Design Days", meta: "Bratislava, Polish Institute",
+    dates: [{ iso: "2026-05-14", text: "2026.05.14" }, " – ", { iso: "2026-06-26", text: "06.26" }] },
+  { title: "Graduation Projects 2025", detail: "Laureate exhibition & award ceremony", meta: "Cieszyn, Zamek Cieszyn",
+    dates: [{ iso: "2026-03-13", text: "2026.03.13" }] },
+  { title: "Lengyel, magyar, plakátra fel!", detail: "Polish–Hungarian poster exhibition, “Paprika”", meta: "Budapest & Warsaw",
+    dates: [{ iso: "2024", text: "2024" }] },
+  { title: "Trakta 2: A második fogás", detail: "Top 60 selection, poster “Kocsonya”", meta: "Budapest, Barabás Villa",
+    dates: [{ iso: "2023-10-27", text: "2023.10.27" }] },
+  { title: "Cicaverzum Film Poster Exhibition", detail: "National Film Institute, Fast Forward Program", meta: "Budapest, Puskin Restro",
+    dates: [{ iso: "2023-10-25", text: "2023.10.25" }, " – ", { iso: "2023-10-31", text: "10.31" }] },
+];
+/* TODO for Elina, not shown on the page. Add these only if confirmed:
+   - 2025: METU Visual Communication diploma exhibition, Budapest
+   - 2026: MMAT Artist Book Fair, Budapest, 10.16 – 10.18
+   - 2025: IV. PosterFest, Vigadó, Budapest
+   - 2023: Arany Rajzszög, diploma works */
+
+const appearances: Entry[] = [
+  // Elina, 11 Dec 2026: "Hana was best of diploma in 2026 in my university".
+  // TODO for Elina: confirm the official name of the selection (e.g. "Best of METU") and add a link if there is one.
+  { title: "Best of Diploma 2026", detail: "Hana, diploma project", meta: "Budapest Metropolitan University", dates: [{ iso: "2026", text: "2026" }] },
+  { title: "Graduation Projects 2025 Catalogue", detail: "Featured diploma project", meta: "Zamek Cieszyn (PL)", dates: [{ iso: "2026", text: "2026" }] },
+  { title: "GraduationProjects.eu", detail: "Laureate profile", meta: "Online", dates: [{ iso: "2026", text: "2026" }],
+    href: "https://www.graduationprojects.eu/en/2025/Elina-Faur" },
+  { title: "Trakta 2 Exhibition Catalogue", detail: "Poster “Kocsonya”", meta: "Budapest", dates: [{ iso: "2023", text: "2023" }] },
+];
+/* TODO for Elina. Add these if published:
+   - METU news / press release on the Graduation Projects success (2026) */
+
+// Background: education only, no job information (brief §3). The first version's Experience, Tools and the two
+// Coursera courses were taken off with it; they live in git history (about.astro before this rewrite).
+const education: Entry[] = [
+  // TODO for Elina: METU emails call the diploma a 2025 one; confirm 2025 or 2026
+  { title: "MA Graphic Design", detail: "Type Design & Typography", meta: "Budapest Metropolitan University",
+    dates: [{ iso: "2023", text: "2023" }, " – ", { iso: "2026", text: "2026" }] },
+  // Year from Elina's MOME Open certificate for the "MOME ID" course (Downloads/Faur Elina.png, dated 2026.05.30).
+  { title: "ID Product Design Program", detail: "MOME", meta: "Budapest", dates: [{ iso: "2026", text: "2026" }] },
+  { title: "BA Graphic Design", detail: "Budapest Metropolitan University", meta: "Budapest",
+    dates: [{ iso: "2020", text: "2020" }, " – ", { iso: "2023", text: "2023" }] },
+];
+
+// Elina, 11 Dec 2026: the hobby icons (Analog photography, Calligraphy) were taken off; the text stays.
+
+const lists: [string, string, string, Entry[]][] = [
+  ["02", "exhibitions", "Exhibitions", exhibitions],
+  ["03", "appearances", "Appearances", appearances],
+];
 ---
-<Base title="About — Elina Faur">
-  <main>
-    <About />
-    <Contact />
+<Site title="About — Elina Faur" current="/about" bodyClass="about-page"
+  description="Elina Faur is a Budapest-based product and brand designer with a background in graphic and type design. She also shoots film.">
+  <main class="ab" id="top">
+
+    {/* Hero: the whole statement is the h1. The visible lines type themselves out; screen readers get the sentence. */}
+    <header class="hero ab-wrap" data-hero>
+      <h1 class="statement" aria-labelledby="statement-name">
+        <span class="sr-only" id="statement-name">Hi, I'm Elina. Budapest-based product &amp; brand designer. I shoot film to freeze moments. Designing things worth remembering.</span>
+        <span class="ln ln-hello">
+          <span class="ln-text" aria-hidden="true">
+            <span class="ghost">Hi, I'm Elina<span class="caret">_</span></span>
+            <span class="live"><span data-type data-greet>Hi, I'm Elina</span><PixelCaret /></span>
+          </span>
+        </span>
+        {lines.map((text) => (
+          <span class="ln">
+            {/* one span per character: the line keeps its full size (and wraps the same) while it types itself out */}
+            {/* each word can swap to PP Playground on hover (styles/about-page.css) */}
+            <span class="ln-text" aria-hidden="true">{text.split(" ").map((word, i, all) => (
+              <><span class="wd">{[...word].map((c) => <span class="ch">{c}</span>)}</span>{i < all.length - 1 && <span class="ch"> </span>}</>
+            ))}</span>
+          </span>
+        ))}
+      </h1>
+      <div class="hero-foot">
+        <p class="intro">I'm a product and brand designer in Budapest with a background in graphic and type design. I also shoot film, because I like keeping moments that would otherwise be gone. Most of what I make starts with that same urge: to hold on to the things worth remembering.</p>
+      </div>
+    </header>
+
+    <div class="divider"><LoadingMark /></div>
+
+    {/* 01 What I do */}
+    <section class="chapter" id="what-i-do" aria-labelledby="do-h">
+      <div class="ab-wrap">
+        <h2 class="chap-label" id="do-h"><span class="label-idx">01</span> What I do</h2>
+        <ul class="dl" data-words>
+          {disciplines.map(([name, core], i) => {
+            const words = name.split(" ");
+            const last = i === disciplines.length - 1;
+            // each discipline stays on one line; lines break only between them (the space sits outside the <li>)
+            return (
+              <><li class={core ? "is-core" : "is-outline"}>
+                {words.map((word, j) => (
+                  <><span class="w" style={`--w:${w++}`}>{word}{j === words.length - 1 && !last ? "," : ""}</span>{j < words.length - 1 ? " " : ""}</>
+                ))}{last && <PixelCaret />}
+              </li>{last ? "" : " "}</>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+
+    <div class="divider"><LoadingMark /></div>
+
+    {/* 02 Exhibitions | 03 Appearances, split by a thin vertical line */}
+    <div class="chapter">
+      <div class="ab-wrap records">
+        {lists.map(([n, id, label, list], i) => (<>
+          {i > 0 && <div class="divider"><LoadingMark /></div>}
+          <section class="record" id={id} aria-labelledby={`${id}-h`}>
+            <h2 class="chap-label" id={`${id}-h`}><span class="label-idx">{n}</span> {label}</h2>
+            <ul class="entries">
+              {list.map((e) => (
+                <li class="entry" data-rise-in>
+                  <p class="entry-head">
+                    {e.href
+                      ? <a class="entry-title link" href={e.href} target="_blank" rel="noopener">{e.title}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                      : <span class="entry-title">{e.title}</span>}
+                    <span class="sep" aria-hidden="true">||</span><span class="sr-only">, </span>
+                    <em class="entry-detail">{e.detail}</em>
+                  </p>
+                  <p class="meta">
+                    {e.meta && <>{e.meta}<span aria-hidden="true"> · </span><span class="sr-only">, </span></>}
+                    {e.dates?.map((d) => typeof d === "string" ? d : <time datetime={d.iso}>{d.text}</time>)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>))}
+      </div>
+    </div>
+
+    {/* on phones only: in the Figma of 24 Dec 2026 the two pairs of columns follow each other without the mark */}
+    <div class="divider is-phone"><LoadingMark /></div>
+
+    {/* 04 Background | Off the clock, split like the pair above */}
+    <div class="chapter">
+      <div class="ab-wrap records">
+        <section class="record bg" id="background" aria-labelledby="background-h">
+          <h2 class="chap-label" id="background-h"><span class="label-idx">04</span> Background</h2>
+          <ul class="entries">
+            {education.map((e) => (
+              <li class="entry" data-rise-in>
+                <p class="entry-head">
+                  <span class="entry-title">{e.title}</span>
+                  <span class="sep" aria-hidden="true">||</span><span class="sr-only">, </span>
+                  <em class="entry-detail">{e.detail}</em>
+                </p>
+                <p class="meta">
+                  {e.meta}<span aria-hidden="true"> · </span><span class="sr-only">, </span>
+                  {e.dates?.map((d) => typeof d === "string" ? d : <time datetime={d.iso}>{d.text}</time>)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="record off" aria-labelledby="off-h">
+          <h2 class="sub" id="off-h">Off the clock</h2>
+          <p class="off-text" data-rise-in>Photography is how I hold on to things: I shoot analog to freeze small moments before they're gone. When I'm not designing or shooting, I'm writing, practising calligraphy, or reading. Right now I'm rereading <cite>The Lord of the Rings</cite> (again!) and making my way through the entire <cite>Jujutsu Kaisen</cite> series.</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="divider"><LoadingMark /></div>
+
+    {/* Contact: the email drifts left on desktop, fits the screen on phones */}
+    <section class="chapter contact" id="contact" aria-labelledby="contact-h">
+      <div class="ab-wrap">
+        <h2 class="ask" id="contact-h">Want to work together?</h2>
+      </div>
+      <div class="mail" data-marquee>
+        <a class="mail-link" href={`mailto:${EMAIL}`} aria-label={`Email ${EMAIL}`}>
+          <span class="mail-track">
+            <span class="mail-copy">elinafaurgraphic<wbr />@gmail.com<PixelCaret /></span>
+            <span class="mail-copy mail-dupe" aria-hidden="true">elinafaurgraphic@gmail.com<PixelCaret /></span>
+          </span>
+        </a>
+      </div>
+    </section>
   </main>
-</Base>
+
+  {/* The page closes with the site's Info Bar (Site.astro), as every page does. */}
+
+  <script>
+    import "../scripts/about-page.ts";
+  </script>
+</Site>

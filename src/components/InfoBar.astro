@@ -1,0 +1,13 @@
+---
+// Info bar (Figma "Website Draft" › Landing Page › "Info Bar"). Elina's note: "this section should appear on
+// every page and flow up from the bottom" — it closes every page as the footer (Site.astro), and its three lines rise up out of their masks as the bar scrolls into view
+// (scripts/rise.ts).
+interface Props { footer?: boolean }
+const { footer = false } = Astro.props;
+const Tag = footer ? "footer" : "div";
+---
+<Tag class="infobar" data-rise>
+  <p class="bar-line"><span>You can also find me @ <a href="https://www.instagram.com/elina.faur/" rel="noopener">Instagram / elina.faur</a></span></p>
+  <p class="bar-line"><span>Contact: <a href="mailto:elinafaurgraphic@gmail.com">elinafaurgraphic@gmail.com</a></span></p>
+  <p class="bar-line"><span>All rights reserved © Elina Faur 2026</span></p>
+</Tag>

@@ -1,0 +1,39 @@
+{
+  // Run with Terminal → Run Task…, or Cmd+Shift+B for the dev server.
+  // "Dev server" also starts by itself when this folder opens (VS Code asks once to allow automatic tasks).
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Dev server",
+      "detail": "astro dev on http://localhost:4321 (replaces a server already running elsewhere)",
+      "type": "shell",
+      "command": "source ~/.nvm/nvm.sh >/dev/null 2>&1; npm run dev -- --force",
+      "options": { "shell": { "executable": "/bin/zsh", "args": ["-c"] } },
+      "isBackground": true,
+      "group": { "kind": "build", "isDefault": true },
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": {
+        "owner": "astro",
+        "pattern": { "regexp": "^\\s*(error)\\s+(.*)$", "severity": 1, "message": 2 },
+        "background": { "activesBegin": "astro", "beginsPattern": "astro\\s+v?\\d", "endsPattern": "Local\\s+http" }
+      }
+    },
+    {
+      "label": "Build",
+      "detail": "Production build into dist/ (checks every page compiles)",
+      "type": "shell",
+      "command": "source ~/.nvm/nvm.sh >/dev/null 2>&1; npm run build",
+      "options": { "shell": { "executable": "/bin/zsh", "args": ["-c"] } },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Open landing in browser",
+      "detail": "http://localhost:4321/new in your default browser",
+      "type": "shell",
+      "command": "open http://localhost:4321/new",
+      "problemMatcher": []
+    }
+  ]
+}

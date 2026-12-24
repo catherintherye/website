@@ -1,0 +1,16 @@
+---
+// One project picture: the small file on phones and in grids, the large one elsewhere. Elina's loading animation plays
+// in its place until it is there (scripts/loading.ts, [data-wait]). `crop`: only that part of the picture shows.
+import type { Pic, Crop } from "../data/work";
+interface Props { pic: Pic; sizes?: string; eager?: boolean; alt?: string; crop?: Crop }
+const { pic, sizes = "100vw", eager = false, alt = pic.alt, crop } = Astro.props;
+const jpg = pic.src.endsWith(".jpg");
+const small = Math.round(pic.w * Math.min(1, 900 / Math.max(pic.w, pic.h)));
+const [cw, x, ch, y] = crop ?? [1, 0, 1, 0];
+const pc = (n: number) => `${(n * 100).toFixed(2)}%`;
+const place = crop && `position:absolute;max-width:none;width:${pc(1 / cw)};height:${pc(1 / ch)};left:${pc(-x / cw)};top:${pc(-y / ch)}`;
+---
+<span class="pic" data-wait style={`aspect-ratio:${Math.round(pic.w * cw)}/${Math.round(pic.h * ch)}`}>
+  <img src={pic.src} srcset={jpg ? `${pic.src.replace(".jpg", "-s.jpg")} ${small}w, ${pic.src} ${pic.w}w` : undefined} sizes={jpg ? sizes : undefined}
+       width={pic.w} height={pic.h} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" draggable="false" style={place} />
+</span>

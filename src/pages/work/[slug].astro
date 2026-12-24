@@ -1,0 +1,96 @@
+---
+// /work/<slug>: one project. The title over its cover, the text in short chapters between the pictures, the credits,
+// and the next project. White like the pages of the books, or black where the work itself lives on black.
+import Site from "../../layouts/Site.astro";
+import Picture from "../../components/Picture.astro";
+import Words from "../../components/Words.astro";
+import Film from "../../components/Film.astro";
+import LoadingMark from "../../components/LoadingMark.astro";
+import { projects, pic, coverOf, nextOf, workHref, type Cell, type Project } from "../../data/work";
+import { books } from "../../data/books";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project: p } = Astro.props as { project: Project };
+const book = books.find((b) => b.id === p.book)!;
+const next = nextOf(p);
+const rowInfo = (n: Cell[]) => {
+  const cells = n.map((c) => pic(p, c));
+  return { cells, sum: cells.reduce((s, c) => s + c.ar, 0), wide: n.length > 1 && cells.some((c) => c.ar > 1.1) }; // landscape pictures stack on phones
+};
+const first = p.blocks[0];
+const longest = Math.max(...p.title.split(" ").map((w) => w.length));
+---
+<Site title={`${p.title} — Elina Faur`} description={`${p.title}: ${p.kind}. Work by Elina Faur.`} loader={p.dark ? "dark" : "light"} bodyClass={p.dark ? "work-dark" : "work-light"}>
+  <main class="work" id="main">
+    <header class="work-head">
+      <h1 class="work-title" data-words style={`--len:${p.title.length};--word:${longest}`}><Words text={p.title} /></h1>
+      <p class="work-kind" data-line>{p.kind}{p.year && <span>{p.year}</span>}</p>
+      <a class="work-book ul-link" href={`/book/${book.id}`}>From the book {book.title}</a>
+    </header>
+    {p.blocks.map((b) => {
+      const eager = b === first; // the opening picture
+      if (b.t === "row") {
+        const { cells, sum, wide } = rowInfo(b.n);
+        return (
+          <div class:list={["work-row", { "is-wide": wide }]} style={`--sum:${sum.toFixed(3)}`}>
+            {cells.map((c) => <figure style={`--ar:${(cells.length > 1 ? c.ar : 1).toFixed(3)}`} data-reveal><Picture pic={c.pic} crop={c.crop} eager={eager} sizes={`(max-width: 767px) 100vw, ${Math.round((c.ar / sum) * 100)}vw`} /></figure>)}
+          </div>
+        );
+      }
+      if (b.t === "full") {
+        const c = pic(p, b.n);
+        return <figure class:list={["work-full", { "is-whole": b.whole, "is-tight": b.tight, "is-airy": b.airy, "is-apart": b.apart }]} style={`--ar:${c.ar.toFixed(3)};--least:${Math.min(0.8, c.ar / 1.64).toFixed(3)}`} data-reveal><Picture pic={c.pic} crop={c.crop} eager={eager} /></figure>;
+      }
+      if (b.t === "grid") return (
+        <div class="work-grid" style={`--cols:${b.cols};--phone:${b.phone}`}>{b.n.map((n) => <figure data-reveal><Picture pic={pic(p, n).pic} sizes={`(max-width: 767px) ${Math.round(100 / b.phone)}vw, ${Math.round(100 / b.cols)}vw`} /></figure>)}</div>
+      );
+      if (b.t === "beside") {
+        const c = pic(p, b.n);
+        return (
+          <section class:list={["work-beside", `is-${b.at}`, { "is-first": eager }]}>
+            <figure style={`--ar:${c.ar.toFixed(3)}`} data-reveal><Picture pic={c.pic} eager={eager} sizes="(max-width: 767px) 100vw, 43vw" /></figure>
+            <div class="work-copy">{b.paras.map((t) => <p data-line>{t}</p>)}</div>
+          </section>
+        );
+      }
+      if (b.t === "film") return <Film src={b.src} poster={b.poster} w={b.w} h={b.h} label={b.label} />;
+      if (b.t === "lead") return b.paras
+        ? <section class="work-text work-intro"><p class="work-lead" data-words><Words text={b.text} /></p><div class="work-copy">{b.paras.map((t) => <p data-line>{t}</p>)}</div></section>
+        : <p class="work-lead" data-words><Words text={b.text} /></p>;
+      if (b.t === "text") return (
+        <section class="work-text">
+          {b.heading && <h2 data-words><Words text={b.heading} /></h2>}
+          <div class="work-copy">{b.paras.map((t) => <p data-line>{t}</p>)}</div>
+        </section>
+      );
+      if (b.t === "list") return (
+        <section class="work-text">
+          <h2 data-words><Words text={b.heading} /></h2>
+          <ol class="work-copy work-list">{b.items.map((t) => <li data-line>{t}</li>)}</ol>
+        </section>
+      );
+      return <figure class="work-quote"><blockquote data-line>{b.text}</blockquote>{b.by && <figcaption data-line>{b.by}</figcaption>}</figure>;
+    })}
+    {p.credits && (
+      <section class="work-text work-credits">
+        <h2 data-words><Words text="Credits" /></h2>
+        <dl class="work-copy">{p.credits.map(([k, v]) => <div data-line><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </section>
+    )}
+    <div class="divider"><LoadingMark /></div>
+    <a class="work-next" href={workHref(next)} data-loader={next.dark ? "dark" : "light"}>
+      <span class="work-next-text"><span>Next project</span><strong>{next.title}</strong><span>{next.kind}</span></span>
+      <span class="work-next-pic"><Picture pic={coverOf(next)} alt="" sizes="(max-width: 767px) 100vw, 45vw" /></span>
+    </a>
+  </main>
+</Site>
+
+<style is:global>
+  @import "../../styles/work.css";
+</style>
+<script>
+  import { startLenis } from "../../scripts/smooth";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) startLenis();
+</script>

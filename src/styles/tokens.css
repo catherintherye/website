@@ -1,0 +1,42 @@
+/* Design tokens. Colours come from the Figma "Website Draft" variables (--ink, --paper, --graphite)
+   and the black-and-white book covers. Fonts, from the frame's 22 Dec 2026 version: IBM Plex Mono (UI
+   and body) and LegoBit, Elina's own pixel face, for every display line. PP Playground stays for one thing only:
+   the word hover on the About page. LegoBit has one weight, so nothing may fake a bold (font-synthesis). */
+
+@font-face { font-family: "PP Playground"; src: url("/fonts/pp-playground-light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "PP Playground"; src: url("/fonts/pp-playground-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "LegoBit"; src: url("/fonts/LegoBit-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  /* colour */
+  --ink: #000;                         /* page + shelf (draft) */
+  --paper: #fff;                       /* book pages, contact card (draft) */
+  --graphite: #4f4f4f;                 /* secondary text on paper only (8.2:1) */
+  --muted: #a3a3a3;                    /* secondary text on ink (8.4:1) */
+  --rule: rgb(255 255 255 / 0.18);     /* shelf line, hairlines on ink */
+  --accent: #1800f3;                   /* cobalt (not in use since the Figma cursor replaced the OPEN disc) */
+
+  /* type */
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --font-script: "PP Playground", "Times New Roman", serif;
+  --font-pixel: "LegoBit", var(--font-mono);
+  --label: 11px;                       /* nav + labels, uppercase, 0.02em (draft) */
+  --body: 13px;
+
+  /* motion: one easing family */
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);   /* UI, text, reveals */
+  --ease-io: cubic-bezier(0.76, 0, 0.18, 1);   /* big moves: open/close, spread */
+  --t-fast: 240ms;
+  --t-mid: 450ms;
+  --t-slow: 900ms;
+
+  /* layout */
+  --gutter: clamp(16px, 3.4vw, 40px);  /* 40px at 1200 (draft) */
+  --nav-h: 68px;
+  /* One height drives every book: the tallest (Editorial Design). Sized so the row still fits when the
+     widest cover opens. */
+  --H: min(40vw, calc((100svh - var(--nav-h)) * 0.75));
+}
+@media (max-width: 767px) {
+  :root { --nav-h: 60px; }
+}

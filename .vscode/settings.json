@@ -1,0 +1,17 @@
+{
+  // Keep big image folders and build output out of search and file watching.
+  "search.exclude": { "dist": true, "public/work": true, "public/framer": true, ".astro": true },
+  "files.watcherExclude": { "**/dist/**": true, "**/.astro/**": true },
+
+  // Group generated files under their sources in the Explorer.
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, .npmrc",
+    "astro.config.*": "tsconfig.json, .gitignore"
+  },
+
+  "[astro]": { "editor.defaultFormatter": "astro-build.astro-vscode" },
+  "editor.tabSize": 2,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}

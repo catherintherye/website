@@ -1,0 +1,7 @@
+---
+// A line of display type whose words rise out of masks one after the other when it comes into view (scripts/rise.ts,
+// styles in base.css). The text stays ordinary text for screen readers and for find-in-page.
+interface Props { text: string }
+const words = Astro.props.text.split(" ");
+---
+{words.map((w, i) => <><span class="word"><span style={`--i:${i}`}>{w}</span></span>{i < words.length - 1 ? " " : ""}</>)}

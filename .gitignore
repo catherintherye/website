@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Playwright
 test-results/
+
+# Vercel project link
+.vercel

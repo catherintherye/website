@@ -1,0 +1,30 @@
+/* Portfolio: the Figma frame is 1440 wide; every picture keeps its place and size as a share of the page width
+   (container units), so the composition holds at any desktop width. Phones get their own loose two-column field. */
+
+.folio-page { container-type: inline-size; }
+.folio {
+  position: relative; isolation: isolate; /* dragged pictures stack above each other, never above the menu */
+  height: calc(100cqw * 3640 / 1440); /* the frame, down to its info bar */
+}
+.float {
+  display: block; position: absolute; margin: 0;
+  left: calc(var(--x) * 100cqw / 1440); top: calc(var(--y) * 100cqw / 1440); width: calc(var(--w) * 100cqw / 1440);
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.float:focus-visible { outline: none; }
+.float:focus-visible .float-in { outline: 1px solid var(--paper); outline-offset: 6px; }
+.float-drift, .float-in { position: relative; will-change: transform; }
+.float img {
+  display: block; width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover;
+  pointer-events: none; -webkit-user-drag: none;
+  transition: transform var(--t-mid) var(--ease-ui);
+}
+/* a picture answers the pointer: it lifts a touch under it, and a little more while it is held */
+.float:hover img { transform: scale(1.03); }
+.float.is-held img { transform: scale(1.05); transition-duration: var(--t-fast); }
+
+@media (max-width: 767px) {
+  .folio { height: 476cqw; }
+  .float { left: calc(var(--mx) * 1cqw); top: calc(var(--my) * 1cqw); width: calc(var(--mw) * 1cqw); }
+}
+@media (prefers-reduced-motion: reduce) { .float img { transition: none; } }

@@ -1,0 +1,116 @@
+/* Project pages (/work/<slug>) and the archive. */
+.pic { display: block; position: relative; overflow: hidden; }
+.pic img { width: 100%; height: 100%; object-fit: cover; }
+
+.work-light { background: var(--paper); color: var(--ink); --soft: var(--graphite); --line: rgb(0 0 0 / 0.14); }
+.work-dark { --soft: var(--muted); --line: var(--rule); }
+.work-light :focus-visible { outline-color: var(--ink); }
+.work-light .infobar :focus-visible, .work-light .nav :focus-visible { outline-color: var(--paper); }
+.work { --gap: 16px; --chapter: clamp(72px, 9vw, 160px); padding: calc(var(--nav-h) + 48px) var(--gutter) 0; }
+
+.work-head { display: grid; grid-template-columns: 1fr auto; gap: 20px 40px; align-items: end; margin-bottom: 40px; }
+.work-title {
+  /* 160px at 1440 (Figma "Page Title"); long titles shrink until they fit on one line */
+  grid-column: 1 / -1; font: 400 min(11.111vw, 224px, calc((100vw - 2 * var(--gutter)) / var(--len) / 0.61)) / 0.9 var(--font-pixel);
+  -webkit-font-smoothing: none;
+}
+.work-kind span { margin-left: 2em; color: var(--soft); }
+
+/* pictures side by side: same height, never cropped, never taller than the window */
+.work-row { display: flex; justify-content: center; gap: var(--gap); margin: 0 auto var(--gap); max-width: calc(var(--sum) * 92svh); }
+.work-row figure { flex: var(--ar) 1 0; min-width: 0; }
+/* one picture from edge to edge. In a low window it loses a little at the top and bottom, a fifth at most (nearly square
+   ones more), so that it still fits; .is-whole pictures always keep their full height. */
+.work-full { --nh: calc((100vw - 2 * var(--gutter)) / var(--ar)); margin-bottom: var(--gap); }
+.work-full .pic { width: 100%; height: clamp(var(--least) * var(--nh), 92svh, var(--nh)); aspect-ratio: auto !important; }
+.work-full.is-whole .pic { height: auto; aspect-ratio: var(--ar) !important; }
+.work-full.is-tight { margin-bottom: 0; }
+.work-full.is-airy { margin-bottom: var(--chapter); }
+.work-full.is-apart { margin-block: clamp(56px, 7.85vw, 140px); }
+.work-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--gap); align-items: start; margin-top: var(--gap); }
+
+/* a picture with the text beside it */
+.work-beside { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin: var(--chapter) 0; }
+.work-beside.is-first { margin: 0 0 var(--gap); }
+.work-beside figure { width: min(100%, 92svh * var(--ar)); }
+.work-beside.is-center { align-items: center; }
+.work-beside.is-end { align-items: end; }
+
+.work-film { position: relative; margin-bottom: var(--gap); background: var(--paper); }
+.work-film video { display: block; width: 100%; height: auto; }
+.work-film-btn { position: absolute; right: 0; bottom: 0; padding: 16px; color: #fff; mix-blend-mode: difference; }
+.work-film-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+.work-film-btn:focus-visible { outline-color: #fff; outline-offset: -8px; }
+
+/* text: heading left, copy right. Sizes from the Figma text styles, kept in proportion on larger screens. */
+.work-lead { max-width: 25.5em; margin: var(--chapter) 0; font: 400 clamp(26px, 2.5vw, 48px) / 1.32 var(--font-pixel); text-wrap: pretty; }
+.work-text { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin: var(--chapter) 0; }
+.work-text + .work-text { margin-top: calc(-0.4 * var(--chapter)); }
+.work-lead + .work-text { margin-top: 0; }
+.work-intro .work-lead { max-width: none; margin: 0; font-size: clamp(30px, 3.334vw, 64px); }
+.work-text h2 { font: 400 clamp(32px, 3.334vw, 64px) / 1 var(--font-pixel); max-width: 13em; text-wrap: balance; }
+.work-copy { grid-column: 2; max-width: 85ch; font-size: max(11px, 0.764vw); line-height: 1.636; }
+.work-copy p + p { margin-top: 1.636em; }
+.work-list { list-style-position: inside; }
+.work-list li, .work-credits .work-copy > div { padding: 12px 0; border-top: 1px solid var(--line); }
+.work-credits .work-copy > div { display: grid; grid-template-columns: 9em 1fr; gap: 16px; }
+.work-credits dt { color: var(--soft); }
+.work-quote { margin: var(--chapter) 0; }
+.work-quote blockquote { max-width: 43.6ch; font-size: clamp(18px, 1.667vw, 32px); line-height: 1.4; text-wrap: pretty; }
+.work-quote figcaption { margin-top: 20px; color: var(--soft); }
+
+.work .divider { padding: clamp(56px, 7vw, 104px) 0; }
+.work-next { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; padding: 24px 0 var(--gutter); border-top: 1px solid var(--line); }
+.work-next-text { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; align-self: stretch; }
+.work-next strong { font: 400 clamp(44px, 7vw, 112px) / 0.95 var(--font-pixel); overflow-wrap: anywhere; }
+.work-next .pic { max-height: 60svh; width: 100%; }
+.work-next img, .reader-item img { transition: transform var(--t-slow) var(--ease-ui); }
+.work-next:hover img, .work-next:focus-visible img, .reader-item:hover img, .reader-item:focus-visible img { transform: scale(1.02); }
+
+@media (max-width: 767px) {
+  .work { padding-top: calc(var(--nav-h) + 28px); }
+  .work-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 24px; }
+  .work-title { font-size: min(26vw, calc((100vw - 2 * var(--gutter)) / var(--word) / 0.67)); }
+  .work { --gap: 10px; }
+  .work-row { flex-wrap: wrap; max-width: none; justify-content: flex-start; }
+  .work-row figure:not(:only-child) { flex: 0 0 calc(50% - 5px); }
+  .work-row.is-wide figure { flex: 0 0 100%; }
+  .work-grid { grid-template-columns: repeat(var(--phone), minmax(0, 1fr)); }
+  .work-text, .work-next, .work-beside { grid-template-columns: 1fr; }
+  .work-beside { gap: 24px; }
+  .work-beside.is-first { margin-bottom: 48px; }
+  .work-beside figure { width: 100%; }
+  /* the copy is 11px on a desktop, as in Figma; on phones it is 14px, to stay readable */
+  .work-copy { grid-column: 1; font-size: 14px; line-height: 1.6; }
+  .work-credits .work-copy > div { grid-template-columns: 7em 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .work-next img, .reader-item img { transition: none; } }
+
+/* ---------- Archive: everything in one list, grouped by book ---------- */
+.archive { padding: calc(var(--nav-h) + 48px) var(--gutter) clamp(80px, 10vw, 142px); }
+.archive h1 { font: 400 clamp(72px, 11.111vw, 224px) / 0.9 var(--font-pixel); -webkit-font-smoothing: none; margin: 0 0 clamp(48px, 7vw, 104px); }
+.archive-group { display: grid; grid-template-columns: 1fr 3fr; gap: 0 40px; border-top: 1px solid var(--rule); padding-bottom: 48px; }
+.archive-group h2 { font: inherit; padding-top: 20px; }
+.archive-group ul { list-style: none; }
+.archive-group li + li { border-top: 1px solid var(--rule); }
+.archive-row { display: grid; grid-template-columns: 1.1fr 1fr 4em; gap: 24px; align-items: baseline; padding: 12px 0; transition: transform var(--t-mid) var(--ease-ui); }
+.archive-row strong { font: 400 clamp(30px, 3.6vw, 56px) / 1.05 var(--font-pixel); }
+.archive-row > span { color: var(--muted); }
+.archive-row time { text-align: right; }
+.archive-row .archive-thumb { display: none; }
+.archive-peek { position: fixed; left: 0; top: 0; z-index: 40; width: min(26vw, 380px); pointer-events: none; opacity: 0; transition: opacity var(--t-fast) linear; }
+.archive-peek.is-on { opacity: 1; }
+.archive-peek img { width: 100%; height: auto; max-height: 56svh; object-fit: contain; object-position: left top; }
+@media (hover: hover) and (pointer: fine) {
+  .archive-group:has(.archive-row:hover) .archive-row:not(:hover) { opacity: 0.45; }
+  .archive-row:hover, .archive-row:focus-visible { transform: translateX(12px); }
+}
+@media (max-width: 767px), (hover: none) {
+  .archive-row .archive-thumb { display: block; width: 72px; }
+  .archive-thumb .pic { aspect-ratio: 1 !important; }
+  .archive-row { grid-template-columns: 72px 1fr auto; gap: 4px 16px; align-items: center; }
+  .archive-thumb { grid-row: span 2; }
+  .archive-row strong { grid-column: 2 / -1; }
+}
+@media (max-width: 767px) { .archive-group { grid-template-columns: 1fr; } .archive-group h2 { padding-bottom: 14px; } }
+@media (prefers-reduced-motion: reduce) { .archive-row, .archive-peek { transition: none; } }
