@@ -65,14 +65,14 @@
   {
    "src": "/work/hana/01.jpg",
    "alt": "Three Hana app screens on violet",
-   "w": 1200,
-   "h": 860
+   "w": 1280,
+   "h": 960
   },
   {
    "src": "/work/hana/02.jpg",
    "alt": "Flashcard screens: tap to reveal the meaning",
-   "w": 1200,
-   "h": 860
+   "w": 1280,
+   "h": 960
   },
   {
    "src": "/work/hana/03.jpg",
@@ -339,8 +339,8 @@
   {
    "src": "/work/mozi-m/01.jpg",
    "alt": "Mozi.m screens: a film, a ticket and the seats",
-   "w": 1200,
-   "h": 860
+   "w": 1280,
+   "h": 960
   },
   {
    "src": "/work/mozi-m/02.jpg",
@@ -411,8 +411,8 @@
   {
    "src": "/work/mozi-m/13.jpg",
    "alt": "Mozi.m screens: groups and chat",
-   "w": 1800,
-   "h": 1290
+   "w": 1280,
+   "h": 960
   }
  ],
  "semmi": [

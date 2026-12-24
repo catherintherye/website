@@ -13,19 +13,20 @@ export type Pic = { src: string; alt: string; w: number; h: number };
 export type Crop = [width: number, x: number, height: number, y: number]; // the part that shows, as shares of the picture
 export type Cell = number | [slug: string, n: number] | { n: number; crop: Crop }; // own picture, another project's, or a detail
 export type Block =
-  | { t: "row"; n: Cell[] }                                            // side by side, same height, no taller than the window
+  | { t: "row"; n: Cell[]; tall?: boolean }                            // side by side, same height, no taller than the window; tall: up to the full limit, the gap not counted
   | { t: "full"; n: Cell; whole?: boolean; tight?: boolean; airy?: boolean; apart?: boolean } // edge to edge; whole: at its full height; tight: touches the next; airy: room under it; apart: room above and under
-  | { t: "grid"; n: number[]; cols: number; phone: number }            // many small pictures
-  | { t: "beside"; n: number; at: "center" | "end"; paras: string[] }  // a picture with the text next to it
+  | { t: "grid"; n: number[]; cols: number; phone: number; even?: boolean } // many small pictures; even: cropped to the tallest of their line
+  | { t: "beside"; n: Cell; at: "center" | "end"; paras: string[] }  // a picture with the text next to it
   | { t: "film"; src: string; poster: string; w: number; h: number; label: string }
   | { t: "lead"; text: string; paras?: string[] }                      // paras: the text next to the lead
-  | { t: "text"; heading?: string; paras: string[] }
+  | { t: "text"; heading?: string; paras: string[]; apart?: boolean }  // apart: full room above, also after another text
   | { t: "list"; heading: string; items: string[] }
-  | { t: "quote"; text: string; by?: string };
+  | { t: "quote"; text: string; by?: string; narrow?: boolean };
 export type Project = {
   slug: string; book: string; title: string; kind: string; year?: string;
   cover: number;                 // the picture that stands for the project: archive, next project
   bookPic?: number;              // its picture in the open book, when that is another one
+  fit?: number;                  // for titles wider or narrower than their number of letters: how many letters to count
   dark?: boolean;                // black pages, for work that lives on black
   blocks: Block[]; credits?: [string, string][];
 };
@@ -60,9 +61,9 @@ export const projects: Project[] = [
       text("An image within an image",
         "One of the calligraphic illustrations was vectorised and transformed into a laser-cut pattern for the slipcase.",
         "The opening deliberately reveals parts of the book cover underneath. Instead of simply containing the object, the slipcase becomes another layer through which the reader encounters it."),
-      text("A series of books",
+      { t: "text", apart: true, heading: "A series of books", paras: [
         "I wanted the diploma project to exist as the beginning of a broader philosophical book series rather than as a single isolated object. I therefore created two additional editions: Tao Te Ching and Meditations.",
-        "For Tao Te Ching, the composition refers to the wheel of life, using a cylindrical movement to suggest continuity and repetition. For Meditations, the ink becomes a representation of human thought and reflection — fluid, layered and constantly shifting."),
+        "For Tao Te Ching, the composition refers to the wheel of life, using a cylindrical movement to suggest continuity and repetition. For Meditations, the ink becomes a representation of human thought and reflection — fluid, layered and constantly shifting."] },
       full(14), row(15, 16), row(17, 18),
       text("A book is more than the words inside it",
         "Calligraphy translates reading into gesture. Suminagashi introduces movement and unpredictability. Typography establishes rhythm. Tracing paper controls what is revealed and what remains hidden. Binding makes the construction of the object visible.",
@@ -87,7 +88,7 @@ export const projects: Project[] = [
     slug: "concrete", book: "editorial", title: "Concrete", kind: "Le Corbusier book", cover: 4, bookPic: 26,
     blocks: [
       full(2), row(1, 3),
-      { t: "quote", text: "On every page you can find elements that can be popped out. There is a pictogram that represents an already assembled building. Put your glasses on and see what kind of a power they grant you! Because becoming an architect is possible for anyone. Your task is to find the elements that belong together and experiment with putting them together!", by: "Printed in the book" },
+      { t: "quote", text: "On every page you can find elements that can be popped out. There is a pictogram that represents an already assembled building. Put your glasses on and see what kind of a power they grant you! Because becoming an architect is possible for anyone. Your task is to find the elements that belong together and experiment with putting them together!", by: "Printed in the book", narrow: true },
       full(21),
       row(crop(11, 0.66, 0.17, 0.66, 0.14), crop(12, 0.67, 0.14, 0.67, 0.16)),
       row(crop(14, 0.69, 0.13, 0.69, 0.13), crop(15, 0.66, 0.17, 0.66, 0.17), crop(16, 0.71, 0.15, 0.71, 0.15)),
@@ -108,10 +109,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "36-days-photobook", book: "editorial", title: "36 Days photobook", kind: "36 Days of Type, photobook", cover: 7, bookPic: 38,
+    slug: "36-days-photobook", book: "editorial", title: "36 Days photobook", kind: "36 Days of Type, photobook", cover: 7, bookPic: 38, fit: 16.07,
     blocks: [
       // DRAFT for Elina to confirm: translated by Claude from her Hungarian note in Figma (24 Dec 2026).
-      { t: "beside", n: 37, at: "center", paras: ["The project itself is an experiment with analog photography and lettering, in which I combined 36 frames of film with the 36-day type design challenge."] },
+      { t: "beside", n: crop(37, 1, 0, 0.953, 0.023), at: "center", paras: ["The project itself is an experiment with analog photography and lettering, in which I combined 36 frames of film with the 36-day type design challenge."] },
       { t: "grid", n: range(1, 36), cols: 6, phone: 3 },
     ],
   },
@@ -191,7 +192,7 @@ export const projects: Project[] = [
       full(13, { whole: true }), full(21, { whole: true }), full(12), row(17, 19), row(18, 20),
       text("Approachable, modern and memorable",
         "Across both the digital and print parts of the project, the visual language balances playfulness with clarity. Bright geometric forms, structured compositions and calm negative space create a distinct identity without making the learning experience feel childish. This consistency ties research, interface, study tools and printed learning content into one coherent product world."),
-      row(22, 23, 24, 25),
+      row(22, 23, crop(24, 1, 0, 0.966, 0.017), 25),
       { t: "list", heading: "Key takeaways", items: ["Language learning design needs to account for memory, motivation and routine.", "A useful educational product often works as part of a broader system, not just a standalone interface.", "Research, product structure and visual clarity are deeply connected.", "Hana connects UX thinking with editorial design as one learning practice."] },
     ],
     credits: [["Design", "Elina Faur"], ["Consultant", "Balázs Kétyi"], ["Year", "2025, diploma project, Budapest Metropolitan University"], ["Disciplines", "UX research, product design, UI design, editorial design"]],
@@ -199,9 +200,9 @@ export const projects: Project[] = [
   {
     slug: "mozi-m", book: "product-design", title: "mozi.m", kind: "Cinema companion app", year: "2026", cover: 1, dark: true,
     blocks: [
-      row(1),
+      full(1),
       { t: "lead", text: "mozi.m began with a question: how can independent cinemas stay relevant when streaming has become the easiest default?" },
-      row(12),
+      full(12),
       text(undefined,
         "Our research showed that people still value cinema for its atmosphere, ritual and sense of community. The problem was often everything surrounding the film itself: screenings were scattered across different websites, information was fragmented, tickets lived in emails, and finding someone with the same film interests could be difficult.",
         "We designed mozi.m as a mobile companion that brings these parts of the cinema journey together — from discovering a film to finding a screening, managing a ticket and sharing the experience with others."),
@@ -213,7 +214,7 @@ export const projects: Project[] = [
         "Our interviews revealed something important: people had not stopped valuing cinema. What they valued was precisely what streaming could not recreate — the atmosphere, the shared experience and the sense of occasion.",
         "The friction happened around that experience. Users had to search multiple cinema websites, research films separately, keep track of premieres themselves and often struggled to find people with the same interests.",
         "mozi.m was designed to remove those barriers without removing what makes cinema special."),
-      row(9, 10, 11), row(13),
+      row(9, 10, 11), full(13),
       { t: "list", heading: "Key takeaways", items: [
         "Research changed the problem. The interviews showed that many people already wanted the cinema experience — the larger opportunity was making the journey around it easier.",
         "Convenience does not require sameness. A cinema product can be intuitive without looking or behaving like another streaming service.",
@@ -231,7 +232,7 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------- Photography
   {
     slug: "film-photographs", book: "photography", title: "Film photographs", kind: "Black-and-white film", cover: 9, dark: true,
-    blocks: [row(6, 8), { t: "grid", n: range(1, 36), cols: 4, phone: 2 }],
+    blocks: [{ t: "row", n: [6, 8], tall: true }, { t: "grid", n: range(1, 36), cols: 4, phone: 2, even: true }],
   },
 ];
 

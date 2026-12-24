@@ -18,6 +18,7 @@
 
 /* pictures side by side: same height, never cropped, never taller than the window */
 .work-row { display: flex; justify-content: center; gap: var(--gap); margin: 0 auto var(--gap); max-width: calc(var(--sum) * 92svh); }
+.work-row.is-tall { max-width: calc(var(--sum) * 92svh + (var(--n) - 1) * var(--gap)); }
 .work-row figure { flex: var(--ar) 1 0; min-width: 0; }
 /* one picture from edge to edge. In a low window it loses a little at the top and bottom, a fifth at most (nearly square
    ones more), so that it still fits; .is-whole pictures always keep their full height. */
@@ -28,6 +29,8 @@
 .work-full.is-airy { margin-bottom: var(--chapter); }
 .work-full.is-apart { margin-block: clamp(56px, 7.85vw, 140px); }
 .work-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--gap); align-items: start; margin-top: var(--gap); }
+.work-grid.is-even { align-items: stretch; }
+.work-grid.is-even .pic { width: 100%; height: 100%; }
 
 /* a picture with the text beside it */
 .work-beside { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin: var(--chapter) 0; }
@@ -45,10 +48,10 @@
 /* text: heading left, copy right. Sizes from the Figma text styles, kept in proportion on larger screens. */
 .work-lead { max-width: 25.5em; margin: var(--chapter) 0; font: 400 clamp(26px, 2.5vw, 48px) / 1.32 var(--font-pixel); text-wrap: pretty; }
 .work-text { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin: var(--chapter) 0; }
-.work-text + .work-text { margin-top: calc(-0.4 * var(--chapter)); }
+.work-text + .work-text:not(.is-apart) { margin-top: calc(-0.4 * var(--chapter)); }
 .work-lead + .work-text { margin-top: 0; }
 .work-intro .work-lead { max-width: none; margin: 0; font-size: clamp(30px, 3.334vw, 64px); }
-.work-text h2 { font: 400 clamp(32px, 3.334vw, 64px) / 1 var(--font-pixel); max-width: 13em; text-wrap: balance; }
+.work-text h2 { font: 400 clamp(32px, 3.334vw, 64px) / 1 var(--font-pixel); max-width: 10.6em; text-wrap: balance; }
 .work-copy { grid-column: 2; max-width: 85ch; font-size: max(11px, 0.764vw); line-height: 1.636; }
 .work-copy p + p { margin-top: 1.636em; }
 .work-list { list-style-position: inside; }
@@ -56,7 +59,8 @@
 .work-credits .work-copy > div { display: grid; grid-template-columns: 9em 1fr; gap: 16px; }
 .work-credits dt { color: var(--soft); }
 .work-quote { margin: var(--chapter) 0; }
-.work-quote blockquote { max-width: 43.6ch; font-size: clamp(18px, 1.667vw, 32px); line-height: 1.4; text-wrap: pretty; }
+.work-quote.is-narrow blockquote { max-width: 43.6ch; }
+.work-quote blockquote { max-width: 71ch; font-size: clamp(18px, 1.667vw, 32px); line-height: 1.4; text-wrap: pretty; }
 .work-quote figcaption { margin-top: 20px; color: var(--soft); }
 
 .work .divider { padding: clamp(56px, 7vw, 104px) 0; }

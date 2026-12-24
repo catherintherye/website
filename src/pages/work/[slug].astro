@@ -25,7 +25,7 @@ const longest = Math.max(...p.title.split(" ").map((w) => w.length));
 <Site title={`${p.title} — Elina Faur`} description={`${p.title}: ${p.kind}. Work by Elina Faur.`} loader={p.dark ? "dark" : "light"} bodyClass={p.dark ? "work-dark" : "work-light"}>
   <main class="work" id="main">
     <header class="work-head">
-      <h1 class="work-title" data-words style={`--len:${p.title.length};--word:${longest}`}><Words text={p.title} /></h1>
+      <h1 class="work-title" data-words style={`--len:${p.fit ?? p.title.length};--word:${longest}`}><Words text={p.title} /></h1>
       <p class="work-kind" data-line>{p.kind}{p.year && <span>{p.year}</span>}</p>
       <a class="work-book ul-link" href={`/book/${book.id}`}>From the book {book.title}</a>
     </header>
@@ -34,7 +34,7 @@ const longest = Math.max(...p.title.split(" ").map((w) => w.length));
       if (b.t === "row") {
         const { cells, sum, wide } = rowInfo(b.n);
         return (
-          <div class:list={["work-row", { "is-wide": wide }]} style={`--sum:${sum.toFixed(3)}`}>
+          <div class:list={["work-row", { "is-wide": wide, "is-tall": b.tall }]} style={`--sum:${sum.toFixed(3)};--n:${cells.length}`}>
             {cells.map((c) => <figure style={`--ar:${(cells.length > 1 ? c.ar : 1).toFixed(3)}`} data-reveal><Picture pic={c.pic} crop={c.crop} eager={eager} sizes={`(max-width: 767px) 100vw, ${Math.round((c.ar / sum) * 100)}vw`} /></figure>)}
           </div>
         );
@@ -44,13 +44,13 @@ const longest = Math.max(...p.title.split(" ").map((w) => w.length));
         return <figure class:list={["work-full", { "is-whole": b.whole, "is-tight": b.tight, "is-airy": b.airy, "is-apart": b.apart }]} style={`--ar:${c.ar.toFixed(3)};--least:${Math.min(0.8, c.ar / 1.64).toFixed(3)}`} data-reveal><Picture pic={c.pic} crop={c.crop} eager={eager} /></figure>;
       }
       if (b.t === "grid") return (
-        <div class="work-grid" style={`--cols:${b.cols};--phone:${b.phone}`}>{b.n.map((n) => <figure data-reveal><Picture pic={pic(p, n).pic} sizes={`(max-width: 767px) ${Math.round(100 / b.phone)}vw, ${Math.round(100 / b.cols)}vw`} /></figure>)}</div>
+        <div class:list={["work-grid", { "is-even": b.even }]} style={`--cols:${b.cols};--phone:${b.phone}`}>{b.n.map((n) => <figure data-reveal><Picture pic={pic(p, n).pic} sizes={`(max-width: 767px) ${Math.round(100 / b.phone)}vw, ${Math.round(100 / b.cols)}vw`} /></figure>)}</div>
       );
       if (b.t === "beside") {
         const c = pic(p, b.n);
         return (
           <section class:list={["work-beside", `is-${b.at}`, { "is-first": eager }]}>
-            <figure style={`--ar:${c.ar.toFixed(3)}`} data-reveal><Picture pic={c.pic} eager={eager} sizes="(max-width: 767px) 100vw, 43vw" /></figure>
+            <figure style={`--ar:${c.ar.toFixed(3)}`} data-reveal><Picture pic={c.pic} crop={c.crop} eager={eager} sizes="(max-width: 767px) 100vw, 43vw" /></figure>
             <div class="work-copy">{b.paras.map((t) => <p data-line>{t}</p>)}</div>
           </section>
         );
@@ -60,7 +60,7 @@ const longest = Math.max(...p.title.split(" ").map((w) => w.length));
         ? <section class="work-text work-intro"><p class="work-lead" data-words><Words text={b.text} /></p><div class="work-copy">{b.paras.map((t) => <p data-line>{t}</p>)}</div></section>
         : <p class="work-lead" data-words><Words text={b.text} /></p>;
       if (b.t === "text") return (
-        <section class="work-text">
+        <section class:list={["work-text", { "is-apart": b.apart }]}>
           {b.heading && <h2 data-words><Words text={b.heading} /></h2>}
           <div class="work-copy">{b.paras.map((t) => <p data-line>{t}</p>)}</div>
         </section>
@@ -71,7 +71,7 @@ const longest = Math.max(...p.title.split(" ").map((w) => w.length));
           <ol class="work-copy work-list">{b.items.map((t) => <li data-line>{t}</li>)}</ol>
         </section>
       );
-      return <figure class="work-quote"><blockquote data-line>{b.text}</blockquote>{b.by && <figcaption data-line>{b.by}</figcaption>}</figure>;
+      return <figure class:list={["work-quote", { "is-narrow": b.narrow }]}><blockquote data-line>{b.text}</blockquote>{b.by && <figcaption data-line>{b.by}</figcaption>}</figure>;
     })}
     {p.credits && (
       <section class="work-text work-credits">
