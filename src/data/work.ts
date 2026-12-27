@@ -1,5 +1,5 @@
-// The projects inside the six books. One entry = one page at /work/<slug>, one line in its book's reader
-// (/book/<id>) and one line in the archive (/archive).
+// The projects inside the six books. One entry = one page at /work/<slug>, one line under its
+// book in the archive (/archive).
 //  · Order, sizes and crops of the pictures: Elina's Figma page "Website — Built Site", as she edited it (24 Dec 2026).
 //    A page is its blocks from top to bottom, the opening picture included.
 //  · Pictures: src/data/work-images.json (sizes and alt texts), public/work/<slug>/NN.jpg (+ NN-s.jpg, the small
@@ -25,7 +25,6 @@ export type Block =
 export type Project = {
   slug: string; book: string; title: string; kind: string; year?: string;
   cover: number;                 // the picture that stands for the project: archive, next project
-  bookPic?: number;              // its picture in the open book, when that is another one
   fit?: number;                  // for titles wider or narrower than their number of letters: how many letters to count
   dark?: boolean;                // black pages, for work that lives on black
   blocks: Block[]; credits?: [string, string][];
@@ -85,7 +84,7 @@ export const projects: Project[] = [
     blocks: [full(2), full(3), row(1, 7), row(4, 5), full(crop(12, 1, 0, 0.68, 0.1)), row(11, 10), row(6), row(8, 9)],
   },
   {
-    slug: "concrete", book: "editorial", title: "Concrete", kind: "Le Corbusier book", cover: 4, bookPic: 26,
+    slug: "concrete", book: "editorial", title: "Concrete", kind: "Le Corbusier book", cover: 4,
     blocks: [
       full(2), row(1, 3),
       { t: "quote", text: "On every page you can find elements that can be popped out. There is a pictogram that represents an already assembled building. Put your glasses on and see what kind of a power they grant you! Because becoming an architect is possible for anyone. Your task is to find the elements that belong together and experiment with putting them together!", by: "Printed in the book", narrow: true },
@@ -109,7 +108,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "36-days-photobook", book: "editorial", title: "36 Days photobook", kind: "36 Days of Type, photobook", cover: 7, bookPic: 38, fit: 16.07,
+    slug: "36-days-photobook", book: "editorial", title: "36 Days photobook", kind: "36 Days of Type, photobook", cover: 7, fit: 16.07,
     blocks: [
       // DRAFT for Elina to confirm: translated by Claude from her Hungarian note in Figma (24 Dec 2026).
       { t: "beside", n: crop(37, 1, 0, 0.953, 0.023), at: "center", paras: ["The project itself is an experiment with analog photography and lettering, in which I combined 36 frames of film with the 36-day type design challenge."] },
@@ -174,7 +173,7 @@ export const projects: Project[] = [
   },
   // ---------------------------------------------------------------- Product Design
   {
-    slug: "hana", book: "product-design", title: "Hana", kind: "Korean learning app and textbook", year: "2025", cover: 4, bookPic: 1,
+    slug: "hana", book: "product-design", title: "Hana", kind: "Korean learning app and textbook", year: "2025", cover: 4,
     blocks: [
       full(4),
       { t: "lead", text: "Hana is a concept for a Korean language-learning app designed to help users create and review custom flashcard decks through spaced repetition, while supporting long-term retention with reminders, simple progress tracking and a companion grammar-focused textbook." },
@@ -244,7 +243,6 @@ export const pic = (p: Project, c: Cell): { pic: Pic; crop?: Crop; ar: number } 
   return { pic: one, crop, ar: (one.w * (crop?.[0] ?? 1)) / (one.h * (crop?.[2] ?? 1)) };
 };
 export const coverOf = (p: Project) => pic(p, p.cover).pic;
-export const bookPicOf = (p: Project) => pic(p, p.bookPic ?? p.cover).pic;
 export const inBook = (id: string) => projects.filter((p) => p.book === id);
 export const nextOf = (p: Project) => projects[(projects.indexOf(p) + 1) % projects.length];
 export const workHref = (p: Project) => `/work/${p.slug}`;

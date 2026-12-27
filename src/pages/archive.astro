@@ -11,8 +11,8 @@ import { inBook, coverOf, workHref } from "../data/work";
   <main class="archive" id="main">
     <h1 data-words><Words text="Archive" /></h1>
     {books.map((b) => (
-      <section class="archive-group">
-        <h2><a class="ul-link" href={`/book/${b.id}`}>{b.title}</a></h2>
+      <section class="archive-group" id={b.id}>
+        <h2>{b.title}</h2>
         <ul>
           {inBook(b.id).map((p) => (
             <li data-line>

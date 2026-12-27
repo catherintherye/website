@@ -26,7 +26,7 @@ addEventListener("click", (e) => {
   if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
   const to = new URL(a.href, location.href);
   if (to.origin !== location.origin || (to.pathname === location.pathname && to.hash)) return;
-  root.dataset.loader = a.dataset.loader ?? (to.pathname === "/" || to.pathname.startsWith("/book/") ? "light" : "dark"); // the next page's colour
+  root.dataset.loader = a.dataset.loader ?? "dark"; // the next page's colour
   root.classList.add("is-page-loading");
   setTimeout(() => root.classList.remove("is-page-loading"), MAX + 2000); // the page never came
 });

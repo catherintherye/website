@@ -23,7 +23,7 @@ html.lenis, html.lenis body { height: auto; }
 .label { font-size: var(--label); line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; }
 
 /* Top menu (draft "Nav"): monogram left, links right. White + difference so it reads on the white
-   intro and on the black shelf alike. */
+   intro and on black alike. */
 .nav {
   position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav-h);
   display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter);

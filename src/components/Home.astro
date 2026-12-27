@@ -1,26 +1,17 @@
 ---
-// Home: the intro (Elina's film: dot → square + quote, then scroll turns the square until the screen is black), the shelf, and the
-// reading view a book zooms into. Used by "/" and by every "/book/<id>" (which opens that book on load).
-// The stage is pinned while the intro scrubs; the shelf lives inside the same stage so the books land
-// exactly where the black fill ends.
+// Home: the intro (Elina's film: dot → square + quote, then scroll turns the square until the screen is black), then, on that
+// black, her loading square and the notebook, and below it About. The stage is pinned while the intro scrubs; the notebook
+// lies inside the same stage, so it opens exactly where the black fill ends. (Until 27 Dec 2026 the bookshelf stood there;
+// it is kept in artwork/removed-shelf-2026-12-27.)
 import Site from "../layouts/Site.astro";
 import About from "./About.astro";
 import Notebook from "./Notebook.astro";
 import LoadingMark from "./LoadingMark.astro";
-import Picture from "./Picture.astro";
-import { inBook, bookPicOf, workHref } from "../data/work";
-import { books, ROW, SPINE_PAD, spineSrc, bookSrc, type Spine } from "../data/books";
 
-interface Props { open?: string }
-const { open } = Astro.props;
-const openBook = books.find((b) => b.id === open);
-const FILM = Array.from({ length: 13 }, (_, i) => `/assets/intro/frames/${String(i).padStart(2, "0")}.jpg`);
-const preload = [...books.flatMap((b) => [spineSrc(b.id), bookSrc(b.id)]), ...FILM];
-const place = (b: Spine) =>
-  `--x:${(b.x - ROW.x).toFixed(1)};--y:${(ROW.y + ROW.h - b.y).toFixed(1)};--w:${b.w};--h:${b.h}`;
+const preload = Array.from({ length: 13 }, (_, i) => `/assets/intro/frames/${String(i).padStart(2, "0")}.jpg`);
 ---
-<Site preload={preload} title={openBook ? `${openBook.title} — Elina Faur` : undefined}>
-  <main class="home" id="main" data-open-book={open}>
+<Site preload={preload}>
+  <main class="home" id="main">
     <h1 class="sr-only">Elina Faur — product designer with a graphic design background</h1>
 
     <section class="intro" data-intro aria-label="Intro">
@@ -35,35 +26,7 @@ const place = (b: Spine) =>
         </div>
         <p class="sr-only">Everything starts from a dot. —Wassily Kandinsky</p>
 
-        <!-- the black the film ends in; it lifts off the white shelf as the books fall -->
-        <div class="curtain" aria-hidden="true"></div>
-
-        <div class="shelf" data-shelf>
-          <ul class="row" data-row aria-label="Bookshelf" style={`--rw:${ROW.w};--rh:${ROW.h};--pad:${SPINE_PAD}`}>
-            {books.map((b, i) => (
-              <li
-                class="slot"
-                data-title={b.title}
-                data-n={String(i + 1).padStart(2, "0")}
-                data-drawing={bookSrc(b.id)}
-                data-on={b.on}
-                data-lean={b.lean}
-                style={place(b)}
-              >
-                <a class="book" href={`/book/${b.id}`} data-book={b.id} data-drop={b.drop} aria-label={`Open ${b.title}`}>
-                  <span class="lean">
-                    <span class="body">
-                      <img class="face face-spine" src={spineSrc(b.id)} alt="" draggable="false" />
-                      {/* the three visible sides of the drawn book, turned with the spine by scripts/shelf.ts */}
-                      {["top", "pages", "front"].map((side) => <img class={`face side side-${side}`} src={bookSrc(b.id)} alt="" draggable="false" />)}
-                    </span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p class="caption label" aria-live="polite"><span class="mask"><span data-caption></span></span></p>
-        </div>
+        <Notebook />
       </div>
     </section>
 
@@ -71,55 +34,19 @@ const place = (b: Spine) =>
     <button class="skip scroll-down label" data-scroll-down type="button">Scroll down</button>
     <button class="skip label" data-skip type="button">Skip intro</button>
 
-    <!-- Below the shelf (Figma "Landing Page"): Elina's loading animation, her notebook (27 Dec 2026) and About. The info bar comes only at the very end, as the
+    <!-- Below the notebook (Figma "Landing Page"): Elina's loading animation and About. The info bar comes only at the very end, as the
          page footer (Site.astro). Elina's note: "This section should appear when the user scrolled down completely". -->
-    <div class="divider"><LoadingMark /></div>
-    <Notebook />
     <div class="divider"><LoadingMark /></div>
     <About />
   </main>
-
-  <!-- On a click the other books fade into the white and the book zooms in and dissolves into these white pages: its
-       projects as a list of contents on the left, their pictures on the right (src/data/work.ts). -->
-  <div class="reader" data-reader data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
-    <button class="reader-close label" type="button" data-close>Close <span aria-hidden="true">×</span></button>
-    <div class="spread">
-      <section class="page page-l">
-        <h2 class="reader-title" id="reader-title"><span class="mask"><span data-r-title></span></span></h2>
-        {books.map((b) => (
-          <ul class="reader-list" data-r-book={b.id} hidden>
-            {inBook(b.id).map((p) => (
-              <li><a href={workHref(p)} data-loader={p.dark ? "dark" : "light"}><span class="mask"><span><strong>{p.title}</strong><span>{p.kind}</span></span></span></a></li>
-            ))}
-          </ul>
-        ))}
-      </section>
-      <section class="page page-r" aria-label="Projects in this book">
-        {books.map((b) => (
-          <div class="reader-items" data-r-book={b.id} hidden>
-            {inBook(b.id).map((p) => (
-              <a class="reader-item" href={workHref(p)} data-loader={p.dark ? "dark" : "light"} tabindex="-1" aria-hidden="true">
-                <Picture pic={bookPicOf(p)} alt="" sizes="(max-width: 767px) 100vw, 46vw" />
-                <span>{p.title}</span>
-              </a>
-            ))}
-          </div>
-        ))}
-      </section>
-    </div>
-  </div>
 </Site>
 
 <style is:global>
   @import "../styles/home.css";
-  @import "../styles/work.css";
-  @import "../styles/book.css";
   @import "../styles/sections.css";
 </style>
 
 <script>
   import "../scripts/intro.ts";
-  import "../scripts/shelf.ts";
-  import "../scripts/book.ts";
   import "../scripts/about.ts";
 </script>

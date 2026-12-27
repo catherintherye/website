@@ -1,4 +1,4 @@
-// One Lenis instance per page, driven by the GSAP ticker (the same loop as the shelf springs, the cursor,
+// One Lenis instance per page, driven by the GSAP ticker (the same loop as the notebook, the cursor,
 // the floating portfolio and the hover reveals) and wired to ScrollTrigger. Shared by Home and Portfolio.
 
 import gsap from "gsap";

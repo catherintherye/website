@@ -1,7 +1,7 @@
 // The notebook on the landing page. A click on the right page turns it forward, on the left page back.
 //
 // Everything follows from one number, `p`: 0 is the first spread, 1 the second; 0.4 is the first leaf 40% of the way over.
-// It runs on a critically damped spring (like the shelf), so a second click while a page is in the air just carries on, and
+// It runs on a critically damped spring, so a second click while a page is in the air just carries on, and
 // a click on the other side takes the page back. The pages that lie flat are the pictures in the HTML, always in the same
 // two boxes; only the leaf in the air is drawn, on a WebGL canvas, bent like paper: its free edge goes first, the bottom
 // corner a little ahead, and the fold follows. At both ends it lies exactly on the pictures it stands for.
@@ -23,6 +23,7 @@ function init(root: HTMLElement) {
   const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-turn]")];
   const canvas = root.querySelector<HTMLCanvasElement>("[data-leaf]")!;
   const caption = root.querySelector<HTMLElement>("[data-nb-caption]")!, captionBox = caption.closest<HTMLElement>(".caption")!;
+  const texts = [...root.querySelectorAll<HTMLElement>("[data-nb-text]")]; // on phones: the page typed out
   const titles: string[] = JSON.parse(caption.dataset.titles!);
   const last = titles.length - 1;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -74,10 +75,12 @@ function init(root: HTMLElement) {
   const say = () => {
     buttons.forEach((b) => b.setAttribute("aria-disabled", String(Number(b.dataset.turn) < 0 ? wanted === 0 : wanted === last)));
     captionBox.classList.remove("is-in");
+    texts.forEach((t) => t.classList.remove("is-on"));
     clearTimeout(capTimer);
     capTimer = window.setTimeout(() => {
       caption.innerHTML = `<span data-n>${wanted + 1} / ${titles.length}</span>${titles[wanted]}`;
       captionBox.classList.add("is-in");
+      texts[wanted].classList.add("is-on");
     }, reduced.matches ? 0 : 260);
   };
   const turn = async (dir: number) => {

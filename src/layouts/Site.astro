@@ -10,12 +10,12 @@ import LoadingMark from "../components/LoadingMark.astro";
 interface Props { title?: string; description?: string; preload?: string[]; current?: string; infobar?: boolean; bodyClass?: string; loader?: "light" | "dark" }
 const {
   title = "Elina Faur",
-  description = "Elina Faur — product designer with a graphic design background. A bookshelf of work.",
+  description = "Elina Faur — product designer with a graphic design background.",
   preload = [],
   current,
   infobar = true,
   bodyClass,
-  loader, // the colour of the loading cover; left out: white for the landing page and the books, black elsewhere
+  loader, // the colour of the loading cover; left out: black
 } = Astro.props;
 const links: [string, string][] = [["Portfolio", "/portfolio"], ["About", "/about"], ["Contact", "/about#contact"], ["Archive", "/archive"]];
 ---
@@ -33,7 +33,7 @@ const links: [string, string][] = [["Portfolio", "/portfolio"], ["About", "/abou
         var home = location.pathname === "/", seen = false;
         try { seen = sessionStorage.getItem("ef-intro-seen") === "1"; } catch (e) {}
         d.classList.add("js");
-        if (!d.dataset.loader) d.dataset.loader = home || location.pathname.indexOf("/book/") === 0 ? "light" : "dark";
+        if (!d.dataset.loader) d.dataset.loader = "dark";
         if (home && !seen) return;
         d.classList.add("is-page-loading");
         setTimeout(function () { d.classList.remove("is-page-loading"); }, 8000); // whatever happens, the page shows

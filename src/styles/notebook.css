@@ -1,4 +1,4 @@
-/* The notebook (components/Notebook.astro): one screen tall like the shelf's section, black like the ground it was scanned on.
+/* The notebook (components/Notebook.astro): one screen tall, black like the ground it was scanned on.
    --bw is the width of the whole base picture, which has a little black around the notebook (the notebook itself fills
    96.4% of it). Never taller than 80% of the screen, as the opened books; on a phone the open spread runs from gutter to
    gutter. */
@@ -23,3 +23,15 @@
 .nb-turn[aria-disabled="true"] { cursor: default; }
 .notebook .caption { margin-top: 24px; }
 .notebook .caption [data-n] { color: var(--muted); }
+/* The page typed out, where the handwriting is too small to read: upright phones, and phones on their side. */
+.nb-texts { display: none; }
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+  .notebook { padding-bottom: 24px; }
+  .nb-texts { display: grid; width: 100%; max-width: 560px; margin-top: 20px; padding-inline: var(--gutter); }
+  .nb-text {
+    grid-area: 1 / 1; font-size: 14px; line-height: 1.6; white-space: pre-line;
+    opacity: 0; visibility: hidden; transition: opacity 240ms, visibility 240ms;
+  }
+  .nb-text.is-on { opacity: 1; visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) { .nb-text { transition: none; } }

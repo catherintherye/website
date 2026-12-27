@@ -1,6 +1,8 @@
 ---
-// Elina's notebook, open on the table: a section as tall as the shelf's. A click on a page turns it (scripts/notebook.ts).
+// Elina's notebook, open on the table: one screen tall. On the landing page
+// her loading square plays first, white on black, and the notebook opens after it (scripts/intro.ts). A click on a page turns it (scripts/notebook.ts).
 // The two halves are real buttons; the pages under them are pictures, and only the open spread is visible.
+import LoadingMark from "./LoadingMark.astro";
 import { spreads, PAGE, BOOK } from "../data/notebook";
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
 const src = (n: string) => ({
@@ -10,13 +12,14 @@ const src = (n: string) => ({
 const vars = `--ratio:${BOOK.w / BOOK.h};--px:${pct(BOOK.x, BOOK.w)};--py:${pct(BOOK.y, BOOK.h)};--pw:${pct(PAGE.w, BOOK.w)};--ph:${pct(PAGE.h, BOOK.h)}`;
 ---
 <section class="notebook" data-notebook aria-label="Notebook" style={vars}>
+  <div class="nb-load" aria-hidden="true"><LoadingMark /></div>
   <div class="nb-book">
-    <img class="nb-base" {...src("book")} sizes="(max-width: 767px) 100vw, 114svh" width={BOOK.w} height={BOOK.h} alt="" loading="lazy" decoding="async" draggable="false" />
+    <img class="nb-base" {...src("book")} sizes="(max-width: 767px) 100vw, 114svh" width={BOOK.w} height={BOOK.h} alt="" loading="eager" decoding="async" draggable="false" />
     {spreads.map((s, i) => (["l", "r"] as const).map((side) => (
       <img
         class:list={["nb-page", `nb-${side}`, { "is-up": i === 0 }]} data-side={side}
         {...src(`${i + 1}${side}`)} sizes="(max-width: 767px) 50vw, 54svh" width={PAGE.w} height={PAGE.h}
-        alt={side === "l" ? s.left : s.right} loading="lazy" decoding="async" draggable="false"
+        alt={side === "l" ? s.left : s.right.replaceAll("\n", " ")} loading={i ? "lazy" : "eager"} decoding="async" draggable="false"
       />
     )))}
     <canvas class="nb-leaf" data-leaf aria-hidden="true"></canvas>
@@ -24,6 +27,11 @@ const vars = `--ratio:${BOOK.w / BOOK.h};--px:${pct(BOOK.x, BOOK.w)};--py:${pct(
     <button class="nb-turn nb-r" type="button" data-turn="1" aria-label="Next page"></button>
   </div>
   <p class="caption label is-in" aria-live="polite"><span class="mask"><span data-nb-caption data-titles={JSON.stringify(spreads.map((s) => s.title))}><span data-n>1 / {spreads.length}</span>{spreads[0].title}</span></span></p>
+  {/* Phones only: the page typed out, too small to read there. All six lie in one place, so the notebook never moves.
+      Screen readers already get it from the picture. */}
+  <div class="nb-texts" aria-hidden="true">
+    {spreads.map((s, i) => <p class:list={["nb-text", { "is-on": i === 0 }]} data-nb-text>{s.right}</p>)}
+  </div>
 </section>
 
 <style is:global>

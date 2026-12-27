@@ -1,20 +1,27 @@
-/* Home: intro stage + shelf. Only transform / clip-path / SVG attributes animate. */
+/* Home: the intro stage, which ends in the notebook. Only transform / clip-path / opacity animate. */
 
 .intro { position: relative; }
 .stage {
-  position: relative; height: 100svh; overflow: hidden;
+  position: relative; min-height: 100svh; overflow: hidden;
   background: var(--paper); color: var(--ink);
 }
-/* The black the film ends in. When the books fall it lifts away, and the books land on white (Elina, 22 Dec 2026). */
-.curtain { position: absolute; inset: 0; background: var(--ink); visibility: hidden; clip-path: inset(0); }
-.is-black .curtain { visibility: visible; }
-.is-open .curtain { clip-path: inset(0 0 100% 0); transition: clip-path var(--t-slow) var(--ease-io); }
-.is-lifted .curtain { transition: none; }
-.intro-off .curtain { display: none; }
+.stage.is-black { background: var(--ink); color: var(--paper); } /* the black the film ends in */
+
+/* On that black: the loading square (.is-open), then the notebook uncovers from the top like the project pictures
+   (.is-ready). Set by scripts/intro.ts. */
+.stage .notebook { visibility: hidden; }
+.stage.is-black .notebook { visibility: visible; }
+.nb-load { position: absolute; inset: 0 0 auto; height: 100svh; display: none; place-items: center; --mark: 200px; }
+.is-open:not(.is-ready, .is-covered) .nb-load { display: grid; }
+.stage:not(.is-ready) .notebook > :not(.nb-load) { opacity: 0; pointer-events: none; }
+.is-ready .nb-book { animation: nb-uncover 1.1s var(--ease-ui) both; }
+.is-ready .notebook .caption, .is-ready .nb-texts { animation: nb-fade 0.6s linear 0.5s both; }
+@keyframes nb-uncover { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(-12% -2%); } } /* room for a page in the air */
+@keyframes nb-fade { from { opacity: 0; } }
 
 /* The intro film: the video plays the loader, the canvas holds the scrubbed frames. Both cover the stage the
    way the film was framed (1408 × 878), and multiply onto the paper so the film's white is the page's paper. */
-.film { position: absolute; inset: 0; mix-blend-mode: multiply; pointer-events: none; }
+.film { position: absolute; inset: 0 0 auto; height: 100svh; mix-blend-mode: multiply; pointer-events: none; }
 .film-play, .film-scrub { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Figma (1400 wide): the film is 1260 wide, centred under the nav. scripts/intro.ts draws the scroll frames in the
    same place and lets them grow to the full screen before the square reaches the film's edge. */
@@ -30,50 +37,7 @@
 .mask { display: block; overflow: hidden; }
 .mask > span { display: block; transform: translateY(105%); transition: transform var(--t-slow) var(--ease-ui); }
 
-/* Shelf: the books stand (and lie) where Elina drew them in her film "Spines". Everything is measured in film pixels;
-   --u is one of them on this screen. On hover the book turns to its front in 3D
-   and the row makes room (scripts/shelf.ts). */
-.shelf {
-  --u: calc(var(--H) / 698.5);
-  position: absolute; left: 0; right: 0; top: calc(var(--nav-h) + (100svh - var(--nav-h) - 850 * var(--u)) / 2 + 65 * var(--u));
-  display: grid; justify-items: center; visibility: hidden; color: var(--ink);
-}
-.is-black .shelf { visibility: visible; }
-.row { list-style: none; position: relative; width: calc(var(--u) * var(--rw)); height: calc(var(--u) * var(--rh)); }
-/* the slot is the upright book, its foot in the drawn spot; .lean tips it */
-.slot {
-  position: absolute; left: calc(var(--u) * (var(--x) - var(--w) / 2)); bottom: calc(var(--u) * var(--y));
-  width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h));
-}
-/* The pointer never hit-tests the books (they move); scripts/shelf.ts works out hover from stable zones. */
-.book { display: block; width: 100%; height: 100%; pointer-events: none; will-change: transform; }
-.over-book, .over-book * { cursor: none; }
-.book:focus-visible { outline: none; }
-.book:focus-visible:not(.no-ring) .face-spine { outline: 1px solid var(--ink); outline-offset: 2px; }
-.lean { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
-.body { position: relative; display: block; width: 100%; height: 100%; }
-/* At rest a white book with black lines; the one being looked at turns black with white lines (Elina, 22 Dec 2026). */
-.slot .lean { filter: invert(0); transition: filter 0.2s linear; }
-.slot.is-on .lean { filter: invert(1); }
-@media (prefers-reduced-motion: reduce) { .slot .lean { transition: none; } }
-.face { position: absolute; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.face-spine { left: calc(var(--u) * var(--pad) * -1); top: calc(var(--u) * var(--pad) * -1); width: calc(100% + 2 * var(--u) * var(--pad)); height: calc(100% + 2 * var(--u) * var(--pad)); max-width: none; }
-/* The book in 3D: one drawing (book.svg), shown three times, each clipped to one side of the book. shelf.ts turns the
-   sides and the spine together; at the end of the turn they line up as exactly Elina's drawing. */
-.face-spine { transform-origin: 0 0; }
-.side {
-  --s: calc(var(--u) * var(--h) / 693); /* the drawing's front is 693 tall */
-  left: 0; top: 0; width: calc(var(--s) * 578.7); height: calc(var(--s) * 786.6); max-width: none;
-  transform-origin: 0 0; visibility: hidden; will-change: transform;
-}
-.side-top { clip-path: polygon(1.8% 9.9%, 16.5% 1.1%, 98.4% 1.1%, 98.4% 2.4%, 82% 9.9%); }
-.side-pages { clip-path: polygon(80.7% 9.6%, 97.8% 1.1%, 99.4% 1.1%, 99.4% 92%, 84% 97.4%, 80.5% 99%); }
-.side-front { clip-path: polygon(1.8% 9%, 81.8% 9%, 81.8% 99%, 1.8% 99%); }
-
-/* the opened book is drawn by the reader overlay; its place on the shelf stays empty meanwhile */
-.slot.is-out .body { opacity: 0; } /* not visibility: the turned sides set their own */
-
-/* Caption under the shelf: number + title, rising through a mask. */
+/* Caption under the notebook: number + title, rising through a mask. */
 .caption { margin-top: 32px; min-height: 1.2em; text-align: center; }
 .caption .mask > span { transition-duration: var(--t-mid); }
 .caption.is-in .mask > span { transform: none; }
@@ -91,9 +55,10 @@
 .intro.at-top ~ .scroll-down { transform: none; pointer-events: auto; }
 .intro.at-top ~ .skip:not(.scroll-down) { transform: translateY(calc(100% + 40px)); pointer-events: none; }
 
-/* Reduced motion: no pinned intro, straight to the shelf. */
+/* Reduced motion: no pinned intro, straight to the notebook. */
 .intro-off .film, .intro-off .scroll-down { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .mask > span, .skip { transition: none; }
+  .is-ready .nb-book, .is-ready .notebook .caption, .is-ready .nb-texts { animation: none; }
 }

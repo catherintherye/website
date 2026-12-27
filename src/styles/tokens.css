@@ -9,11 +9,11 @@
 
 :root {
   /* colour */
-  --ink: #000;                         /* page + shelf (draft) */
+  --ink: #000;                         /* page (draft) */
   --paper: #fff;                       /* book pages, contact card (draft) */
   --graphite: #4f4f4f;                 /* secondary text on paper only (8.2:1) */
   --muted: #a3a3a3;                    /* secondary text on ink (8.4:1) */
-  --rule: rgb(255 255 255 / 0.18);     /* shelf line, hairlines on ink */
+  --rule: rgb(255 255 255 / 0.18);     /* hairlines on ink */
   --accent: #1800f3;                   /* cobalt (not in use since the Figma cursor replaced the OPEN disc) */
 
   /* type */
@@ -33,9 +33,6 @@
   /* layout */
   --gutter: clamp(16px, 3.4vw, 40px);  /* 40px at 1200 (draft) */
   --nav-h: 68px;
-  /* One height drives every book: the tallest (Editorial Design). Sized so the row still fits when the
-     widest cover opens. */
-  --H: min(40vw, calc((100svh - var(--nav-h)) * 0.75));
 }
 @media (max-width: 767px) {
   :root { --nav-h: 60px; }

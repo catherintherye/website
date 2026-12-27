@@ -1,7 +1,7 @@
-/* Landing page, below the shelf (Figma "Website Draft" › Landing Page, 1400 wide): the About statement.
+/* Landing page, below the notebook (Figma "Website Draft" › Landing Page, 1400 wide): the About statement.
    Sizes follow the frame and scale with the width (100px LegoBit = 7.143vw at 1400). */
 
-/* the loading animation between the shelf and About */
+/* the loading animation between the notebook and About */
 .divider { padding-block: clamp(56px, 7.57vw, 112px); }
 
 /* ---------- About ---------- */

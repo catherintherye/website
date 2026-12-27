@@ -27,7 +27,7 @@ const longest = Math.max(...p.title.split(" ").map((w) => w.length));
     <header class="work-head">
       <h1 class="work-title" data-words style={`--len:${p.fit ?? p.title.length};--word:${longest}`}><Words text={p.title} /></h1>
       <p class="work-kind" data-line>{p.kind}{p.year && <span>{p.year}</span>}</p>
-      <a class="work-book ul-link" href={`/book/${book.id}`}>From the book {book.title}</a>
+      <a class="work-book ul-link" href={`/archive#${book.id}`}>From the book {book.title}</a>
     </header>
     {p.blocks.map((b) => {
       const eager = b === first; // the opening picture
