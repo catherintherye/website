@@ -5,6 +5,7 @@
 // exactly where the black fill ends.
 import Site from "../layouts/Site.astro";
 import About from "./About.astro";
+import Notebook from "./Notebook.astro";
 import LoadingMark from "./LoadingMark.astro";
 import Picture from "./Picture.astro";
 import { inBook, bookPicOf, workHref } from "../data/work";
@@ -70,8 +71,10 @@ const place = (b: Spine) =>
     <button class="skip scroll-down label" data-scroll-down type="button">Scroll down</button>
     <button class="skip label" data-skip type="button">Skip intro</button>
 
-    <!-- Below the shelf (Figma "Landing Page"): Elina's loading animation and About. The info bar comes only at the very end, as the
+    <!-- Below the shelf (Figma "Landing Page"): Elina's loading animation, her notebook (27 Dec 2026) and About. The info bar comes only at the very end, as the
          page footer (Site.astro). Elina's note: "This section should appear when the user scrolled down completely". -->
+    <div class="divider"><LoadingMark /></div>
+    <Notebook />
     <div class="divider"><LoadingMark /></div>
     <About />
   </main>

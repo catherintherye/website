@@ -1,0 +1,25 @@
+/* The notebook (components/Notebook.astro): one screen tall like the shelf's section, black like the ground it was scanned on.
+   --bw is the width of the whole base picture, which has a little black around the notebook (the notebook itself fills
+   96.4% of it). Never taller than 80% of the screen, as the opened books; on a phone the open spread runs from gutter to
+   gutter. */
+.notebook {
+  --bw: min((100vw - 2 * var(--gutter)) / 0.964, min(80svh, 100svh - var(--nav-h) - 96px) * var(--ratio));
+  position: relative; min-height: 100svh; padding-top: var(--nav-h); overflow: hidden;
+  display: grid; justify-items: center; align-content: center; background: var(--ink); color: var(--paper);
+}
+.nb-book { position: relative; width: var(--bw); aspect-ratio: var(--ratio); }
+.nb-base { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nb-page, .nb-turn { position: absolute; top: var(--py); width: var(--pw); height: var(--ph); }
+.nb-l { left: var(--px); }
+.nb-r { left: calc(var(--px) + var(--pw)); }
+/* outer corners as rounded as the paper's (36 of 1240 × 1793) */
+.nb-page.nb-l { border-radius: 2.9% 0 0 2.9% / 2% 0 0 2%; }
+.nb-page.nb-r { border-radius: 0 2.9% 2.9% 0 / 0 2% 2% 0; }
+.nb-page { visibility: hidden; user-select: none; -webkit-user-drag: none; }
+.nb-page.is-up { visibility: visible; }
+/* the page in the air (WebGL); taller than the book, because a lifted page comes closer */
+.nb-leaf { position: absolute; left: -2%; top: -12%; width: 104%; height: 124%; pointer-events: none; }
+.nb-turn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.nb-turn[aria-disabled="true"] { cursor: default; }
+.notebook .caption { margin-top: 24px; }
+.notebook .caption [data-n] { color: var(--muted); }
