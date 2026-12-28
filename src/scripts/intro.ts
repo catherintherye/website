@@ -1,14 +1,16 @@
 // Home intro, in three acts, from Elina's film "Sequence_01_Sharp" (10 fps, 2816 × 1756; 22 Dec 2026,
 // the sharper version of "Untitled_Artwork"; the files from before are in artwork/intro-before-2026-12-22):
 //  1. Loading: the film plays (frames 0–66): a dot grows into a hand-drawn square, and "Everything starts from a
-//     dot. —Kandinsky" writes itself underneath. It rests on that frame (longer only if the fonts and
+//     dot." writes itself underneath in Elina's handwriting, letter by letter like a typewriter (28 Dec 2026; the
+//     lettering drawn in the film was taken out of it: artwork/handwriting-2026-12-28). It rests on that frame (longer only if the fonts and
 //     scroll frames are still loading). "Scroll down" is there from the first moment (Elina, 22 Dec 2026) and becomes
 //     "Skip intro" once the visitor scrolls; scrolling while the film plays ends it and goes straight to act 2.
-//  2. Scroll steps through the 13 different drawings of frames 66–85, one at a time: the quote erases, the square turns and grows
+//  2. Scroll steps through the 13 different drawings of frames 66–85, one at a time: the phrase erases, the square turns and grows
 //     until the screen is black. Scrolling back up is not a rewind: it returns to the top and the film starts
 //     again from the dot.
-//  3. On the black Elina's loading square plays from the dot, white, and then the notebook opens (timed, not scrubbed;
-//     Elina, 27 Dec 2026, in place of the falling books).
+//  3. On the black Elina's loading square plays from the dot, white, "Hi, I'm Elina / I design things worth remembering."
+//     types itself under it as the phrase did, and then the notebook opens (timed, not scrubbed; Elina, 27 and 28 Dec
+//     2026). The page waits there; "Skip intro" or another scroll down goes straight to the notebook.
 // Returning visitors (sessionStorage) and links to a section start below the intro, at the notebook (or the
 // section): the film is still there above them, and scrolling up plays it from the dot (Elina, 22 Dec 2026).
 // Reduced motion gets the notebook as it is, without the film.
@@ -34,6 +36,9 @@ const film = document.querySelector<HTMLElement>("[data-film]")!;
 const video = document.querySelector<HTMLVideoElement>("[data-film-video]")!;
 const canvas = document.querySelector<HTMLCanvasElement>("[data-film-canvas]")!;
 const ctx = canvas.getContext("2d")!;
+const scripts = [...document.querySelectorAll<SVGSVGElement>("[data-script]")]; // the phrase in the film, the greeting on the black
+const letters = [...film.querySelectorAll(".film-text path")];
+const greetLetters = [...stage.querySelectorAll(".nb-load path")];
 const skipBtn = document.querySelector<HTMLButtonElement>("[data-skip]")!;
 const firstSpread = [...document.querySelectorAll<HTMLImageElement>('.notebook img[loading="eager"]')];
 
@@ -58,6 +63,7 @@ const size = () => {
   canvas.width = Math.round(film.clientWidth * dpr);
   canvas.height = Math.round(film.clientHeight * dpr);
   shown = -1;
+  scripts.forEach((s) => s.setAttribute("preserveAspectRatio", innerWidth >= 768 ? "xMidYMid meet" : "xMidYMid slice")); // as the film's object-fit
 };
 const draw = (i: number) => {
   // a frame that hasn't arrived yet: keep the nearest earlier one that has
@@ -83,11 +89,24 @@ const draw = (i: number) => {
 };
 frames.forEach((im, i) => im.addEventListener("load", () => { if (i <= want) { shown = -1; draw(want); } }));
 
+// ---------- the phrase in Elina's handwriting ----------
+const WRITE_AT = 2.4, PER_LETTER = 0.13; // seconds into the film: once the square stands still
+const ERASED = (3 / FRAMES) * LAST;      // scroll progress at which the square starts to turn: the phrase is gone by then
+let written = -1;
+const write = (n: number) => {
+  n = Math.round(clamp(n, 0, letters.length));
+  if (n === written) return;
+  written = n;
+  letters.forEach((l, i) => l.classList.toggle("on", i < n));
+};
+const erase = (p: number) => write(Math.ceil(letters.length * (1 - p / ERASED)));
+
 // ---------- act 2: the scrubbed frames ----------
-let opened = false, want = 0, introDone = false;
+let opened = false, want = 0, at = 0, introDone = false;
 const render = (p: number) => {
+  at = p;
   want = Math.min(FRAMES - 1, Math.floor(clamp(p / LAST) * FRAMES));
-  if (introDone) draw(want);
+  if (introDone) { draw(want); if (!replay) erase(p); }
   stage.classList.toggle("is-black", p >= 0.94);
   intro.classList.toggle("at-top", p < 0.03);
   if (p >= 0.995 && !opened) open();
@@ -107,24 +126,43 @@ function replayFilm() {
     shown = -1;
     draw(want);
     replay = null;
+    erase(at);
   }, true);
 }
 
 // ---------- act 3: the loading square, then the notebook ----------
-const SQUARE = 2000; // the dot becomes the square, which turns once (12 of the mark's drawings at 6 a second)
+const GREET_AT = 1700, GREET_PER = 90, GREET_REST = 1200; // ms: the square is in place; per letter; time to read it
 let round = 0;
-const show = () => { stage.classList.remove("is-covered"); stage.classList.add("is-ready"); markSeen(); };
+let endGreeting: (() => void) | null = null; // set while the greeting plays
+let hold = () => {}, release = () => {};     // the page stands still meanwhile (set below, with the smooth scroll)
+const show = () => { stage.classList.remove("is-covered"); stage.classList.add("is-ready"); skipBtn.classList.add("is-gone"); markSeen(); };
+const greet = () => new Promise<void>((done) => {
+  const t0 = performance.now(), total = GREET_AT + GREET_PER * greetLetters.length + GREET_REST;
+  let over = false;
+  const end = () => { if (over) return; over = true; endGreeting = null; done(); };
+  endGreeting = end;
+  const tick = () => {
+    if (over) return;
+    const t = performance.now() - t0, n = Math.floor((t - GREET_AT) / GREET_PER) + 1;
+    greetLetters.forEach((l, i) => l.classList.toggle("on", i < n));
+    if (t >= total) end(); else requestAnimationFrame(tick);
+  };
+  tick();
+});
 const open = () => {
   opened = true;
   const mine = ++round;
   stage.classList.add("is-open");
-  skipBtn.classList.add("is-gone");
+  hold();
   const pictures = Promise.all(firstSpread.map((im) => im.decode().catch(() => {})));
-  Promise.all([Promise.race([pictures, new Promise((r) => setTimeout(r, 6000))]), new Promise((r) => setTimeout(r, SQUARE))])
-    .then(() => { if (opened && mine === round) show(); });
+  Promise.all([Promise.race([pictures, new Promise((r) => setTimeout(r, 6000))]), greet()])
+    .then(() => { if (opened && mine === round) { show(); setTimeout(() => { if (mine === round) release(); }, 600); } });
 };
 const close = () => {
   opened = false;
+  round++;
+  endGreeting?.();
+  release();
   stage.classList.remove("is-open", "is-ready", "is-covered");
   skipBtn.classList.remove("is-gone");
 };
@@ -196,6 +234,32 @@ if (reduced) {
     peak = 1;
   });
 
+  // While the greeting plays the page stands on the black. Scrolling back up lets go of it (the film plays again); a new
+  // scroll down (not the last one still running out) goes on to the notebook.
+  let held = false, heldAt = 0, lastWheel = 0;
+  hold = () => {
+    held = true; heldAt = performance.now();
+    requestAnimationFrame(() => { if (held) { lenis.scrollTo(st.end, { immediate: true, force: true }); lenis.stop(); } });
+  };
+  release = () => { if (held) { held = false; lenis.start(); } };
+  const onward = (down: boolean) => { if (!held || !endGreeting) return; if (down) endGreeting(); else release(); };
+  addEventListener("wheel", (e) => {
+    const now = performance.now(), fresh = now - lastWheel > 200 && now - heldAt > 500;
+    lastWheel = now;
+    if (e.deltaY < 0 || fresh) onward(e.deltaY > 0);
+  }, { passive: true });
+  let holdY = 0, moved = true;
+  addEventListener("touchstart", (e) => { holdY = e.touches[0].clientY; moved = !held; }, { passive: true });
+  addEventListener("touchmove", (e) => {
+    const d = holdY - e.touches[0].clientY;
+    if (!moved && Math.abs(d) > 12) { moved = true; onward(d > 0); }
+  }, { passive: true });
+  addEventListener("keydown", (e) => {
+    if (!held || !endGreeting || (e.target instanceof Element && e.target.closest("button, a"))) return;
+    if (["ArrowDown", "PageDown", "End", " "].includes(e.key)) { e.preventDefault(); onward(true); }
+    else if (["ArrowUp", "PageUp", "Home"].includes(e.key)) onward(false);
+  });
+
   if (below) {
     introDone = true;
     film.classList.add("is-scrub");
@@ -246,8 +310,9 @@ if (reduced) {
     lenis.resize(); // the pinned stage makes the page longer: measure again, or the scroll stops at the old end
     lenis.scrollTo(st.end, { duration: 3.2, easing: (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) });
   });
-  finishIntro = () => { loader.finish(); lenis.start(); };
+  finishIntro = () => { loader.finish(); endGreeting?.(); held = false; lenis.start(); };
   skipBtn.addEventListener("click", () => {
+    if (endGreeting) { endGreeting(); return; }
     markSeen();
     loader.finish();
     lenis.start();
@@ -284,6 +349,9 @@ function runLoader(done: () => void, again = false) {
   video.addEventListener("ended", over, { once: true });
   video.addEventListener("error", over, { once: true });
   video.currentTime = 0;
+  write(0);
+  const type = () => { if (finished) return; write(Math.floor((video.currentTime - WRITE_AT) / PER_LETTER) + 1); requestAnimationFrame(type); };
+  requestAnimationFrame(type);
   const playing = video.play();
   if (playing) playing.catch(over); // autoplay refused: go straight to the resting frame
 

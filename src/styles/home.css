@@ -11,24 +11,47 @@
    (.is-ready). Set by scripts/intro.ts. */
 .stage .notebook { visibility: hidden; }
 .stage.is-black .notebook { visibility: visible; }
-.nb-load { position: absolute; inset: 0 0 auto; height: 100svh; display: none; place-items: center; --mark: 200px; }
-.is-open:not(.is-ready, .is-covered) .nb-load { display: grid; }
+.nb-load {
+  position: absolute; inset: 0 0 auto; height: 100svh; display: none;
+  --f: max(100vw / 2816, 100svh / 1756); /* one pixel of the film, as the film is laid over the stage */
+}
+/* Her loading square (artwork/loading-2026-12-22/square.cjs), as large as the film's and in the same place: the dot
+   becomes the square, turns once and rests while the greeting types itself underneath. */
+.nb-square {
+  position: absolute; left: 50%; top: 50%; width: calc(320 * var(--f)); aspect-ratio: 1; translate: -50% calc(-50% - 10 * var(--f));
+  background: currentColor;
+  -webkit-mask: url("/assets/loading/square.png") no-repeat calc(var(--mx) * 100% / 9) calc(var(--my) * 100%) / 1000% 200%;
+  mask: url("/assets/loading/square.png") no-repeat calc(var(--mx) * 100% / 9) calc(var(--my) * 100%) / 1000% 200%;
+  animation: sq-row 1ms 1.6667s forwards, sq-in 1.6667s steps(10), sq-turn 0.3333s 1.6667s steps(2), sq-rest 1.3333s 2s steps(8) infinite;
+}
+@keyframes sq-row { to { --my: 1; } }
+@keyframes sq-in { to { --mx: 10; } }
+@keyframes sq-turn { to { --mx: 2; } }
+@keyframes sq-rest { from { --mx: 2; } to { --mx: 10; } }
+.is-open:not(.is-ready, .is-covered) .nb-load { display: block; }
 .stage:not(.is-ready) .notebook > :not(.nb-load) { opacity: 0; pointer-events: none; }
 .is-ready .nb-book { animation: nb-uncover 1.1s var(--ease-ui) both; }
 .is-ready .notebook .caption, .is-ready .nb-texts { animation: nb-fade 0.6s linear 0.5s both; }
 @keyframes nb-uncover { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(-12% -2%); } } /* room for a page in the air */
 @keyframes nb-fade { from { opacity: 0; } }
 
-/* The intro film: the video plays the loader, the canvas holds the scrubbed frames. Both cover the stage the
+/* The intro film: the video plays the loader, the canvas holds the scrubbed frames, and Elina's handwriting lies over
+   both (scripts/intro.ts shows its letters one by one). All cover the stage the
    way the film was framed (1408 × 878), and multiply onto the paper so the film's white is the page's paper. */
 .film { position: absolute; inset: 0 0 auto; height: 100svh; mix-blend-mode: multiply; pointer-events: none; }
-.film-play, .film-scrub { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-play, .film-scrub, .film-text { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Figma (1400 wide): the film is 1260 wide, centred under the nav. scripts/intro.ts draws the scroll frames in the
    same place and lets them grow to the full screen before the square reaches the film's edge. */
 @media (min-width: 768px) {
-  .film-play { inset: var(--nav-h) 5% 0; width: 90%; height: calc(100% - var(--nav-h)); object-fit: contain; }
+  .film-play, .film-text { inset: var(--nav-h) 5% 0; width: 90%; height: calc(100% - var(--nav-h)); object-fit: contain; }
+  .nb-load { --f: min(90vw / 2816, (100svh - var(--nav-h)) / 1756); }
+  .nb-square { top: calc(50% + var(--nav-h) / 2); }
 }
 .film-scrub { visibility: hidden; }
+.film-text { fill: currentColor; }
+.film-text path:not(.on) { visibility: hidden; }
+.film-text g { transform: var(--phone); }
+@media (min-width: 768px) { .film-text g { transform: var(--wide); } }
 .film.is-scrub .film-scrub { visibility: visible; }
 .film.is-scrub .film-play { visibility: hidden; }
 .stage.is-black .film { display: none; }

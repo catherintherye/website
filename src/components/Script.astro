@@ -1,0 +1,9 @@
+---
+// Lines in Elina's handwriting over the intro stage (data/script-lines.ts): one path per letter; scripts/intro.ts shows
+// them one by one. Laid over the stage exactly as the film is (.film-text in home.css).
+import type { Line } from "../data/script-lines";
+interface Props { lines: Line[] }
+---
+<svg class="film-text" data-script viewBox="0 0 2816 1756" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  {Astro.props.lines.map((l) => <g style={`--wide:${l.wide};--phone:${l.phone}`}>{l.d.map((d) => <path d={d} />)}</g>)}
+</svg>

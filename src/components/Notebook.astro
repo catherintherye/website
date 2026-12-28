@@ -1,8 +1,9 @@
 ---
 // Elina's notebook, open on the table: one screen tall. On the landing page
-// her loading square plays first, white on black, and the notebook opens after it (scripts/intro.ts). A click on a page turns it (scripts/notebook.ts).
+// her loading square plays first, white on black, "Hi, I'm Elina" types itself under it, and the notebook opens after that (scripts/intro.ts). A click on a page turns it (scripts/notebook.ts).
 // The two halves are real buttons; the pages under them are pictures, and only the open spread is visible.
-import LoadingMark from "./LoadingMark.astro";
+import Script from "./Script.astro";
+import { hello } from "../data/script-lines";
 import { spreads, PAGE, BOOK } from "../data/notebook";
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
 const src = (n: string) => ({
@@ -12,7 +13,7 @@ const src = (n: string) => ({
 const vars = `--ratio:${BOOK.w / BOOK.h};--px:${pct(BOOK.x, BOOK.w)};--py:${pct(BOOK.y, BOOK.h)};--pw:${pct(PAGE.w, BOOK.w)};--ph:${pct(PAGE.h, BOOK.h)}`;
 ---
 <section class="notebook" data-notebook aria-label="Notebook" style={vars}>
-  <div class="nb-load" aria-hidden="true"><LoadingMark /></div>
+  <div class="nb-load" aria-hidden="true"><span class="nb-square"></span><Script lines={hello} /></div>
   <div class="nb-book">
     <img class="nb-base" {...src("book")} sizes="(max-width: 767px) 100vw, 114svh" width={BOOK.w} height={BOOK.h} alt="" loading="eager" decoding="async" draggable="false" />
     {spreads.map((s, i) => (["l", "r"] as const).map((side) => (

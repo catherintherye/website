@@ -56,16 +56,27 @@
 .ln-text { white-space: pre-wrap; }
 .ln:last-child .ln-text { padding-right: 0.6em; }            /* room for the cursor that ends the statement */
 
-/* Hover a word: it turns into PP Playground Light. Elina's pairing was 150px script on 128px NeueBit; LegoBit's
-   letters are 1.456 times as tall as NeueBit's at the same size, so the same pairing here is 1.706em. The script is
-   often narrower than the pixel word: scripts/about-page.ts holds the word's width (--w) while it is swapped, so the
-   pointer never slips off. line-height 0 keeps the 80px rows. */
-.wd.is-script {
-  display: inline-block; min-width: var(--w);
-  font-family: var(--font-script); font-weight: 300; font-size: 1.706em; line-height: 0; letter-spacing: 0.005em;
-  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+/* Hover a word: LegoBit gives way to Elina's own handwriting (her note of 28 Dec 2026), written letter by letter like a
+   typewriter. Her capitals are as tall as LegoBit's (--cap); the pixel word keeps its place, unseen, so nothing moves and
+   the pointer never slips off. The writing starts where the word starts, on the same line. */
+.wd, .dl .w { position: relative; --cap: 0.75; --foot: 0.226em; } /* LegoBit: capitals 0.728em, small letters 0.504em; its line above the foot of the box */
+.hand { display: none; }
+@media (hover: hover) {
+  .hand {
+    --u: calc(var(--cap) * 1em / 200);
+    position: absolute; left: 0.03em; bottom: var(--foot); pointer-events: none; overflow: visible; max-width: none;
+    width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); translate: 0 calc((var(--h) - var(--t)) * var(--u));
+    fill: var(--ab-fg); stroke: none;
+  }
+  .hand[data-word="I"] { left: 50%; translate: -50% calc((var(--h) - var(--t)) * var(--u)); } /* her I, with its bars, is wider than LegoBit's */
+  /* while the statement types itself, every word that is already finished answers too */
+  .statement:not([data-run="typing"]) .wd:hover .hand, .statement .wd:hover:not(:has(.ch:not(.on))) .hand, .dl .w:hover .hand { display: block; }
+  .statement:not([data-run="typing"]) .wd:hover :is(.ch, .wd-text), .statement .wd:hover:not(:has(.ch:not(.on))) :is(.ch, .wd-text), .dl .w:hover .w-text { opacity: 0; }
 }
-.wd.is-script .caret { font-size: calc(1em / 1.706); }
+@media (prefers-reduced-motion: no-preference) {
+  .hand path { animation: ab-write 1ms calc(var(--i) * 32ms) backwards; }
+  @keyframes ab-write { from { visibility: hidden; } }
+}
 @media (hover: hover) and (min-width: 720px) { .ln-text { white-space: pre; } }
 
 /* Greeting: the ghost reserves the final size, so "Szia" typing and deleting never moves the page. */
@@ -97,7 +108,7 @@
 .dl li { display: inline; white-space: nowrap; }
 .dl .is-outline { color: var(--ab-bg); -webkit-text-stroke: 1px var(--ab-fg); }
 .js .dl .w { opacity: 0; }
-.js .dl.is-in .w { opacity: 1; transition: opacity 120ms steps(2) calc(var(--w) * 40ms); }
+.js .dl.is-in .w { opacity: 1; transition: opacity 120ms steps(2) calc(var(--n) * 40ms); }
 
 /* 02 Exhibitions | 03 Appearances: two columns, a thin vertical line between them */
 .records { display: grid; grid-template-columns: 1fr 1fr; }

@@ -14,34 +14,23 @@ const hello = statement?.querySelector<HTMLElement>(".ln-hello");
 const greet = statement?.querySelector<HTMLElement>("[data-greet]");
 const lines = statement ? [...statement.querySelectorAll<HTMLElement>(".ln:not(.ln-hello)")] : [];
 
-// The greeting is typed as plain text; once it reads "Hi, I'm Elina" its words get the same hover spans as the
-// other lines (.wd: PP Playground on hover). The script face is fetched now so the first hover doesn't flash.
+// The greeting is typed as plain text; once it reads "Hi, I'm Elina" its words get the same spans as the other lines
+// (.wd: Elina's handwriting on hover, CSS only), with her three words from the <template>.
+const greetHand = statement?.querySelector<HTMLTemplateElement>("[data-greet-hand]")?.content.children;
 const wrapGreeting = () => {
   if (!greet) return;
   const words = (greet.textContent ?? "").split(" ");
   greet.replaceChildren(...words.flatMap((w, i) => {
     const span = document.createElement("span");
     span.className = "wd";
-    span.textContent = w;
+    const text = document.createElement("span");
+    text.className = "wd-text";
+    text.textContent = w;
+    span.append(text);
+    if (greetHand?.[i]) span.append(greetHand[i].cloneNode(true));
     return i < words.length - 1 ? [span, " "] : [span];
   }));
 };
-document.fonts?.load('300 100px "PP Playground"').catch(() => {});
-
-// Hover a word: it changes to PP Playground. Its LegoBit width is kept while it does (styles/about-page.css).
-if (statement && matchMedia("(hover: hover) and (min-width: 720px)").matches) {
-  let word: HTMLElement | null = null;
-  const swap = (next: HTMLElement | null) => {
-    if (next === word) return;
-    word?.classList.remove("is-script");
-    word = next;
-    if (!word) return;
-    word.style.setProperty("--w", `${word.getBoundingClientRect().width}px`);
-    word.classList.add("is-script");
-  };
-  statement.addEventListener("pointerover", (e) => swap((e.target as Element).closest<HTMLElement>(".wd")));
-  statement.addEventListener("pointerleave", () => swap(null));
-}
 
 if (statement && hello && greet && !reduce) {
   let rush = false; // set by the reader's first scroll, key or tap: finish everything now
@@ -52,7 +41,7 @@ if (statement && hello && greet && !reduce) {
   const final = greet.textContent ?? "";
   greet.textContent = "";
   greet.dataset.typing = "";
-  statement.dataset.run = "";
+  statement.dataset.run = "typing"; // a word answers the pointer once all its letters stand (about-page.css)
   hello.classList.add("is-current");
 
   // the travelling cursor: zero width, so moving it never shifts a letter
@@ -90,6 +79,7 @@ if (statement && hello && greet && !reduce) {
       caret.classList.remove("is-typing");
       await wait(160);
     }
+    statement.dataset.run = "done";
   })();
 } else {
   wrapGreeting();

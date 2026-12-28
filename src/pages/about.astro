@@ -8,6 +8,7 @@
 import Site from "../layouts/Site.astro";
 import PixelCaret from "../components/PixelCaret.astro";
 import LoadingMark from "../components/LoadingMark.astro";
+import Hand from "../components/Hand.astro";
 import "../styles/about-page.css";
 
 const EMAIL = "elinafaurgraphic@gmail.com"; // the same address as the site's info bar (Elina, 11 Dec 2026)
@@ -24,6 +25,8 @@ const disciplines: [string, boolean][] = [
   ["Type Design", false], ["Book Covers", false], ["Analog Photography", true],
 ];
 let w = 0; // running word index for the 40ms reveal stagger
+// Elina wrote "Design" once for each line of her list, and each keeps its own.
+const listHand = ["Product", "Design,", "Brand", "Design, 2", "UI/UX,", "Identity,", "Typography,", "Type", "Design, 3", "Book", "Covers,", "Analog", "Photography"];
 
 type D = { iso: string; text: string };
 type Entry = { title: string; detail: string; meta?: string; dates?: (D | string)[]; href?: string };
@@ -91,14 +94,15 @@ const lists: [string, string, string, Entry[]][] = [
           <span class="ln-text" aria-hidden="true">
             <span class="ghost">Hi, I'm Elina<span class="caret">_</span></span>
             <span class="live"><span data-type data-greet>Hi, I'm Elina</span><PixelCaret /></span>
+            <template data-greet-hand>{["Hi,", "I'm", "Elina"].map((word) => <Hand word={word} />)}</template>
           </span>
         </span>
         {lines.map((text) => (
           <span class="ln">
             {/* one span per character: the line keeps its full size (and wraps the same) while it types itself out */}
-            {/* each word can swap to PP Playground on hover (styles/about-page.css) */}
+            {/* each word gives way to Elina's handwriting on hover (styles/about-page.css) */}
             <span class="ln-text" aria-hidden="true">{text.split(" ").map((word, i, all) => (
-              <><span class="wd">{[...word].map((c) => <span class="ch">{c}</span>)}</span>{i < all.length - 1 && <span class="ch"> </span>}</>
+              <><span class="wd">{[...word].map((c) => <span class="ch">{c}</span>)}<Hand word={word} /></span>{i < all.length - 1 && <span class="ch"> </span>}</>
             ))}</span>
           </span>
         ))}
@@ -122,7 +126,7 @@ const lists: [string, string, string, Entry[]][] = [
             return (
               <><li class={core ? "is-core" : "is-outline"}>
                 {words.map((word, j) => (
-                  <><span class="w" style={`--w:${w++}`}>{word}{j === words.length - 1 && !last ? "," : ""}</span>{j < words.length - 1 ? " " : ""}</>
+                  <><span class="w" style={`--n:${w}`}><span class="w-text">{word}{j === words.length - 1 && !last ? "," : ""}</span><Hand word={listHand[w++]} /></span>{j < words.length - 1 ? " " : ""}</>
                 ))}{last && <PixelCaret />}
               </li>{last ? "" : " "}</>
             );
