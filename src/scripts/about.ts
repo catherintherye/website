@@ -1,5 +1,5 @@
-// About statement, after Elina's notes on the Figma frame: hovering "experiment with type," / "interfaces" / "in between."
-// shows her white hand lettering / the Hana project / the "corbusier building_01" model as a picture that flows up under the
+// About statement, after Elina's notes on the Figma frame: hovering "Product Designer" / "experiment with type," / "interfaces" / "in between."
+// shows the Hana app in a hand / her white hand lettering / the mozi.m screens / the "corbusier building_01" model as a picture that flows up under the
 // pointer: the frame opens from the bottom while the picture rises and settles inside it, then it trails the pointer.
 // Leaving wipes it up and out.
 // Fine pointers only for the hover; a tap shows the picture for a moment on touch screens.
@@ -14,8 +14,8 @@ const frame = document.querySelector<HTMLElement>("[data-peek-frame]");
 const words = [...document.querySelectorAll<HTMLElement>("[data-peek]")];
 if (box && frame && words.length) {
   const imgs = new Map([...box.querySelectorAll<HTMLImageElement>("[data-peek-img]")].map((im) => [im.dataset.peekImg!, im]));
-  // The three pictures are small; fetch them as soon as the page is idle so the first hover is instant.
-  const warm = () => imgs.forEach((im) => { im.loading = "eager"; im.decode().catch(() => {}); });
+  // The pictures are small; fetch them, and Catcher Light, as soon as the page is idle so the first hover is instant.
+  const warm = () => { document.fonts.load("300 100px Catcher").catch(() => {}); imgs.forEach((im) => { im.loading = "eager"; im.decode().catch(() => {}); }); };
   ("requestIdleCallback" in window ? requestIdleCallback : setTimeout)(warm as () => void);
 
   const pos = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
@@ -77,7 +77,12 @@ if (box && frame && words.length) {
     // Centred on the pointer, kept inside the window.
     const m = 16;
     const x = Math.min(innerWidth - bw - m, Math.max(m, pos.x - bw / 2));
-    const y = Math.min(innerHeight - bh - m, Math.max(m, pos.y - bh / 2));
+    let y = Math.min(innerHeight - bh - m, Math.max(m, pos.y - bh / 2));
+    // All but the building lie in front of the words: under their line (or over it, low on the screen), so the word stays in view.
+    if (box.dataset.key !== "corbusier") {
+      const r = words.find((w) => w.dataset.peek === box.dataset.key)!.getBoundingClientRect();
+      y = r.bottom + 8 + bh < innerHeight - m ? r.bottom + 8 : Math.max(m, r.top - bh - 8);
+    }
     box.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
   });
 }

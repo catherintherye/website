@@ -15,7 +15,13 @@
 /* the second sentence starts 36px lower (at 100px type) */
 .statement .line-gap { margin-top: 0.36em; }
 
-/* The three hover words and their [01]–[03] notes: 11px mono hung from the top of the line, right after the word. */
+/* The word under the pointer in Catcher Light (styles/hand.css). */
+@media (hover: hover) {
+  .statement .wd:hover .hand { display: block; }
+  .statement .wd:hover .wd-text { opacity: 0; }
+}
+
+/* The hover words and their [01]–[03] notes: 11px mono hung from the top of the line, right after the word. */
 .peek-word { position: relative; }
 .note {
   display: inline-block; vertical-align: top; margin: 0.38em 0 0 0.02em;
@@ -29,17 +35,18 @@
 .peek { position: fixed; left: 0; top: 0; z-index: 2; pointer-events: none; visibility: hidden; width: min(30vw, 440px); }
 .peek.is-on { visibility: visible; }
 .peek[data-key="corbusier"] { width: min(26vw, 380px); }
-/* white lettering on black: behind the white statement the two would tangle, so this one comes up in front of it */
-.peek[data-key="lettering"] { z-index: 4; width: min(38vw, 560px); }
+/* behind the statement these would tangle with its white words, so they come up in front of it, below the line (scripts/about.ts) */
+.peek:not([data-key="corbusier"]) { z-index: 4; }
+.peek:is([data-key="lettering"], [data-key="interfaces"]) { width: min(38vw, 560px); }
 .peek-frame { position: relative; overflow: hidden; clip-path: inset(100% 0 0 0); }
 .peek-img { display: none; width: 100%; height: auto; will-change: transform; }
 .peek-img.is-on { display: block; }
 @media (max-width: 767px) {
   .peek, .peek[data-key="corbusier"] { width: 62vw; }
-  .peek[data-key="lettering"] { width: 80vw; }
+  .peek:is([data-key="lettering"], [data-key="interfaces"]) { width: 80vw; }
   /* phones: the lines wrap, so the pixels stay large */
   .about { --px: 10vw; }
   .statement .line { white-space: normal; }
   .peek-word { white-space: nowrap; }
-  .peek-word[data-peek="lettering"] { white-space: normal; } /* three words: too long for one line */
+  .peek-word:is([data-peek="lettering"], [data-peek="product"]) { white-space: normal; } /* too long for one line */
 }

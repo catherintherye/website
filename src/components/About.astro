@@ -1,21 +1,32 @@
 ---
 // About (Figma "Website Draft" › Landing Page › "intro hover", 22 Dec 2026): the statement set in LegoBit, and Elina's
 // intro. Behaviour in scripts/about.ts, following her notes: hovering "experiment with type," shows her white hand lettering (24 Dec 2026; before: "identities," and Konoha),
-// "interfaces" the Hana project and "in between." the "corbusier building_01" model, as a picture that flows up.
+// "interfaces" the mozi.m screens, "Product Designer" the Hana app in a hand (both 28 Dec 2026) and "in between." the "corbusier building_01"
+// model, as a picture that flows up. Every word also turns into Catcher Light under the pointer, as on the About page.
 // Copy is Elina's, from the frame.
+import Hand from "./Hand.astro";
 const peeks = [
+  { key: "product", src: "/assets/work/hana-hand.jpg", w: 1200, h: 800 },
   { key: "lettering", src: "/assets/work/lettering.jpg", w: 1400, h: 750 },
-  { key: "hana", src: "/assets/work/hana.jpg", w: 1600, h: 1059 },
+  { key: "interfaces", src: "/assets/work/mozim-screens.jpg", w: 1348, h: 828 },
   { key: "corbusier", src: "/assets/work/corbusier.png", w: 900, h: 788 },
+];
+type Bit = { text: string; peek?: string; note?: string };
+const lines: { gap?: boolean; bits: Bit[] }[] = [
+  { bits: [{ text: "Product Designer", peek: "product" }] },
+  { bits: [{ text: "& analog enthusiast" }] },
+  { gap: true, bits: [{ text: "I" }, { text: "experiment with type,", peek: "lettering", note: "[01]" }] },
+  { bits: [{ text: "design" }, { text: "interfaces", peek: "interfaces", note: "[02]" }] },
+  { bits: [{ text: "and things" }, { text: "in between.", peek: "corbusier", note: "[03]" }] },
 ];
 ---
 <section class="about" id="about" aria-labelledby="about-title">
   <h2 class="statement" id="about-title">
-    <span class="line" data-line>Product Designer</span>
-    <span class="line" data-line>&amp; analog enthusiast</span>
-    <span class="line line-gap" data-line>I <span class="peek-word" data-peek="lettering">experiment with type,</span><span class="note" aria-hidden="true">[01]</span></span>
-    <span class="line" data-line>design <span class="peek-word" data-peek="hana">interfaces</span><span class="note" aria-hidden="true">[02]</span></span>
-    <span class="line" data-line>and things <span class="peek-word" data-peek="corbusier">in between.</span><span class="note" aria-hidden="true">[03]</span></span>
+    {lines.map((l) => (
+      <><span class:list={["line", { "line-gap": l.gap }]} data-line>{l.bits.map((b, i) => (
+        <>{i > 0 && " "}<span class:list={{ "peek-word": b.peek }} data-peek={b.peek}>{b.text.split(" ").map((w, j) => <>{j > 0 && " "}<span class="wd"><span class="wd-text">{w}</span><Hand word={w} /></span></>)}</span>{b.note && <span class="note" aria-hidden="true">{b.note}</span>}</>
+      ))}</span>{" "}</>
+    ))}
   </h2>
 
   <div class="about-intro" data-line>
@@ -24,7 +35,7 @@ const peeks = [
     <p>When I'm not working, I'm usually reading. Right now it's The Lord of the Rings (again) and every volume of Jujutsu Kaisen.</p>
   </div>
 
-  <!-- The picture that flows up under the pointer while one of the three words is hovered (decorative: the words
+  <!-- The picture that flows up under the pointer while one of the four phrases is hovered (decorative: the words
        carry the meaning). -->
   <div class="peek" data-peek-box aria-hidden="true">
     <div class="peek-frame" data-peek-frame>
