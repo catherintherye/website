@@ -15,7 +15,7 @@ const greet = statement?.querySelector<HTMLElement>("[data-greet]");
 const lines = statement ? [...statement.querySelectorAll<HTMLElement>(".ln:not(.ln-hello)")] : [];
 
 // The greeting is typed as plain text; once it reads "Hi, I'm Elina" its words get the same spans as the other lines
-// (.wd: Elina's handwriting on hover, CSS only), with her three words from the <template>.
+// (.wd: the same word in Catcher on hover, CSS only), with the three words from the <template>.
 const greetHand = statement?.querySelector<HTMLTemplateElement>("[data-greet-hand]")?.content.children;
 const wrapGreeting = () => {
   if (!greet) return;

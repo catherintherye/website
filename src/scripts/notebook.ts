@@ -1,4 +1,5 @@
-// The notebook on the landing page. A click on the right page turns it forward, on the left page back.
+// The notebook on the landing page. A click on the right page turns it forward, on the left page back;
+// a click on the picture glued into the left page opens that title's projects.
 //
 // Everything follows from one number, `p`: 0 is the first spread, 1 the second; 0.4 is the first leaf 40% of the way over.
 // It runs on a critically damped spring, so a second click while a page is in the air just carries on, and
@@ -24,6 +25,7 @@ function init(root: HTMLElement) {
   const canvas = root.querySelector<HTMLCanvasElement>("[data-leaf]")!;
   const caption = root.querySelector<HTMLElement>("[data-nb-caption]")!, captionBox = caption.closest<HTMLElement>(".caption")!;
   const texts = [...root.querySelectorAll<HTMLElement>("[data-nb-text]")]; // on phones: the page typed out
+  const links = [...root.querySelectorAll<HTMLElement>("[data-nb-link]")]; // the glued-in pictures
   const titles: string[] = JSON.parse(caption.dataset.titles!);
   const last = titles.length - 1;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -40,7 +42,14 @@ function init(root: HTMLElement) {
   const load = (i: number) => Promise.all(spread(i).map((im) => { im.loading = "eager"; return im.decode().catch(() => {}); }));
 
   // ---- what lies flat ----
-  let shown = "";
+  let shown = "", linked = 0;
+  // Only the open spread's picture is a link, and only while its page lies (almost) flat.
+  const link = () => {
+    const i = wanted === goal && Math.abs(p - goal) < LIFT + 0.02 ? goal : -1;
+    if (i === linked) return;
+    linked = i;
+    links.forEach((a) => a.classList.toggle("is-up", Number(a.dataset.nbLink) === i));
+  };
   const lay = (l: number, r: number) => {
     if (shown === `${l},${r}`) return;
     shown = `${l},${r}`;
@@ -68,6 +77,7 @@ function init(root: HTMLElement) {
     if (Math.abs(target - p) < 0.0008 && Math.abs(v) < 0.004) { p = target; v = 0; awake = false; }
     p = Math.min(last, Math.max(0, p));
     draw();
+    link();
   });
 
   // ---- turning ----
@@ -89,11 +99,12 @@ function init(root: HTMLElement) {
     wanted = to;
     lift = 0;
     say();
+    link();
     if (!loaded(to)) await load(to);
     if (wanted !== to) return; // clicked on meanwhile: that click carries on
     goal = to;
     backTo = dir < 0 ? 1 : 0;
-    if (!leaf || reduced.matches) { p = goal; v = 0; leaf?.clear(); lay(goal, goal); return; }
+    if (!leaf || reduced.matches) { p = goal; v = 0; leaf?.clear(); lay(goal, goal); link(); return; }
     awake = true;
   };
   buttons.forEach((b) => {
@@ -113,7 +124,7 @@ function init(root: HTMLElement) {
 
   // ---- size ----
   new ResizeObserver(() => { leaf?.resize(); draw(); }).observe(canvas);
-  canvas.addEventListener("webglcontextlost", () => { leaf = null; p = goal; v = 0; awake = false; lay(goal, goal); });
+  canvas.addEventListener("webglcontextlost", () => { leaf = null; p = goal; v = 0; awake = false; lay(goal, goal); link(); });
 
   // The pictures for the first turns, once the notebook is near.
   new IntersectionObserver((es, io) => {

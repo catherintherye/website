@@ -56,25 +56,25 @@
 .ln-text { white-space: pre-wrap; }
 .ln:last-child .ln-text { padding-right: 0.6em; }            /* room for the cursor that ends the statement */
 
-/* Hover a word: LegoBit gives way to Elina's own handwriting (her note of 28 Dec 2026), written letter by letter like a
-   typewriter. Her capitals are as tall as LegoBit's (--cap); the pixel word keeps its place, unseen, so nothing moves and
-   the pointer never slips off. The writing starts where the word starts, on the same line. */
-.wd, .dl .w { position: relative; --cap: 0.75; --foot: 0.226em; } /* LegoBit: capitals 0.728em, small letters 0.504em; its line above the foot of the box */
+/* Hover a word: LegoBit gives way to Catcher Light (Elina, 28 Dec 2026), written letter by letter like a typewriter. Its
+   capitals are as tall as LegoBit's; the pixel word keeps its place, unseen, so nothing moves and the pointer never slips
+   off. The writing starts where the word starts, on the same line. */
+.wd, .dl .w { position: relative; }
 .hand { display: none; }
 @media (hover: hover) {
   .hand {
-    --u: calc(var(--cap) * 1em / 200);
-    position: absolute; left: 0.03em; bottom: var(--foot); pointer-events: none; overflow: visible; max-width: none;
-    width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); translate: 0 calc((var(--h) - var(--t)) * var(--u));
-    fill: var(--ab-fg); stroke: none;
+    --k: 1.04; /* LegoBit: capitals 0.728em, its line 0.226em above the foot of the box; Catcher: 0.7em and, at this line height, 0.17em */
+    position: absolute; left: 0; bottom: calc((0.226 / var(--k) - 0.17) * 1em); pointer-events: none;
+    font: 300 calc(var(--k) * 1em)/1 var(--font-hand); white-space: nowrap; letter-spacing: 0;
+    color: var(--ab-fg); -webkit-text-stroke: 0; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   }
-  .hand[data-word="I"] { left: 50%; translate: -50% calc((var(--h) - var(--t)) * var(--u)); } /* her I, with its bars, is wider than LegoBit's */
+  .hand[data-word="film"] { left: -0.1em; } /* wider in Catcher: it keeps off the next word */
   /* while the statement types itself, every word that is already finished answers too */
   .statement:not([data-run="typing"]) .wd:hover .hand, .statement .wd:hover:not(:has(.ch:not(.on))) .hand, .dl .w:hover .hand { display: block; }
   .statement:not([data-run="typing"]) .wd:hover :is(.ch, .wd-text), .statement .wd:hover:not(:has(.ch:not(.on))) :is(.ch, .wd-text), .dl .w:hover .w-text { opacity: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hand path { animation: ab-write 1ms calc(var(--i) * 32ms) backwards; }
+  .hand span { animation: ab-write 1ms calc(var(--i) * 32ms) backwards; }
   @keyframes ab-write { from { visibility: hidden; } }
 }
 @media (hover: hover) and (min-width: 720px) { .ln-text { white-space: pre; } }
@@ -105,6 +105,7 @@
 
 /* 01 What I do: one giant run of words; the three core disciplines solid, the rest outlined. */
 .dl { list-style: none; font-size: clamp(22px, 7vw, 112px); font-size: round(down, clamp(22px, 7vw, 112px), 1px); line-height: 0.95; }
+@media (min-width: 720px) { .dl { margin-right: calc(-1 * var(--gutter)); } } /* "Type Design, Book Covers," fits on one line (Figma, 28 Dec 2026) */
 .dl li { display: inline; white-space: nowrap; }
 .dl .is-outline { color: var(--ab-bg); -webkit-text-stroke: 1px var(--ab-fg); }
 .js .dl .w { opacity: 0; }

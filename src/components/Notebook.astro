@@ -1,7 +1,8 @@
 ---
 // Elina's notebook, open on the table: one screen tall. On the landing page
 // her loading square plays first, white on black, "Hi, I'm Elina" types itself under it, and the notebook opens after that (scripts/intro.ts). A click on a page turns it (scripts/notebook.ts).
-// The two halves are real buttons; the pages under them are pictures, and only the open spread is visible.
+// The glued-in
+// picture on a left page is a link to that title's projects. The two halves are real buttons; the pages under them are pictures, and only the open spread is visible.
 import Script from "./Script.astro";
 import { hello } from "../data/script-lines";
 import { spreads, PAGE, BOOK } from "../data/notebook";
@@ -13,7 +14,7 @@ const src = (n: string) => ({
 const vars = `--ratio:${BOOK.w / BOOK.h};--px:${pct(BOOK.x, BOOK.w)};--py:${pct(BOOK.y, BOOK.h)};--pw:${pct(PAGE.w, BOOK.w)};--ph:${pct(PAGE.h, BOOK.h)}`;
 ---
 <section class="notebook" data-notebook aria-label="Notebook" style={vars}>
-  <div class="nb-load" aria-hidden="true"><span class="nb-square"></span><Script lines={hello} /></div>
+  <div class="nb-load" aria-hidden="true"><span class="mark nb-square"></span><Script lines={hello} /></div>
   <div class="nb-book">
     <img class="nb-base" {...src("book")} sizes="(max-width: 767px) 100vw, 114svh" width={BOOK.w} height={BOOK.h} alt="" loading="eager" decoding="async" draggable="false" />
     {spreads.map((s, i) => (["l", "r"] as const).map((side) => (
@@ -26,6 +27,10 @@ const vars = `--ratio:${BOOK.w / BOOK.h};--px:${pct(BOOK.x, BOOK.w)};--py:${pct(
     <canvas class="nb-leaf" data-leaf aria-hidden="true"></canvas>
     <button class="nb-turn nb-l" type="button" data-turn="-1" aria-label="Previous page" aria-disabled="true"></button>
     <button class="nb-turn nb-r" type="button" data-turn="1" aria-label="Next page"></button>
+    {spreads.map((s, i) => s.href && s.print && (
+      <a class:list={["nb-link", { "is-up": i === 0 }]} data-nb-link={i} href={s.href} aria-label={`${s.title}: see the projects`}
+        style={`--x:${s.print[0] / 100};--y:${s.print[1] / 100};--w:${s.print[2] / 100};--h:${s.print[3] / 100}`}></a>
+    ))}
   </div>
   <p class="caption label is-in" aria-live="polite"><span class="mask"><span data-nb-caption data-titles={JSON.stringify(spreads.map((s) => s.title))}><span data-n>1 / {spreads.length}</span>{spreads[0].title}</span></span></p>
   {/* Phones only: the page typed out, too small to read there. All six lie in one place, so the notebook never moves.

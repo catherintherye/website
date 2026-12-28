@@ -1,9 +1,11 @@
 /* Design tokens. Colours come from the Figma "Website Draft" variables (--ink, --paper, --graphite)
    and the black-and-white book covers. Fonts, from the frame's 22 Dec 2026 version: IBM Plex Mono (UI
    and body) and LegoBit, Elina's own pixel face, for every display line. On the About
-   page her handwriting takes its place under the pointer (components/Hand.astro). LegoBit has one weight, so nothing may fake a bold (font-synthesis). */
+   page and in the intro the hand-lettered Catcher joins it (components/Hand.astro, Script.astro). LegoBit has one weight, so nothing may fake a bold (font-synthesis). */
 
 @font-face { font-family: "LegoBit"; src: url("/fonts/LegoBit-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Catcher"; src: url("/fonts/Catcher-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; } /* the intro */
+@font-face { font-family: "Catcher"; src: url("/fonts/Catcher-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; } /* About, words under the pointer */
 
 :root {
   /* colour */
@@ -17,6 +19,7 @@
   /* type */
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --font-pixel: "LegoBit", var(--font-mono);
+  --font-hand: "Catcher", var(--font-mono);
   --label: 11px;                       /* nav + labels, uppercase, 0.02em (draft) */
   --body: 13px;
 

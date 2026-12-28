@@ -1,5 +1,5 @@
 ---
-// Home: the intro (Elina's film: dot → square, with "Everything starts from a dot." in her handwriting, then scroll turns the square until the screen is black), then, on that
+// Home: the intro (Elina's film, looping: dot → square → dot, with "Everything starts from a dot." in Catcher, then scroll turns the square until the screen is black), then, on that
 // black, her loading square with "Hi, I'm Elina" and then the notebook, and below it About. The stage is pinned while the intro scrubs; the notebook
 // lies inside the same stage, so it opens exactly where the black fill ends. (Until 27 Dec 2026 the bookshelf stood there;
 // it is kept in artwork/removed-shelf-2026-12-27.)
@@ -10,26 +10,26 @@ import LoadingMark from "./LoadingMark.astro";
 import Script from "./Script.astro";
 import { phrase } from "../data/script-lines";
 
-// Her handwriting under the square (28 Dec 2026), sized and placed as Elina set it in Figma ("Desktop / Landing" and
-// "Mobile / Landing"; data/script-lines.ts). scripts/intro.ts writes it letter by letter.
-const preload = [...Array.from({ length: 13 }, (_, i) => `/assets/intro/frames/${String(i).padStart(2, "0")}.jpg`), "/assets/loading/square.png"];
+// The phrase under the square, sized and placed as Elina set it in Figma (28 Dec 2026, "Desktop / Landing" and
+// "Mobile / Landing"; data/script-lines.ts, .film-text in home.css). scripts/intro.ts types it letter by letter.
+const preload = Array.from({ length: 15 }, (_, i) => `/assets/intro/frames/${String(i).padStart(2, "0")}.jpg`);
 ---
-<Site preload={preload}>
+<Site preload={preload} hand="Regular">
   <main class="home" id="main">
     <h1 class="sr-only">Elina Faur — product designer with a graphic design background</h1>
 
     <section class="intro" data-intro aria-label="Intro">
       <div class="stage" data-stage>
-        <!-- Elina's intro film ("Sequence_01_Sharp", 10 fps). The loader plays frames 0–66 as a video (dot → square)
-             while the phrase writes itself; scrolling then takes the phrase back and steps through frames 66–85 (the
-             square turns and grows until the screen is black), drawn on the canvas one frame at a time. -->
+        <!-- Elina's intro film ("Sequence_01_Sharp", 10 fps). The video loops (dot → square → dot)
+             while the phrase writes itself; scrolling then takes the phrase back and steps through 15 drawings (dot →
+             square, which turns and grows until the screen is black) on the canvas, one at a time. -->
         <div class="film" data-film aria-hidden="true">
           <video class="film-play" data-film-video src="/assets/intro/intro.mp4" poster="/assets/intro/poster.jpg"
-                 muted playsinline preload="auto" disablepictureinpicture></video>
+                 muted loop playsinline preload="auto" disablepictureinpicture></video>
           <canvas class="film-scrub" data-film-canvas></canvas>
           <Script lines={phrase} />
         </div>
-        <p class="sr-only">Everything starts from a dot. Hi, I'm Elina. I design things worth remembering.</p>
+        <p class="sr-only">Everything starts from a dot. Kandinsky. Hi, I'm Elina. I design things worth remembering.</p>
 
         <Notebook />
       </div>

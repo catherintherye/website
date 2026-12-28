@@ -1,14 +1,14 @@
 // Home intro, in three acts, from Elina's film "Sequence_01_Sharp" (10 fps, 2816 × 1756; 22 Dec 2026,
 // the sharper version of "Untitled_Artwork"; the files from before are in artwork/intro-before-2026-12-22):
-//  1. Loading: the film plays (frames 0–66): a dot grows into a hand-drawn square, and "Everything starts from a
-//     dot." writes itself underneath in Elina's handwriting, letter by letter like a typewriter (28 Dec 2026; the
-//     lettering drawn in the film was taken out of it: artwork/handwriting-2026-12-28). It rests on that frame (longer only if the fonts and
-//     scroll frames are still loading). "Scroll down" is there from the first moment (Elina, 22 Dec 2026) and becomes
-//     "Skip intro" once the visitor scrolls; scrolling while the film plays ends it and goes straight to act 2.
-//  2. Scroll steps through the 13 different drawings of frames 66–85, one at a time: the phrase erases, the square turns and grows
+//  1. Loading: the film plays in a loop: a dot grows into a hand-drawn square, turns, and goes back to the dot, over and
+//     over (Elina, 28 Dec 2026: "always loop back to the circle"; artwork/dot-loop-2026-12-28), and "Everything starts from a
+//     dot." and then "-Kandinsky" type themselves underneath in Catcher, like a typewriter; they are complete as the
+//     first dot comes back, as in Figma. The page can be scrolled from then on, or earlier: "Scroll down" is there from the first moment (Elina, 22 Dec 2026) and becomes
+//     "Skip intro" once the visitor scrolls. The film loops until then.
+//  2. Scroll steps through 15 drawings, one at a time: the dot becomes the square (if the film is not there already), the phrase erases, the square turns and grows
 //     until the screen is black. Scrolling back up is not a rewind: it returns to the top and the film starts
 //     again from the dot.
-//  3. On the black Elina's loading square plays from the dot, white, "Hi, I'm Elina / I design things worth remembering."
+//  3. On the black Elina's loading square plays from the dot to the square and back to the dot, white, "Hi, I'm Elina / I design things worth remembering."
 //     types itself under it as the phrase did, and then the notebook opens (timed, not scrubbed; Elina, 27 and 28 Dec
 //     2026). The page waits there; "Skip intro" or another scroll down goes straight to the notebook.
 // Returning visitors (sessionStorage) and links to a section start below the intro, at the notebook (or the
@@ -23,7 +23,7 @@ import { loaded } from "./loading";
 gsap.registerPlugin(ScrollTrigger);
 
 const SEEN = "ef-intro-seen";
-const FRAMES = 13;          // the drawings in frames 66–85 of the film: /assets/intro/frames/00–12.jpg
+const FRAMES = 15;          // /assets/intro/frames/00–14.jpg: 0–3 the dot, 4 the square, 5–14 it turns and grows (film frames 69–85)
 const LAST = 0.9;           // scroll progress at which the last (black) frame is reached
 const FILM_W = 2816, FILM_H = 1756;
 
@@ -36,9 +36,8 @@ const film = document.querySelector<HTMLElement>("[data-film]")!;
 const video = document.querySelector<HTMLVideoElement>("[data-film-video]")!;
 const canvas = document.querySelector<HTMLCanvasElement>("[data-film-canvas]")!;
 const ctx = canvas.getContext("2d")!;
-const scripts = [...document.querySelectorAll<SVGSVGElement>("[data-script]")]; // the phrase in the film, the greeting on the black
-const letters = [...film.querySelectorAll(".film-text path")];
-const greetLetters = [...stage.querySelectorAll(".nb-load path")];
+const letters = [...film.querySelectorAll(".film-text .lt")];
+const greetLetters = [...stage.querySelectorAll(".nb-load .lt")];
 const skipBtn = document.querySelector<HTMLButtonElement>("[data-skip]")!;
 const firstSpread = [...document.querySelectorAll<HTMLImageElement>('.notebook img[loading="eager"]')];
 
@@ -48,9 +47,9 @@ try { seen = sessionStorage.getItem(SEEN) === "1"; } catch {}
 const markSeen = () => { try { sessionStorage.setItem(SEEN, "1"); } catch {} };
 
 // ---------- the scroll frames ----------
-// On wide screens they start where the film sits in Figma (90% wide, under the nav: the same box as .film-play) and
-// grow to cover the screen by drawing 9, before the square reaches the film's edge. On phones they cover throughout.
-const FULL_AT = 9;
+// They start where the film sits in Figma (the same box as .film-play: --f and --mid in styles/home.css) and grow to
+// cover the screen by drawing 11, before the square reaches the film's edge.
+const FULL_AT = 11, GROW_AT = 2;
 const frames = Array.from({ length: FRAMES }, (_, i) => {
   const im = new Image();
   im.decoding = "async";
@@ -58,12 +57,12 @@ const frames = Array.from({ length: FRAMES }, (_, i) => {
   return im;
 });
 let shown = -1;
+let dpr = 1;
 const size = () => {
-  const dpr = Math.min(devicePixelRatio || 1, 2);
+  dpr = Math.min(devicePixelRatio || 1, 2);
   canvas.width = Math.round(film.clientWidth * dpr);
   canvas.height = Math.round(film.clientHeight * dpr);
   shown = -1;
-  scripts.forEach((s) => s.setAttribute("preserveAspectRatio", innerWidth >= 768 ? "xMidYMid meet" : "xMidYMid slice")); // as the film's object-fit
 };
 const draw = (i: number) => {
   // a frame that hasn't arrived yet: keep the nearest earlier one that has
@@ -73,25 +72,26 @@ const draw = (i: number) => {
   if (!im.complete || !im.naturalWidth || k === shown) return;
   const W = canvas.width, Hc = canvas.height;
   const cover = Math.max(W / FILM_W, Hc / FILM_H);
-  let s = cover, cy = Hc / 2;
-  if (innerWidth >= 768) {
-    const nav = parseFloat(getComputedStyle(root).getPropertyValue("--nav-h")) * (Hc / film.clientHeight);
-    const g = Math.pow(clamp(k / FULL_AT), 1.6);
-    const s0 = Math.min((W * 0.9) / FILM_W, (Hc - nav) / FILM_H);
-    s = s0 + (cover - s0) * g;
-    cy = (nav + Hc) / 2 + (Hc / 2 - (nav + Hc) / 2) * g;
-  }
+  const wide = innerWidth >= 768, nav = parseFloat(getComputedStyle(root).getPropertyValue("--nav-h")) * dpr;
+  const g = Math.pow(clamp((k - GROW_AT) / (FULL_AT - GROW_AT)), 1.6);
+  const s0 = wide ? Math.min((innerWidth * dpr * 0.6861) / FILM_W, ((Hc - nav) * 0.7404) / FILM_H) : (Hc * 0.4397) / FILM_H;
+  const s = s0 + (cover - s0) * g, cy = Hc / 2 + (wide ? nav / 2 + 5 * dpr - 37 * s0 : 0) * (1 - g);
   const w = FILM_W * s, h = FILM_H * s;
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, W, Hc);
   ctx.drawImage(im, (W - w) / 2, cy - h / 2, w, h);
   shown = k;
 };
-frames.forEach((im, i) => im.addEventListener("load", () => { if (i <= want) { shown = -1; draw(want); } }));
+frames.forEach((im, i) => im.addEventListener("load", () => { const k = Math.max(want, from); if (i <= k) { shown = -1; draw(k); } }));
 
-// ---------- the phrase in Elina's handwriting ----------
-const WRITE_AT = 2.4, PER_LETTER = 0.13; // seconds into the film: once the square stands still
-const ERASED = (3 / FRAMES) * LAST;      // scroll progress at which the square starts to turn: the phrase is gone by then
+// ---------- the phrase, then who said it ----------
+const WRITE_AT = 2.4, PER_LETTER = 0.1, PAUSE = 0.45; // seconds into the film: once the square stands still; the rest before "-Kandinsky"
+const PHRASE = film.querySelectorAll(".film-text p:first-child .lt").length;
+const typed = (t: number) => {
+  const n = Math.floor((t - WRITE_AT) / PER_LETTER) + 1;
+  return n <= PHRASE ? n : Math.max(PHRASE, Math.floor((t - WRITE_AT - PAUSE) / PER_LETTER) + 1);
+};
+const ERASED = (5 / FRAMES) * LAST;      // scroll progress at which the square starts to turn: the phrase is gone by then
 let written = -1;
 const write = (n: number) => {
   n = Math.round(clamp(n, 0, letters.length));
@@ -103,41 +103,77 @@ const erase = (p: number) => write(Math.ceil(letters.length * (1 - p / ERASED)))
 
 // ---------- act 2: the scrubbed frames ----------
 let opened = false, want = 0, at = 0, introDone = false;
+let rolling = false;  // the film is on screen
+let from = 0;         // the drawing the film was left at: the scroll goes on from there, never back to a smaller dot
 const render = (p: number) => {
   at = p;
   want = Math.min(FRAMES - 1, Math.floor(clamp(p / LAST) * FRAMES));
-  if (introDone) { draw(want); if (!replay) erase(p); }
+  if (introDone && !rolling) { draw(Math.max(want, from)); erase(p); }
   stage.classList.toggle("is-black", p >= 0.94);
   intro.classList.toggle("at-top", p < 0.03);
   if (p >= 0.995 && !opened) open();
   else if (p < 0.94 && opened) close();
-  // Back at the top after scrolling away: the film plays again from the dot (and gives way to the scroll
-  // frames as soon as the visitor scrolls down).
-  if (p > 0.04) { away = true; if (replay) replay.finish(); }
-  else if (p < 0.003 && away && introDone && !replay) replayFilm();
+  // The film gives way to the scroll frames as soon as the visitor scrolls down. Back at the top after scrolling away
+  // it plays again from the dot.
+  if (p > 0.04) { away = true; if (introDone) leaveFilm(); }
+  else if (p < 0.003 && away && introDone && !rolling) { away = false; playFilm(); }
 };
 let away = false;
-let replay: { finish: () => void } | null = null;
-function replayFilm() {
-  away = false;
+
+// ---------- the film ----------
+// Its loop (10 fps, 73 frames): 0–35 dot → square, one turn, at rest; 36–68 the same backwards; 69–72 the dot.
+const LOOP = 7.3;
+const drawingAt = (t: number) => {
+  const n = Math.floor(t * 10), f = n < 36 ? n : n < 69 ? 70 - n : 0;
+  return f < 2 ? 0 : f < 4 ? 1 : f < 5 ? 2 : f < 7 ? 3 : 4;
+};
+let roll = 0;
+function playFilm(onLoop?: () => void) { // onLoop: the dot is back for the first time, or the film cannot play
+  const mine = ++roll, t0 = performance.now();
+  let loops = 0, last = 0, still = false;
+  rolling = true;
+  from = 0;
   film.classList.remove("is-scrub");
-  replay = runLoader(() => {
-    film.classList.add("is-scrub");
-    shown = -1;
-    draw(want);
-    replay = null;
-    erase(at);
-  }, true);
+  video.loop = true;
+  video.currentTime = 0;
+  write(0);
+  const over = () => { onLoop?.(); onLoop = undefined; };
+  const type = () => {
+    if (mine !== roll) return;
+    const now = video.currentTime;
+    if (now < last - 1) loops++;
+    last = now;
+    const t = still ? (performance.now() - t0) / 1000 : loops * LOOP + now;
+    write(typed(t));
+    if (t >= LOOP) over();
+    requestAnimationFrame(type);
+  };
+  requestAnimationFrame(type);
+  // Autoplay refused, or no film: the dot stands still and the phrase types itself all the same.
+  video.addEventListener("error", () => { still = true; }, { once: true });
+  video.play()?.catch(() => { if (mine === roll) still = true; });
+}
+function leaveFilm() {
+  if (!rolling) return;
+  rolling = false;
+  roll++;
+  video.pause();
+  from = drawingAt(video.currentTime);
+  film.classList.add("is-scrub");
+  shown = -1;
+  draw(Math.max(want, from));
+  erase(at);
 }
 
 // ---------- act 3: the loading square, then the notebook ----------
-const GREET_AT = 1700, GREET_PER = 90, GREET_REST = 1200; // ms: the square is in place; per letter; time to read it
+const GREET_AT = 1700, GREET_PER = 90; // ms: the square is in place; per letter
+const GREET_ALL = 6500;                // the square is the dot again (mark-loop in base.css)
 let round = 0;
 let endGreeting: (() => void) | null = null; // set while the greeting plays
 let hold = () => {}, release = () => {};     // the page stands still meanwhile (set below, with the smooth scroll)
 const show = () => { stage.classList.remove("is-covered"); stage.classList.add("is-ready"); skipBtn.classList.add("is-gone"); markSeen(); };
 const greet = () => new Promise<void>((done) => {
-  const t0 = performance.now(), total = GREET_AT + GREET_PER * greetLetters.length + GREET_REST;
+  const t0 = performance.now(), total = Math.max(GREET_ALL, GREET_AT + GREET_PER * greetLetters.length + 900);
   let over = false;
   const end = () => { if (over) return; over = true; endGreeting = null; done(); };
   endGreeting = end;
@@ -287,12 +323,10 @@ if (reduced) {
     introDone = true;
     ScrollTrigger.refresh(); // the page's scrollbar has just appeared: measure the pinned stage without it
     lenis.resize();
-    film.classList.add("is-scrub");
-    shown = -1;
-    render(st.progress);
+    render(st.progress); // the film goes on until the visitor scrolls
   });
   if (!below) {
-    // Scrolling during the film works too: it gives way to the scroll frames.
+    // Scrolling during the film's first round works too.
     let touchY = 0;
     const go = () => { if (!introDone) loader.finish(); };
     addEventListener("wheel", (e) => { if (e.deltaY > 0) go(); }, { passive: true });
@@ -335,31 +369,16 @@ document.addEventListener("click", (e) => {
 });
 
 // ---------- act 1: the film plays ----------
-function runLoader(done: () => void, again = false) {
+// `done` unlocks the page: once the film is back at the dot and everything the scroll needs is there, or at once (finish).
+function runLoader(done: () => void) {
   let ready = false, ended = false, finished = false;
+  const end = () => { if (!finished) { finished = true; done(); } };
   // Everything the scroll needs: fonts, scroll frames (capped so nothing waits forever).
-  const imgs = again ? [] : [...document.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="image"]')].map((l) => {
+  const imgs = [...document.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="image"]')].map((l) => {
     const im = new Image(); im.src = l.href; return im.decode().catch(() => {});
   });
   Promise.race([Promise.all([document.fonts.ready, ...imgs]), new Promise((r) => setTimeout(r, 5000))])
     .then(() => { ready = true; if (ended) end(); });
-  if (again) ready = true; // everything is loaded already
-
-  const over = () => { ended = true; if (ready) end(); };
-  video.addEventListener("ended", over, { once: true });
-  video.addEventListener("error", over, { once: true });
-  video.currentTime = 0;
-  write(0);
-  const type = () => { if (finished) return; write(Math.floor((video.currentTime - WRITE_AT) / PER_LETTER) + 1); requestAnimationFrame(type); };
-  requestAnimationFrame(type);
-  const playing = video.play();
-  if (playing) playing.catch(over); // autoplay refused: go straight to the resting frame
-
-  function end() {
-    if (finished) return;
-    finished = true;
-    video.pause();
-    done();
-  }
-  return { finish: () => { ended = true; ready = true; end(); } };
+  playFilm(() => { ended = true; if (ready) end(); });
+  return { finish: end };
 }

@@ -16,7 +16,7 @@ import { inBook, coverOf, workHref } from "../data/work";
         <ul>
           {inBook(b.id).map((p) => (
             <li data-line>
-              <a class="archive-row" href={workHref(p)} data-peek={coverOf(p).src.replace(".jpg", "-s.jpg")} data-loader={p.dark ? "dark" : "light"}>
+              <a class="archive-row" href={workHref(p)} data-peek={coverOf(p).src.replace(".jpg", "-s.jpg")}>
                 <span class="archive-thumb"><Picture pic={coverOf(p)} alt="" sizes="72px" /></span>
                 <strong>{p.title}</strong><span>{p.kind}</span>{p.year ? <time>{p.year}</time> : <span></span>}
               </a>

@@ -7,20 +7,20 @@ import "../styles/base.css";
 import InfoBar from "../components/InfoBar.astro";
 import LoadingMark from "../components/LoadingMark.astro";
 
-interface Props { title?: string; description?: string; preload?: string[]; current?: string; infobar?: boolean; bodyClass?: string; loader?: "light" | "dark" }
+interface Props { title?: string; description?: string; preload?: string[]; current?: string; infobar?: boolean; bodyClass?: string; hand?: "Regular" | "Light" }
 const {
   title = "Elina Faur",
   description = "Elina Faur — product designer with a graphic design background.",
   preload = [],
+  hand, // the weight of Catcher this page uses
   current,
   infobar = true,
   bodyClass,
-  loader, // the colour of the loading cover; left out: black
 } = Astro.props;
 const links: [string, string][] = [["Portfolio", "/portfolio"], ["About", "/about"], ["Contact", "/about#contact"], ["Archive", "/archive"]];
 ---
 <!doctype html>
-<html lang="en" data-loader={loader}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,13 +33,14 @@ const links: [string, string][] = [["Portfolio", "/portfolio"], ["About", "/abou
         var home = location.pathname === "/", seen = false;
         try { seen = sessionStorage.getItem("ef-intro-seen") === "1"; } catch (e) {}
         d.classList.add("js");
-        if (!d.dataset.loader) d.dataset.loader = "dark";
         if (home && !seen) return;
         d.classList.add("is-page-loading");
         setTimeout(function () { d.classList.remove("is-page-loading"); }, 8000); // whatever happens, the page shows
       })(document.documentElement);
     </script>
     <link rel="icon" href="/assets/monogram_stamp.svg" type="image/svg+xml" />
+    {hand && <link rel="preload" as="font" href={`/fonts/Catcher-${hand}.woff2`} type="font/woff2" crossorigin />}
+    <link rel="preload" as="image" href="/assets/loading/square.png" type="image/png" />
     {preload.map((href) => <link rel="preload" as="image" href={href} type={href.endsWith(".svg") ? "image/svg+xml" : "image/jpeg"} />)}
   </head>
   <body class={bodyClass}>

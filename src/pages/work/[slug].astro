@@ -22,7 +22,7 @@ const rowInfo = (n: Cell[]) => {
 const first = p.blocks[0];
 const longest = Math.max(...p.title.split(" ").map((w) => w.length));
 ---
-<Site title={`${p.title} — Elina Faur`} description={`${p.title}: ${p.kind}. Work by Elina Faur.`} loader={p.dark ? "dark" : "light"} bodyClass={p.dark ? "work-dark" : "work-light"}>
+<Site title={`${p.title} — Elina Faur`} description={`${p.title}: ${p.kind}. Work by Elina Faur.`} bodyClass={p.dark ? "work-dark" : "work-light"}>
   <main class="work" id="main">
     <header class="work-head">
       <h1 class="work-title" data-words style={`--len:${p.fit ?? p.title.length};--word:${longest}`}><Words text={p.title} /></h1>
@@ -80,7 +80,7 @@ const longest = Math.max(...p.title.split(" ").map((w) => w.length));
       </section>
     )}
     <div class="divider"><LoadingMark /></div>
-    <a class="work-next" href={workHref(next)} data-loader={next.dark ? "dark" : "light"}>
+    <a class="work-next" href={workHref(next)}>
       <span class="work-next-text"><span>Next project</span><strong>{next.title}</strong><span>{next.kind}</span></span>
       <span class="work-next-pic"><Picture pic={coverOf(next)} alt="" sizes="(max-width: 767px) 100vw, 45vw" /></span>
     </a>

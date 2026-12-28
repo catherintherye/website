@@ -59,29 +59,33 @@ html.lenis, html.lenis body { height: auto; }
 .cursor-on .cursor-arrow[data-state="text"] { display: none; }
 .has-cursor, .has-cursor a, .has-cursor button, .has-cursor label { cursor: none; }
 
-/* Elina's loading animation (components/LoadingMark.astro): a sheet of 10 × 5 frames, stepped through at her 6 fps. */
+/* Elina's loading animation (components/LoadingMark.astro), the same everywhere on the site and the same as over "Everything
+   starts from a dot." (Elina, 28 Dec 2026): the dot becomes the square, turns once, rests and goes back to the dot. One row
+   of 20 drawings at her 6 fps, forwards and backwards, then the dot a little longer. */
 @property --mx { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --my { syntax: "<number>"; inherits: false; initial-value: 0; }
 .mark {
-  display: block; width: var(--mark, 112px); aspect-ratio: 1; background: currentColor;
-  -webkit-mask: url("/assets/loading/mark.png") no-repeat calc(var(--mx) * 100% / 9) calc(var(--my) * 100% / 4) / 1000% 500%;
-  mask: url("/assets/loading/mark.png") no-repeat calc(var(--mx) * 100% / 9) calc(var(--my) * 100% / 4) / 1000% 500%;
+  display: block; width: var(--mark, 65px); aspect-ratio: 1; background: currentColor; /* the square's size in the intro */
+  -webkit-mask: url("/assets/loading/square.png") no-repeat calc(var(--mx) * 100% / 19) 0 / 2000% 100%;
+  mask: url("/assets/loading/square.png") no-repeat calc(var(--mx) * 100% / 19) 0 / 2000% 100%;
 }
-.mark.is-on { animation: mark-x 1.6667s steps(10) infinite, mark-y 8.3333s steps(5) infinite; }
-@keyframes mark-x { to { --mx: 10; } }
-@keyframes mark-y { to { --my: 5; } }
-.mark-wait { --mark: min(112px, 40%); position: absolute; inset: 0; margin: auto; }
+@media (min-width: 768px) { .mark { width: var(--mark, 112px); } }
+.mark.is-on, .is-page-loading .page-loader .mark { animation: mark-loop 6.7333s infinite; }
+@keyframes mark-loop {
+  0% { --mx: 0; animation-timing-function: steps(19); }
+  47.03% { --mx: 19; animation-timing-function: steps(19); }
+  94.06%, 100% { --mx: 0; }
+}
+.mark-wait { max-width: 40%; position: absolute; inset: 0; margin: auto; }
 .divider { display: flex; justify-content: center; }
 
 .page-loader {
-  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; --mark: 200px;
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; /* always white on black */
   background: var(--ink); color: var(--paper);
   opacity: 0; visibility: hidden; transition: opacity 0.35s linear, visibility 0s 0.35s;
 }
-[data-loader="light"] .page-loader { background: var(--paper); color: var(--ink); }
 .is-page-loading .page-loader { opacity: 1; visibility: visible; transition: none; }
 @media (prefers-reduced-motion: reduce) {
-  .mark.is-on { animation: none; } /* the dot, standing still */
+  .mark.is-on, .is-page-loading .page-loader .mark { animation: none; } /* the dot, standing still */
   .page-loader { transition: none; }
 }
 

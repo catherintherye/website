@@ -33,7 +33,6 @@ const works = [
           data-float
           data-drag
           href={`/work/${w.slug}`}
-          data-loader={bySlug(w.slug).dark ? "dark" : "light"}
           draggable="false"
           aria-describedby="drag-hint"
           style={`--x:${w.x};--y:${w.y};--w:${w.w};--ar:${w.w}/${w.h};--mx:${w.mx};--my:${w.my};--mw:${w.mw}`}

@@ -1,10 +1,6 @@
 ---
-// A word in Elina's own handwriting (src/data/handwriting.json, traced from her scan of 28 Dec 2026 by
-// artwork/handwriting-2026-12-28/trace.cjs). One path per letter, so the letters can appear one by one.
-// 200 units are the height of a capital; it is set as tall as LegoBit's (styles/about-page.css, .hand).
-import hand from "../data/handwriting.json";
+// The word in Catcher Light that takes LegoBit's place under the pointer (Elina, 28 Dec 2026; before that her own
+// traced handwriting: artwork/handwriting-2026-12-28). One span per letter, so the letters can appear one by one.
 interface Props { word: string }
-const h = (hand as Record<string, { w: number; t: number; b: number; d: string[] }>)[Astro.props.word];
-if (!h) throw new Error(`No handwriting for "${Astro.props.word}"`);
 ---
-<svg class="hand" data-word={Astro.props.word} viewBox={`0 ${h.t} ${h.w} ${h.b - h.t}`} style={`--w:${h.w};--t:${-h.t};--h:${h.b - h.t}`} aria-hidden="true">{h.d.map((d, i) => <path d={d} style={`--i:${i}`} />)}</svg>
+<span class="hand" data-word={Astro.props.word} aria-hidden="true">{[...Astro.props.word].map((c, i) => <span style={`--i:${i}`}>{c}</span>)}</span>

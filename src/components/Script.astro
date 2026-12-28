@@ -1,9 +1,8 @@
 ---
-// Lines in Elina's handwriting over the intro stage (data/script-lines.ts): one path per letter; scripts/intro.ts shows
-// them one by one. Laid over the stage exactly as the film is (.film-text in home.css).
-import type { Line } from "../data/script-lines";
-interface Props { lines: Line[] }
+// Lines in Catcher over the intro stage (data/script-lines.ts): one span per letter; scripts/intro.ts shows them one by
+// one. The spans stay in one run of text, so the font's own spacing and alternate letters still work.
+interface Props { lines: string[] }
 ---
-<svg class="film-text" data-script viewBox="0 0 2816 1756" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  {Astro.props.lines.map((l) => <g style={`--wide:${l.wide};--phone:${l.phone}`}>{l.d.map((d) => <path d={d} />)}</g>)}
-</svg>
+<div class="film-text" aria-hidden="true">
+  {Astro.props.lines.map((l) => <p><span class="piece">{[...l].map((c) => c === " " ? " " : <span class="lt">{c}</span>)}</span></p>)}
+</div>

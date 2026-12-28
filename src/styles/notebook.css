@@ -21,6 +21,14 @@
 .nb-leaf { position: absolute; left: -2%; top: -12%; width: 104%; height: 124%; pointer-events: none; }
 .nb-turn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .nb-turn[aria-disabled="true"] { cursor: default; }
+/* the glued-in picture: a link to its projects, there only while its spread lies open (scripts/notebook.ts) */
+.nb-link {
+  position: absolute; visibility: hidden; left: calc(var(--px) + var(--pw) * var(--x)); top: calc(var(--py) + var(--ph) * var(--y));
+  width: calc(var(--pw) * var(--w)); height: calc(var(--ph) * var(--h)); -webkit-tap-highlight-color: transparent;
+}
+.is-ready .nb-link.is-up { visibility: visible; }
+.nb-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (hover: hover) { .nb-link:hover { outline: 1px solid var(--ink); outline-offset: 5px; } }
 .notebook .caption { margin-top: 24px; }
 .notebook .caption [data-n] { color: var(--muted); }
 /* The page typed out, where the handwriting is too small to read: upright phones, and phones on their side. */
@@ -29,7 +37,7 @@
   .notebook { padding-bottom: 24px; }
   .nb-texts { display: grid; width: 100%; max-width: 560px; margin-top: 20px; padding-inline: var(--gutter); }
   .nb-text {
-    grid-area: 1 / 1; font-size: 14px; line-height: 1.6; white-space: pre-line;
+    grid-area: 1 / 1; font-size: 11px; line-height: 1.6; white-space: pre-line; /* 11px: Elina, 28 Dec 2026 */
     opacity: 0; visibility: hidden; transition: opacity 240ms, visibility 240ms;
   }
   .nb-text.is-on { opacity: 1; visibility: visible; }
