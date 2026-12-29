@@ -226,7 +226,35 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------- Branding
   {
     slug: "konoha", book: "branding", title: "Konoha", kind: "Town identity and wayfinding", cover: 5,
-    blocks: [row(5), row(6), row(8), row(3, 4), row(7), row(1), row(2), row(9)],
+    // Rebuilt 29 Dec 2026 as a case study, with the mockups, the line grid and the logo film made that day. The copy is
+    // by Claude, from Elina's own brochure text and designs, for her to confirm. Off the page but still in the folder: the
+    // flat brochure (1, 2) and signs (3, 4), which the mockups now show, and the logo on black (5), still the cover.
+    blocks: [
+      full(10),
+      { t: "lead", text: "A brand for the Village Hidden in the Leaves, drawn from a single leaf.", paras: [
+        "Konoha is the ninja village in Naruto. I treated it as a real town and designed what a town needs: a logo, signs for its clans, a map, wayfinding, a brochure and business cards.",
+        "This is an unofficial fan project."] },
+      { t: "film", src: "/work/konoha/film.mp4", poster: "/work/konoha/film.jpg", w: 1920, h: 1080, label: "The character for leaf turns into an arrow, then into the K, then into the Konoha logo" },
+      text("A leaf hidden in the K",
+        "The mark comes from 葉, the character for leaf and the “ha” in Konoha. Its lower part is 木, tree. Turned on its side, the tree is already a K. Take away the stem and it is an arrow.",
+        "The other letters are tall and narrow, drawn with one line weight. The crossbar of the K runs past the letter: it can stop short, reach out, or start at the edge of the page."),
+      row(6), full(19, { whole: true }),
+      text("Eight clans, one grid",
+        "Each clan has a sign built from the same square, circle and line weight. Small cuts separate the parts, so the signs stay open and readable when they shrink to fit the map."),
+      row(8), full(11),
+      text("A town inside a circle",
+        "Konoha stands in a forest, so its plan is a circle. I worked partly from existing maps, but the places, streets and layout are fictional.",
+        "Orange lines are streets, black signs are clans, and place names appear in English and Japanese."),
+      row(7), full(12),
+      text("The K points the way",
+        "The arrow on the signs is the shape that made the K. One sign lists places, the other lists clans."),
+      full(13),
+      text("Lines that cross the fold",
+        "The brochure has three panels. On the cover, the bar of the K leaves the logo, crosses the fold and carries on over the white page. On the other side, the first stroke of 葉 climbs to the top edge.",
+        "Inside are the history of the village, its places, the map and the clans."),
+      row(14, 15), full(16), row(9), full(17), full(18),
+    ],
+    credits: [["Design", "Elina Faur"], ["Disciplines", "Brand identity, pictograms, wayfinding, editorial design"], ["Note", "Unofficial fan project. Naruto is by Masashi Kishimoto."]],
   },
   // ---------------------------------------------------------------- Photography
   {
