@@ -8,8 +8,8 @@ import { hello } from "../data/script-lines";
 import { spreads, PAGE, BOOK } from "../data/notebook";
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
 const src = (n: string) => ({
-  src: `/assets/notebook/${n}.webp`,
-  srcset: `/assets/notebook/${n}-s.webp ${n === "book" ? BOOK.w / 2 : PAGE.w / 2}w, /assets/notebook/${n}.webp ${n === "book" ? BOOK.w : PAGE.w}w`,
+  src: `/media/notebook/${n}.webp`,
+  srcset: `/media/notebook/${n}-s.webp ${n === "book" ? BOOK.w / 2 : PAGE.w / 2}w, /media/notebook/${n}.webp ${n === "book" ? BOOK.w : PAGE.w}w`,
 });
 const vars = `--ratio:${BOOK.w / BOOK.h};--px:${pct(BOOK.x, BOOK.w)};--py:${pct(BOOK.y, BOOK.h)};--pw:${pct(PAGE.w, BOOK.w)};--ph:${pct(PAGE.h, BOOK.h)}`;
 ---

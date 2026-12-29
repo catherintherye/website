@@ -23,7 +23,7 @@ import { loaded } from "./loading";
 gsap.registerPlugin(ScrollTrigger);
 
 const SEEN = "ef-intro-seen";
-const FRAMES = 15;          // /assets/intro/frames/00–14.jpg: 0–3 the dot, 4 the square, 5–14 it turns and grows (film frames 69–85)
+const FRAMES = 15;          // /media/intro/frames/00–14.jpg: 0–3 the dot, 4 the square, 5–14 it turns and grows (film frames 69–85)
 const LAST = 0.9;           // scroll progress at which the last (black) frame is reached
 const FILM_W = 2816, FILM_H = 1756;
 
@@ -53,7 +53,7 @@ const FULL_AT = 11, GROW_AT = 2;
 const frames = Array.from({ length: FRAMES }, (_, i) => {
   const im = new Image();
   im.decoding = "async";
-  im.src = `/assets/intro/frames/${String(i).padStart(2, "0")}.jpg`;
+  im.src = `/media/intro/frames/${String(i).padStart(2, "0")}.jpg`;
   return im;
 });
 let shown = -1;

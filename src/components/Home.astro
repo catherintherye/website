@@ -12,7 +12,7 @@ import { phrase } from "../data/script-lines";
 
 // The phrase under the square, sized and placed as Elina set it in Figma (28 Dec 2026, "Desktop / Landing" and
 // "Mobile / Landing"; data/script-lines.ts, .film-text in home.css). scripts/intro.ts types it letter by letter.
-const preload = Array.from({ length: 15 }, (_, i) => `/assets/intro/frames/${String(i).padStart(2, "0")}.jpg`);
+const preload = Array.from({ length: 15 }, (_, i) => `/media/intro/frames/${String(i).padStart(2, "0")}.jpg`);
 ---
 <Site preload={preload} hand="Regular">
   <main class="home" id="main">
@@ -24,7 +24,7 @@ const preload = Array.from({ length: 15 }, (_, i) => `/assets/intro/frames/${Str
              while the phrase writes itself; scrolling then takes the phrase back and steps through 15 drawings (dot →
              square, which turns and grows until the screen is black) on the canvas, one at a time. -->
         <div class="film" data-film aria-hidden="true">
-          <video class="film-play" data-film-video src="/assets/intro/intro.mp4" poster="/assets/intro/poster.jpg"
+          <video class="film-play" data-film-video src="/media/intro/intro.mp4" poster="/media/intro/poster.jpg"
                  muted loop playsinline preload="auto" disablepictureinpicture></video>
           <canvas class="film-scrub" data-film-canvas></canvas>
           <Script lines={phrase} />

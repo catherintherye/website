@@ -65,8 +65,8 @@ html.lenis, html.lenis body { height: auto; }
 @property --mx { syntax: "<number>"; inherits: false; initial-value: 0; }
 .mark {
   display: block; width: var(--mark, 65px); aspect-ratio: 1; background: currentColor; /* the square's size in the intro */
-  -webkit-mask: url("/assets/loading/square.png") no-repeat calc(var(--mx) * 100% / 19) 0 / 2000% 100%;
-  mask: url("/assets/loading/square.png") no-repeat calc(var(--mx) * 100% / 19) 0 / 2000% 100%;
+  -webkit-mask: url("/media/loading/square.png") no-repeat calc(var(--mx) * 100% / 19) 0 / 2000% 100%;
+  mask: url("/media/loading/square.png") no-repeat calc(var(--mx) * 100% / 19) 0 / 2000% 100%;
 }
 @media (min-width: 768px) { .mark { width: var(--mark, 112px); } }
 .mark.is-on, .is-page-loading .page-loader .mark { animation: mark-loop 6.7333s infinite; }

@@ -1,5 +1,5 @@
 // Elina's notebook (27 Dec 2026): six scanned spreads, on the landing page between the intro and About. The texts are her
-// handwriting, typed out for screen readers and, on phones, to read under the notebook (\n: where she starts a new line). Pictures: public/assets/notebook/<n>l|r.webp (+ "-s", half size), straightened
+// handwriting, typed out for screen readers and, on phones, to read under the notebook (\n: where she starts a new line). Pictures: public/media/notebook/<n>l|r.webp (+ "-s", half size), straightened
 // from her scans so that every page is the same rectangle; book.webp is what never moves: cover and page edges. Originals
 // and the scripts that made them: artwork/notebook-2026-12-27.
 export const PAGE = { w: 1240, h: 1793 };                              // one page

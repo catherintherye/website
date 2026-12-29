@@ -38,15 +38,15 @@ const links: [string, string][] = [["Portfolio", "/portfolio"], ["About", "/abou
         setTimeout(function () { d.classList.remove("is-page-loading"); }, 8000); // whatever happens, the page shows
       })(document.documentElement);
     </script>
-    <link rel="icon" href="/assets/monogram_stamp.svg" type="image/svg+xml" />
+    <link rel="icon" href="/media/monogram_stamp.svg" type="image/svg+xml" />
     {hand && <link rel="preload" as="font" href={`/fonts/Catcher-${hand}.woff2`} type="font/woff2" crossorigin />}
-    <link rel="preload" as="image" href="/assets/loading/square.png" type="image/png" />
+    <link rel="preload" as="image" href="/media/loading/square.png" type="image/png" />
     {preload.map((href) => <link rel="preload" as="image" href={href} type={href.endsWith(".svg") ? "image/svg+xml" : "image/jpeg"} />)}
   </head>
   <body class={bodyClass}>
     <nav class="nav label" aria-label="Main">
       <a class="nav-mark" href="/" aria-label="Elina Faur, home">
-        {/* Elina's monogram, Dec 2026 version (also public/assets/monogram.svg); white through the nav's colour */}
+        {/* Elina's monogram, Dec 2026 version (also public/media/monogram.svg); white through the nav's colour */}
         <svg viewBox="0 0 1932 1932" aria-hidden="true">
           <path d="M863 0H1071V210C1071 540 1339 807 1669 807C1764 807 1854 778 1932 743V970C1849 1000 1759 1043 1669 1043C1434 1043 1214 910 1071 748V1164H863V748C720 910 500 1043 265 1043C175 1043 85 1000 0 970V743C78 778 170 807 265 807C595 807 863 540 863 210Z" />
           <rect y="1265" width="1932" height="208" />
@@ -61,7 +61,7 @@ const links: [string, string][] = [["Portfolio", "/portfolio"], ["About", "/abou
     {infobar && <InfoBar footer />}
     <div class="grain" aria-hidden="true"></div>
     <div class="page-loader" aria-hidden="true"><LoadingMark /></div>
-    <img class="cursor-arrow" src="/assets/cursor/cursor.png" alt="" aria-hidden="true" width="46" height="80" draggable="false" />
+    <img class="cursor-arrow" src="/media/cursor/cursor.png" alt="" aria-hidden="true" width="46" height="80" draggable="false" />
     <script>
       import "../scripts/loading.ts";
       import "../scripts/cursor.ts";
