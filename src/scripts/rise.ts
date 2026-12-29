@@ -35,6 +35,6 @@ if (reduced || !("IntersectionObserver" in window)) {
   // the screen, so they count from their top edge.
   const lineIo = new IntersectionObserver(onEnter, { rootMargin: "0px 0px -6% 0px", threshold: 0.15 });
   const barIo = new IntersectionObserver(onEnter, { threshold: 0.15 });
-  const picIo = new IntersectionObserver(onEnter, { rootMargin: "0px 0px -8% 0px" });
+  const picIo = new IntersectionObserver(onEnter, { rootMargin: "0px 0px -15% 0px" });
   loaded.then(() => els.forEach((el) => (el.hasAttribute("data-rise") ? barIo : el.hasAttribute("data-reveal") ? picIo : lineIo).observe(el)));
 }

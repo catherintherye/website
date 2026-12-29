@@ -1386,57 +1386,45 @@
  "konoha": [
   {
    "src": "/work/konoha/01.jpg",
-   "alt": "Brochure, cover side",
-   "w": 1800,
-   "h": 1271
+   "alt": "Three posters on a concrete wall: the K, the character for leaf on orange, the map of the town",
+   "w": 2100,
+   "h": 1400
   },
   {
    "src": "/work/konoha/02.jpg",
-   "alt": "Brochure, map side",
-   "w": 1800,
-   "h": 1271
+   "alt": "Business cards scattered on orange, with the K on one side and the character for leaf on the other",
+   "w": 2100,
+   "h": 1400
   },
   {
    "src": "/work/konoha/03.jpg",
-   "alt": "Sign with the places of the town",
-   "w": 967,
-   "h": 1800
+   "alt": "Folded brochure, open at the map and the eight clans",
+   "w": 1400,
+   "h": 1867
   },
   {
    "src": "/work/konoha/04.jpg",
-   "alt": "Sign with the clans and their pictograms",
-   "w": 974,
-   "h": 1800
+   "alt": "Two signs in front of trees: places of the town and its clans, each with an arrow",
+   "w": 2100,
+   "h": 1400
   },
   {
-   "src": "/work/konoha/black.svg",
-   "alt": "Konoha logo, orange and white on black",
-   "w": 809,
-   "h": 554
+   "src": "/work/konoha/05.jpg",
+   "alt": "Illuminated map of the town at night",
+   "w": 2100,
+   "h": 1400
   },
   {
-   "src": "/work/konoha/logo.svg",
-   "alt": "From the character for leaf to the K of the logo",
-   "w": 1127,
-   "h": 337
+   "src": "/work/konoha/06.jpg",
+   "alt": "Eight cloth banners on a wall, one for each clan",
+   "w": 2100,
+   "h": 1400
   },
   {
-   "src": "/work/konoha/map.svg",
-   "alt": "Map of Konoha",
-   "w": 1016,
-   "h": 840
-  },
-  {
-   "src": "/work/konoha/picto.svg",
-   "alt": "Eight pictograms and their grid",
-   "w": 1274,
-   "h": 549
-  },
-  {
-   "src": "/work/konoha/card.svg",
-   "alt": "Business card, both sides",
-   "w": 1680,
-   "h": 395
+   "src": "/work/konoha/07.jpg",
+   "alt": "Printed cards on black with the wordmark, the clan pictograms and the arrows",
+   "w": 2100,
+   "h": 1400
   }
  ],
  "film-photographs": [

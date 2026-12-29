@@ -40,10 +40,21 @@
 .work-beside.is-end { align-items: end; }
 
 .work-film { position: relative; margin-bottom: var(--gap); background: var(--paper); }
-.work-film video { display: block; width: 100%; height: auto; }
+.work-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* no button on the films (Elina, 29 Dec 2026): it shows only to a keyboard, and under reduced motion, where it starts the film */
 .work-film-btn { position: absolute; right: 0; bottom: 0; padding: 16px; color: #fff; mix-blend-mode: difference; }
+@media (prefers-reduced-motion: no-preference) { .work-film-btn:not(:focus-visible) { opacity: 0; pointer-events: none; } }
 .work-film-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
 .work-film-btn:focus-visible { outline-color: #fff; outline-offset: -8px; }
+
+/* pictograms, each with its name: four to a line, two on phones */
+.work-signs { margin: var(--chapter) 0; }
+.work-signs h2 { font: 400 clamp(32px, 3.334vw, 64px) / 1 var(--font-pixel); margin-bottom: clamp(32px, 3.4vw, 64px); }
+.work-signs ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5vw, 96px) var(--gap); list-style: none; }
+.work-signs li { padding-top: 12px; border-top: 1px solid var(--line); }
+.work-signs p { font-size: max(11px, 0.764vw); line-height: 1.636; }
+.work-signs p span { display: block; color: var(--soft); }
+.work-sign { width: 56%; margin-top: clamp(28px, 2.8vw, 56px); }
 
 /* text: heading left, copy right. Sizes from the Figma text styles, kept in proportion on larger screens. */
 .work-lead { max-width: 25.5em; margin: var(--chapter) 0; font: 400 clamp(26px, 2.5vw, 48px) / 1.32 var(--font-pixel); text-wrap: pretty; }
@@ -66,7 +77,7 @@
 .work .divider { padding: clamp(56px, 7vw, 104px) 0; }
 .work-next { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; padding: 24px 0 var(--gutter); border-top: 1px solid var(--line); }
 .work-next-text { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; align-self: stretch; }
-.work-next strong { font: 400 clamp(44px, 7vw, 112px) / 0.95 var(--font-pixel); overflow-wrap: anywhere; }
+.work-next strong { font: 400 clamp(44px, 6.2vw, 112px) / 0.95 var(--font-pixel); overflow-wrap: anywhere; }
 .work-next .pic { max-height: 60svh; width: 100%; }
 .work-next img, .reader-item img { transition: transform var(--t-slow) var(--ease-ui); }
 .work-next:hover img, .work-next:focus-visible img, .reader-item:hover img, .reader-item:focus-visible img { transform: scale(1.02); }
@@ -80,6 +91,9 @@
   .work-row figure:not(:only-child) { flex: 0 0 calc(50% - 5px); }
   .work-row.is-wide figure { flex: 0 0 100%; }
   .work-grid { grid-template-columns: repeat(var(--phone), minmax(0, 1fr)); }
+  .work-signs ul { grid-template-columns: 1fr 1fr; }
+  .work-signs p { font-size: 14px; line-height: 1.6; }
+  .work-sign { margin-top: 24px; }
   .work-text, .work-next, .work-beside { grid-template-columns: 1fr; }
   .work-beside { gap: 24px; }
   .work-beside.is-first { margin-bottom: 48px; }

@@ -1,12 +1,15 @@
 ---
-// A silent looping film among the pictures. It loads and plays only while it is on screen (scripts/film.ts) and can be
-// paused; under reduced motion it waits on its first frame until the visitor starts it.
-interface Props { src: string; poster: string; w: number; h: number; label: string }
-const { src, poster, w, h, label } = Astro.props;
+// A silent looping film among the pictures. It uncovers from the top like them (scripts/rise.ts), starts loading a screen
+// ahead, plays only while it is on screen (scripts/film.ts) and can be paused from the keyboard; under reduced motion it waits on its poster
+// until the visitor starts it. `show`: how much of its height shows, for films with empty room above and below.
+interface Props { src: string; poster: string; w: number; h: number; label: string; show?: number }
+const { src, poster, w, h, label, show = 1 } = Astro.props;
 ---
-<div class="work-film" data-film>
-  <video src={src} poster={poster} width={w} height={h} aria-label={label} muted loop playsinline preload="none"></video>
-  <button class="work-film-btn label" type="button" data-film-btn>Play</button>
+<div class="work-film" data-film data-reveal>
+  <div class="pic" style={`aspect-ratio:${w}/${Math.round(h * show)}`}>
+    <video src={src} poster={poster} width={w} height={h} aria-label={label} muted loop playsinline preload="none"></video>
+    <button class="work-film-btn label" type="button" data-film-btn>Play</button>
+  </div>
 </div>
 <script>
   import "../scripts/film.ts";

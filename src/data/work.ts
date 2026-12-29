@@ -5,7 +5,7 @@
 //  · Pictures: src/data/work-images.json (sizes and alt texts), public/work/<slug>/NN.jpg (+ NN-s.jpg, the small
 //    version). Numbers count from 1. Pictures she took off a page are still in the folder.
 //  · Copy: only Elina's own. Mancini, Hana, The Herbarium and mozi.m are her written case studies (Framer site, July
-//    2026); the Concrete text is printed in that book. Future? and 36 Days photobook are translated by Claude from the
+//    2026); the Concrete text is printed in that book. Future?, 36 Days photobook and Konoha are translated by Claude from the
 //    Hungarian notes she left in Figma (marked below, for her to confirm). Years only where the work itself shows one.
 import images from "./work-images.json";
 
@@ -17,10 +17,11 @@ export type Block =
   | { t: "full"; n: Cell; whole?: boolean; tight?: boolean; airy?: boolean; apart?: boolean } // edge to edge; whole: at its full height; tight: touches the next; airy: room under it; apart: room above and under
   | { t: "grid"; n: number[]; cols: number; phone: number; even?: boolean } // many small pictures; even: cropped to the tallest of their line
   | { t: "beside"; n: Cell; at: "center" | "end"; paras: string[] }  // a picture with the text next to it
-  | { t: "film"; src: string; poster: string; w: number; h: number; label: string }
+  | { t: "film"; src: string; poster: string; w: number; h: number; label: string; show?: number } // show: the share of its height that shows
   | { t: "lead"; text: string; paras?: string[] }                      // paras: the text next to the lead
   | { t: "text"; heading?: string; paras: string[]; apart?: boolean }  // apart: full room above, also after another text
   | { t: "list"; heading: string; items: string[] }
+  | { t: "signs"; heading: string; items: [src: string, name: string, local: string][] } // pictograms, each with its name
   | { t: "quote"; text: string; by?: string; narrow?: boolean };
 export type Project = {
   slug: string; book: string; title: string; kind: string; year?: string;
@@ -224,9 +225,37 @@ export const projects: Project[] = [
     credits: [["Design", "Elina Faur and Jade Reidl Kovacs"], ["Consultant", "Balázs Kétyi"], ["Year", "2026, MOME ID"], ["Disciplines", "UX research, product design, UI design"]],
   },
   // ---------------------------------------------------------------- Branding
+  // Rebuilt from Elina's folder "Konoha/Branding/site" (29 Dec 2026). The lead is printed on one of the riso cards; the intro and
+  // "The map" are translated by Claude from the Hungarian text of her brochure; "From leaf to K" is Claude's DRAFT, describing
+  // her logo animation. All three to be confirmed by her.
   {
-    slug: "konoha", book: "branding", title: "Konoha", kind: "Town identity and wayfinding", cover: 5,
-    blocks: [row(5), row(6), row(8), row(3, 4), row(7), row(1), row(2), row(9)],
+    slug: "konoha", book: "branding", title: "Konoha", kind: "Town identity and wayfinding", cover: 2,
+    blocks: [
+      { t: "film", src: "/work/konoha/logo.mp4", poster: "/work/konoha/logo.jpg", w: 1920, h: 1080, label: "Logo animation: the character for leaf turns into an arrow, then into the K of Konoha", show: 0.74 },
+      { t: "lead", text: "Konoha is the Village Hidden in the Leaves. Eight clans, one circle of streets, one leaf.", paras: [
+        "Konoha (木ノ葉隠れの里, Konohagakure no Sato) is the hidden village of the Land of Fire. It lies deep in a forest, at the foot of the mountain known as Hokage Rock, with huge walls on every side.",
+        "The Senju, the Uchiha and the clans that belonged to them founded it together: the first shinobi village."] },
+      text("From leaf to K",
+        "The logo starts from 葉, the character for leaf in the town’s name. Its lower part comes loose, turns on its side and becomes the K of the wordmark.",
+        "The same shape is the arrow on the signs."),
+      { t: "film", src: "/work/konoha/lockup.mp4", poster: "/work/konoha/lockup.jpg", w: 1920, h: 1080, label: "Animation: the wordmark and the clan pictograms draw themselves into a grid" },
+      full(2), full(1),
+      { t: "signs", heading: "The eight clans", items: [ // names as on her signs and map, in the order of the banners
+        ["/work/konoha/clan-hatake.svg", "Hatake Clan", "畠一族"],
+        ["/work/konoha/clan-senju.svg", "Senju Clan", "千手一族"],
+        ["/work/konoha/clan-hoshigaki.svg", "Hoshigaki Clan", "星垣一族"],
+        ["/work/konoha/clan-otsutsuki.svg", "Ōtsutsuki Clan", "大槻組"],
+        ["/work/konoha/clan-uchiha.svg", "Uchiha Clan", "うちは一族"],
+        ["/work/konoha/clan-uzumaki.svg", "Uzumaki Clan", "うずまき一族"],
+        ["/work/konoha/clan-hyuga.svg", "Hyūga Clan", "日向藩"],
+        ["/work/konoha/clan-fuma.svg", "Fūma Clan", "風間一族"],
+      ] },
+      full(6), full(4),
+      { t: "beside", n: 3, at: "end", paras: [
+        "I designed the map of Konoha partly from the existing one, but the places, the streets and the plan are all fictional. The town lies inside a forest and its plan is drawn as a circle, so a circle became my starting point.",
+        "Its notable places are the Academy, Memorial Stone, Konoha Library, Naka River, Naka Shrine, Hokage Residence, Hokage Rock, Konoha Hot Springs and Shushu-ya."] },
+      full(5), full(7),
+    ],
   },
   // ---------------------------------------------------------------- Photography
   {

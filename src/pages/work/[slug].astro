@@ -55,7 +55,7 @@ const longest = Math.max(...p.title.split(" ").map((w) => w.length));
           </section>
         );
       }
-      if (b.t === "film") return <Film src={b.src} poster={b.poster} w={b.w} h={b.h} label={b.label} />;
+      if (b.t === "film") return <Film src={b.src} poster={b.poster} w={b.w} h={b.h} label={b.label} show={b.show} />;
       if (b.t === "lead") return b.paras
         ? <section class="work-text work-intro"><p class="work-lead" data-words><Words text={b.text} /></p><div class="work-copy">{b.paras.map((t) => <p data-line>{t}</p>)}</div></section>
         : <p class="work-lead" data-words><Words text={b.text} /></p>;
@@ -69,6 +69,17 @@ const longest = Math.max(...p.title.split(" ").map((w) => w.length));
         <section class="work-text">
           <h2 data-words><Words text={b.heading} /></h2>
           <ol class="work-copy work-list">{b.items.map((t) => <li data-line>{t}</li>)}</ol>
+        </section>
+      );
+      if (b.t === "signs") return (
+        <section class="work-signs">
+          <h2 data-words><Words text={b.heading} /></h2>
+          <ul>{b.items.map(([src, name, local]) => (
+            <li>
+              <p data-line>{name}<span lang="ja">{local}</span></p>
+              <div class="work-sign" data-reveal><span class="pic"><img src={src} width="190" height="190" alt="" loading="lazy" decoding="async" draggable="false" /></span></div>
+            </li>
+          ))}</ul>
         </section>
       );
       return <figure class:list={["work-quote", { "is-narrow": b.narrow }]}><blockquote data-line>{b.text}</blockquote>{b.by && <figcaption data-line>{b.by}</figcaption>}</figure>;
