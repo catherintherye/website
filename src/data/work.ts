@@ -228,7 +228,8 @@ export const projects: Project[] = [
     slug: "konoha", book: "branding", title: "Konoha", kind: "Town identity and wayfinding", cover: 5,
     // Rebuilt 29 Dec 2026 as a case study, with the mockups, the line grid and the logo film made that day. The copy is
     // by Claude, from Elina's own brochure text and designs, for her to confirm. Off the page but still in the folder: the
-    // flat brochure (1, 2) and signs (3, 4), which the mockups now show, and the logo on black (5), still the cover.
+    // flat brochure (1, 2) and signs (3, 4), which the mockups now show, the logo on black (5), still the cover, and the
+    // line grid as a still (19), now a film.
     blocks: [
       full(10),
       { t: "lead", text: "A brand for the Village Hidden in the Leaves, drawn from a single leaf.", paras: [
@@ -238,7 +239,8 @@ export const projects: Project[] = [
       text("A leaf hidden in the K",
         "The mark comes from 葉, the character for leaf and the “ha” in Konoha. Its lower part is 木, tree. Turned on its side, the tree is already a K. Take away the stem and it is an arrow.",
         "The other letters are tall and narrow, drawn with one line weight. The crossbar of the K runs past the letter: it can stop short, reach out, or start at the edge of the page."),
-      row(6), full(19, { whole: true }),
+      row(6),
+      { t: "film", src: "/work/konoha/lockup-film.mp4", poster: "/work/konoha/lockup-film.jpg", w: 1920, h: 1080, label: "The Konoha logo draws a square grid around itself, and seven clan signs appear in it and move" },
       text("Eight clans, one grid",
         "Each clan has a sign built from the same square, circle and line weight. Small cuts separate the parts, so the signs stay open and readable when they shrink to fit the map."),
       row(8), full(11),
