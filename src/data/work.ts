@@ -239,8 +239,8 @@ export const projects: Project[] = [
         "The logo starts from 葉, the character for leaf in the town’s name. Its lower part comes loose, turns on its side and becomes the K of the wordmark.",
         "The same shape is the arrow on the signs."),
       { t: "film", src: "/work/konoha/lockup.mp4", poster: "/work/konoha/lockup.jpg", w: 1920, h: 1080, label: "Animation: the wordmark and the clan pictograms draw themselves into a grid" },
-      full(2), full(1),
-      { t: "signs", heading: "The eight clans", items: [ // names as on her signs and map, in the order of the banners
+      full(7),
+      { t: "signs", heading: "The eight clans", items: [ // names as on her signs and map
         ["/work/konoha/clan-hatake.svg", "Hatake Clan", "畠一族"],
         ["/work/konoha/clan-senju.svg", "Senju Clan", "千手一族"],
         ["/work/konoha/clan-hoshigaki.svg", "Hoshigaki Clan", "星垣一族"],
@@ -250,11 +250,11 @@ export const projects: Project[] = [
         ["/work/konoha/clan-hyuga.svg", "Hyūga Clan", "日向藩"],
         ["/work/konoha/clan-fuma.svg", "Fūma Clan", "風間一族"],
       ] },
-      full(6), full(4),
+      full(2), full(1), full(4),
       { t: "beside", n: 3, at: "end", paras: [
         "I designed the map of Konoha partly from the existing one, but the places, the streets and the plan are all fictional. The town lies inside a forest and its plan is drawn as a circle, so a circle became my starting point.",
         "Its notable places are the Academy, Memorial Stone, Konoha Library, Naka River, Naka Shrine, Hokage Residence, Hokage Rock, Konoha Hot Springs and Shushu-ya."] },
-      full(5), full(7),
+      full(5),
     ],
   },
   // ---------------------------------------------------------------- Photography

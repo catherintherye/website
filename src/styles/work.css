@@ -47,14 +47,16 @@
 .work-film-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
 .work-film-btn:focus-visible { outline-color: #fff; outline-offset: -8px; }
 
-/* pictograms, each with its name: four to a line, two on phones */
-.work-signs { margin: var(--chapter) 0; }
+/* pictograms, each with its name: four to a line, two on phones. The first starts at the left edge of the pictures, the last ends at
+   their right edge, the gaps between are equal. One line runs over each row. */
+.work-signs { --w: 0.18; margin: var(--chapter) 0; }
 .work-signs h2 { font: 400 clamp(32px, 3.334vw, 64px) / 1 var(--font-pixel); margin-bottom: clamp(32px, 3.4vw, 64px); }
-.work-signs ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 5vw, 96px) var(--gap); list-style: none; }
-.work-signs li { padding-top: 12px; border-top: 1px solid var(--line); }
+.work-signs ul { display: grid; grid-template-columns: repeat(4, calc(var(--w) * 100%)); justify-content: space-between; row-gap: clamp(40px, 5vw, 96px); list-style: none; }
+.work-signs li { position: relative; padding-top: 12px; }
+.work-signs li:nth-child(4n + 1)::before { content: ""; position: absolute; left: 0; top: 0; width: calc(100% / var(--w)); border-top: 1px solid var(--line); }
 .work-signs p { font-size: max(11px, 0.764vw); line-height: 1.636; }
 .work-signs p span { display: block; color: var(--soft); }
-.work-sign { width: 56%; margin-top: clamp(28px, 2.8vw, 56px); }
+.work-sign { margin-top: clamp(24px, 2.4vw, 48px); }
 
 /* text: heading left, copy right. Sizes from the Figma text styles, kept in proportion on larger screens. */
 .work-lead { max-width: 25.5em; margin: var(--chapter) 0; font: 400 clamp(26px, 2.5vw, 48px) / 1.32 var(--font-pixel); text-wrap: pretty; }
@@ -91,7 +93,9 @@
   .work-row figure:not(:only-child) { flex: 0 0 calc(50% - 5px); }
   .work-row.is-wide figure { flex: 0 0 100%; }
   .work-grid { grid-template-columns: repeat(var(--phone), minmax(0, 1fr)); }
-  .work-signs ul { grid-template-columns: 1fr 1fr; }
+  .work-signs { --w: 0.4; }
+  .work-signs ul { grid-template-columns: repeat(2, calc(var(--w) * 100%)); }
+  .work-signs li:nth-child(odd)::before { content: ""; position: absolute; left: 0; top: 0; width: calc(100% / var(--w)); border-top: 1px solid var(--line); }
   .work-signs p { font-size: 14px; line-height: 1.6; }
   .work-sign { margin-top: 24px; }
   .work-text, .work-next, .work-beside { grid-template-columns: 1fr; }
